@@ -3,7 +3,7 @@
 import openpyxl, json, re, io, sys, datetime
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
 
-SRC = r"C:\Users\danbe\Desktop\Scarmark Documents\RULES v1\Tables\Scarmark_Psyche Traits and Stress.xlsx"
+SRC = r"Scarmark_Psyche Traits and Stress.xlsx"
 OUT = r"D:\Projekty\Scarmark\scripts\imports\import-psyche-stress-tables.js"
 
 wb = openpyxl.load_workbook(SRC, data_only=True)

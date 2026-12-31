@@ -9,3 +9,10 @@ packs/**/LOG.old
 # Runtime logs of the AI tooling in the project root
 /e.log
 /err.log
+
+# Local working files, kept out of the public repository
+/.claude/
+/docs/PUBLISHING.md
+/docs/OPEN-FINDINGS.md
+/AGENTS.md
+/CLAUDE.md

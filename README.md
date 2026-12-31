@@ -2,13 +2,15 @@
 
 A custom TTRPG system for Foundry Virtual Tabletop. A low-magic, mechanically lean game where roleplay comes before calculation, with rolls, combat, wounds and effects automated inside Foundry.
 
+Scarmark is a non-commercial fan project, made for the joy of the game.
+
 ## Documentation
 
 - `docs/AGENTS.md` - start here when changing code (human or AI): where to look first, which shared helper to reuse, how to keep the docs alive, folder rules, the repository map, what must never be renamed, how to verify.
 - `docs/RULES_INDEX.md` - where each game mechanic lives in the code.
 - `docs/MACRO_API.md` - what a macro run by an action receives (`actor`, `speaker`, `item`, `actionCard`) and the hook `scarmark.actionCardCreated`.
 - `docs/SMOKE_TEST.md` - the manual check in Foundry.
-- `docs/MERGE-1.0.58-1.0.53.md` - how the two lines were merged and every decision. `docs/OPEN-FINDINGS.md` - what is still open (risks, decisions, missing tests).
+- `docs/MERGE-1.0.58-1.0.53.md` - how the two lines were merged and every decision.
 - `tests/golden/README.md` - the golden fixtures: committed, local, capture, sample selection.
 - `CHANGELOG.md` - what changed in each version. `css/README.md`, `module/config/README.md` - the stylesheet order and the rule values.
 
@@ -68,5 +70,16 @@ Icons are from [Game-Icons.net](https://game-icons.net/), used under the [Creati
 - Carl Olsen
 - Caro Asercion
 - Irongamer
+- Sparker
+- Rihlsul
+- Quoting
+- Cathelineau
+- Kier Heyl
 
 Icon files that have been recoloured, cropped or otherwise modified remain under CC BY 3.0 with attribution to their original authors above.
+
+### Maps and artwork
+
+The maps were made partly in [Inkarnate](https://inkarnate.com/) and partly with the help of AI. The artwork (tarot cards, posters, the landing screen) was made with the help of AI. All of it is the work of the project's author.
+
+The posters that show hatred towards elves and gnomes are in-world propaganda of a fictional church. They are part of the story and do not express the views of the author.
