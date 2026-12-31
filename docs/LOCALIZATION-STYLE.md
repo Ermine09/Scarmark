@@ -40,6 +40,8 @@ The Czech of Scarmark is deliberately old-fashioned: an old chronicle, not a pro
 |---|---|---|
 | Profile | Nátura | `SCARMARK.Tabs.profile` |
 | Skills | Vlohy & Um | `SCARMARK.Tabs.skills` |
+| Skill Level (SL) | Úroveň dovednosti (ÚD) | `SCARMARK.Skills.ml`, `SCARMARK.Skill.sl`, `.slFull` |
+| Effective Skill Level (ESL) | Účinná úroveň dovednosti (ÚÚD) | `SCARMARK.Skills.eml`, `SCARMARK.Skill.esl` |
 | Esoterics | Nadpřirozeno | `SCARMARK.Tabs.esoterics` |
 | Combat | Boj | `SCARMARK.Tabs.combat` |
 | Gear | Výbava | `SCARMARK.Tabs.gear` |
@@ -105,7 +107,7 @@ Attributes: Síla, Pevnost těla, Zručnost, Hbitost, Pevnost ducha, Postřeh, �
 ## What stays English
 
 1. Stored text: the name a new document is created with, a status name, Foundry's `TYPES` labels. `lang/cs.json` has no key for these and `tests/lang.test.mjs` enforces it (`ENGLISH_ONLY` in tests/support/lang-rules.mjs).
-2. Game terms and abbreviations the table uses in English (DUR, ASL, DSL, ESL, SL, SB, FP, A/D, HR, IL, AP, Spec, Class, status names, maneuver and tactic names such as Grapple, Trip, Push, Ram, Entangle, Feint): their `cs.json` value is the English word on purpose.
+2. Game terms and abbreviations the table uses in English (DUR, ASL, DSL, SB, FP, A/D, HR, IL, AP, Spec, Class, status names, maneuver and tactic names such as Grapple, Trip, Push, Ram, Entangle, Feint): their `cs.json` value is the English word on purpose.
 3. Item names and anything the rules look up by name: never translated in the repository data. A world turned Czech keeps the original in `flags.world.smCsOriginal`. Code finds an item by its stable key (rules/names.mjs), never by its name.
 
 ## How to localize a text

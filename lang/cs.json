@@ -651,7 +651,7 @@
       "roll": "Zkouška",
       "noPsionics": "Tato postava nevládne žádným darem mysli.",
       "noActor": "Vyber žeton na scéně, či přiřaď ke svému účtu postavu.",
-      "pickerOption": "{name} (ESL {esl})",
+      "pickerOption": "{name} (ÚÚD {esl})",
       "sorcery": "Čáry",
       "faithAndInvocations": "Víra a liturgie"
     },
@@ -1392,8 +1392,8 @@
     },
     "Skills": {
       "sb": "Strop",
-      "ml": "SL",
-      "eml": "ESL",
+      "ml": "ÚD",
+      "eml": "ÚÚD",
       "piety": "FP",
       "notes": "Zápisky",
       "categorySkill": "Um",
@@ -1413,10 +1413,10 @@
       "attributes": "Atributy",
       "sunsignBonuses": "Bonusy znamení zvěrokruhu",
       "sb": "Základ",
-      "sl": "SL",
-      "esl": "ESL",
+      "sl": "ÚD",
+      "esl": "ÚÚD",
       "sbFull": "Základ",
-      "slFull": "Úroveň umu (SL)",
+      "slFull": "Úroveň dovednosti (ÚD)",
       "fpFull": "Boží milost (FP)",
       "edit": "Pozměniti",
       "legacy": "(starý)",
@@ -1588,7 +1588,7 @@
         "woundLevel": "Stupeň rány",
         "heavyBleeding": "Silné krvácení (přičíst 1 = začne)"
       },
-      "groupIndividual": "Jednotlivý um (Přičíst = bonus, Nastavit = určí ESL)",
+      "groupIndividual": "Jednotlivý um (Přičíst = bonus, Nastavit = určí ÚÚD)",
       "meleeAttack": "Útok zblízka",
       "meleeDefense": "Obrana zblízka",
       "missileAttack": "Střelecký útok",
@@ -1637,7 +1637,7 @@
       "burden": "Zátěž (stupně nákladu, každý -1 AGL)",
       "groupPick": "Dle volby (volí se, když čin vloží vliv na postavu)",
       "pick": {
-        "skill0": "Um dle volby (ESL; okamžitě: jeho úroveň)",
+        "skill0": "Um dle volby (ÚÚD; okamžitě: jeho ÚD)",
         "skill1": "Zkouška umu dle volby (bonus k hodu)",
         "attribute0": "Atribut dle volby",
         "attribute1": "Zkouška atributu dle volby (bonus k hodu)"
