@@ -1,0 +1,472 @@
+/* The list of the guards (templates/dialogs/patrol-list.hbs): the sections of the Gear tab (actor/gear.css), so only the column grid and the small picture are here. The window is a .scarmark root, so the --sm-* tokens apply. */
+.patrol-list .gear-section {
+  margin-bottom: 0;
+}
+
+/* The window can be resized: the body fills it, the list of guards takes the room and scrolls, the bar and the roster keep their size (the roster has a scroll of its own). */
+.patrol-list {
+  min-width: 340px;
+  min-height: 240px;
+}
+
+.patrol-list .pl-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.patrol-list .pl-body > .pl-bar,
+.patrol-list .pl-body > .pl-roster {
+  flex: none;
+}
+
+.patrol-list .pl-body > .gear-section {
+  flex: 1 1 auto;
+  min-height: 4em;
+  overflow-y: auto;
+}
+
+.patrol-list .gear-section-header {
+  position: static;
+}
+
+.patrol-list .pl-list {
+  --sm-cols: 1.6em minmax(0, 1fr) 84px 1.6em 1.6em 1.6em;
+}
+
+.patrol-list .pl-img {
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4em;
+  vertical-align: middle;
+  object-fit: contain;
+  border: none;
+}
+
+/* The speed slider of the patrol tab (templates/actor/parts/patrol.hbs): the slider and, at its right, the multiplier. */
+.scarmark .patrol-slider {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+}
+
+.scarmark .patrol-slider .sm-slider {
+  flex: 1;
+}
+
+.scarmark .patrol-slider output {
+  min-width: 3.5em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The speed column: the slider fills it; greyed while the token does not patrol. Its header is the small bold muted one of the other columns. */
+.patrol-list .gear-section-header .col-speed {
+  font-weight: 700;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  text-align: center;
+}
+
+/* The patrol switch of a row shows the state: lit while the token patrols, dim while it stands. */
+/* The small round cells of a row (the walking man, the route, the alert level): one icon centred in its column. Dim while off, lit while on. */
+.patrol-list .pl-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sm-text-muted);
+  cursor: pointer;
+}
+
+.patrol-list .gear-section-header .pl-cell {
+  cursor: default;
+  font-size: var(--sm-fs-sm);
+}
+
+.patrol-list .pl-switch {
+  opacity: 0.55;
+}
+
+.patrol-list .pl-switch.pl-on {
+  opacity: 1;
+  color: var(--sm-accent);
+}
+
+/* The route icon is always lit (wandering and following a path are both valid): plain for wandering, the colour of the route for a path. */
+.patrol-list .pl-route {
+  color: var(--sm-text);
+}
+
+.patrol-list .pl-route.pl-on {
+  color: var(--pl-route, var(--sm-accent));
+}
+
+/* The dot after the name has the colour of the route of that token (the dots and lines of its path on the map have it too). */
+.patrol-list .pl-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.6em;
+  height: 0.6em;
+  border-radius: 50%;
+  background: var(--pl-route);
+}
+
+/* A token without locations can only wander: its route icon is there but does nothing. */
+.patrol-list .pl-route.pl-locked {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The alert level: the colour says how alert the guard is. */
+.patrol-list .pl-alert-lazy { color: var(--sm-text); }
+.patrol-list .pl-alert-diligent { color: var(--sm-accent); }
+.patrol-list .pl-alert-zealous { color: var(--sm-danger); }
+
+.patrol-list .col-name[data-action] {
+  cursor: pointer;
+}
+
+/* The patrol style of one token (templates/dialogs/patrol-token.hbs): the note and its buttons above the fields of the patrol tab. */
+.patrol-token-editor .pt-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4em;
+  margin-bottom: 0.5em;
+}
+
+.patrol-token-editor .pt-note {
+  flex: 0 0 auto;
+}
+
+/* The angle a slider sets, drawn as a wedge that opens upward (the way the guard looks): a small disc with the wedge in it. */
+.scarmark .patrol-wedge {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.scarmark .patrol-wedge circle {
+  fill: none;
+  stroke: var(--sm-text-muted);
+  stroke-width: 1;
+  opacity: 0.5;
+}
+
+.scarmark .patrol-wedge path {
+  fill: color-mix(in srgb, var(--sm-accent) 45%, transparent);
+  stroke: var(--sm-accent);
+  stroke-width: 1;
+}
+
+/* The bar above the list: everybody on patrol, everybody stopped, and the eye that shows the cones and path markers (at the right end), always visible. */
+.patrol-list .pl-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  padding: 0 var(--sm-gap-xs) var(--sm-gap-xs);
+}
+
+.patrol-list .pl-bar button {
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 8px;
+  font-size: var(--sm-fs-sm);
+  line-height: 1.4;
+}
+
+.patrol-list .pl-eye {
+  margin-left: auto;
+}
+
+.patrol-list .pl-eye {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 1.5em;
+  color: var(--sm-text-muted);
+}
+
+/* The boxes of the Hlídkování tab (templates/actor/parts/patrol.hbs): compact, one row per thing. A title line may carry a link at its right end ("copy to another token"), as the Armor tab's locations box does. */
+.scarmark .patrol-box {
+  gap: 6px;
+  padding: 6px 10px 8px;
+}
+
+.scarmark .patrol-box > legend {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 0 6px;
+  box-sizing: border-box;
+}
+
+.scarmark .patrol-box > legend:has(.patrol-box-actions)::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  margin: 0 6px;
+  border-top: var(--sm-line);
+}
+
+/* What follows the title of a box (the token the path belongs to, the (i)) stands a little apart from it. */
+.scarmark .patrol-box > legend > :is(.patrol-note, .patrol-info) {
+  margin-left: 0.6em;
+}
+
+.scarmark .patrol-box-actions {
+  order: 2;
+  padding: 0 6px;
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.scarmark .patrol-box-actions a {
+  cursor: pointer;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .patrol-box-actions a:hover {
+  color: var(--sm-accent);
+}
+
+.scarmark .patrol-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 14px;
+}
+
+.scarmark .patrol-note,
+.scarmark .patrol-unit {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+}
+
+/* The (i) that explains on hover: small and muted, the hand cursor says "hover me". */
+.scarmark .patrol-info {
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+  cursor: help;
+}
+
+.scarmark .patrol-info:hover {
+  color: var(--sm-accent);
+}
+
+/* A label with its control on the same line. */
+.scarmark .patrol-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--sm-fs-sm);
+  font-weight: 700;
+}
+
+.scarmark .patrol-field > span:first-child {
+  white-space: nowrap;
+}
+
+.scarmark .patrol-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+/* A reaction: its name and, beside it, its numbers, on one line. */
+.scarmark .patrol-reaction {
+  gap: 4px 12px;
+  font-weight: 400;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .patrol-reaction input[type="number"] {
+  width: 4em;
+  height: 1.8em;
+  text-align: center;
+}
+
+.scarmark .patrol-slider {
+  flex: 0 1 12em;
+  min-width: 7em;
+}
+
+.scarmark .patrol-slider output {
+  min-width: 3em;
+  font-weight: 400;
+}
+
+/* A number with a minus and a plus: small buttons, a narrow field. */
+.scarmark .patrol-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 400;
+}
+
+.scarmark .patrol-stepper input[type="number"] {
+  width: 4.2em;
+  height: 1.8em;
+  text-align: center;
+}
+
+.scarmark .patrol-stepper button {
+  width: 1.8em;
+  height: 1.8em;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  font-size: var(--sm-fs-xs);
+}
+
+/* Two columns side by side (the two cones; the sweep and the turning speed), one under the other when the window is narrow. */
+.scarmark .patrol-cones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15em, 1fr));
+  gap: 6px 14px;
+}
+
+.scarmark .patrol-cone {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  border: var(--sm-line);
+}
+
+/* The level the guard is on is marked with a dot; the link beside the levels makes the level being edited the one in use. */
+.scarmark .patrol-dot {
+  font-size: 0.6em;
+  color: var(--sm-accent);
+}
+
+.scarmark .patrol-seg > button[aria-pressed="true"] .patrol-dot {
+  color: var(--sm-bg);
+}
+
+.scarmark .patrol-use {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-accent);
+  cursor: pointer;
+}
+
+/* A token with a patrol style of its own: a small mark after its name in the list. */
+.patrol-list .pl-own {
+  margin-left: 0.3em;
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+}
+
+/* A choice of one out of a few, as a row of small buttons (the way of the path, the end of the path, the alert level). The pressed one is lit. */
+.scarmark .patrol-seg {
+  display: inline-flex;
+  border: var(--sm-line);
+  border-radius: var(--sm-radius, 3px);
+  overflow: hidden;
+}
+
+.scarmark .patrol-seg > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 2px 10px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.scarmark .patrol-seg > * + * {
+  border-left: var(--sm-line);
+}
+
+.scarmark .patrol-seg > button:hover {
+  color: var(--sm-accent);
+}
+
+.scarmark .patrol-seg > button[aria-pressed="true"] {
+  background: var(--sm-accent);
+  color: var(--sm-bg);
+}
+
+/* The frame of a chip: also the actions of a trap's result (item/trap-form.css). */
+.scarmark .trap-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: var(--sm-line);
+  border-radius: 10px;
+  font-size: var(--sm-fs-sm);
+}
+
+/* The locations of a path: a chip each, and the chip that adds one. */
+
+
+
+
+
+/* The speed column of a token with a random speed: "od [x] do [y]" instead of the slider, on one line. */
+.patrol-list .patrol-range {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sm-gap-xs);
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  white-space: nowrap;
+}
+
+.patrol-list .patrol-range input {
+  width: 4.2em;
+  min-width: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The roster below the list: every creature of the scene with a tick, in a scroll of its own. */
+.patrol-list .pl-roster {
+  margin-top: var(--sm-gap-sm);
+  border-top: var(--sm-line);
+  padding-top: var(--sm-gap-sm);
+}
+
+.patrol-list .pl-roster-title {
+  font-weight: 600;
+  margin-bottom: var(--sm-gap-xs);
+}
+
+.patrol-list .pl-roster-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 11em;
+  overflow-y: auto;
+}
+
+.patrol-list .pl-roster-list label {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.patrol-list .pl-roster-empty {
+  color: var(--sm-text-muted);
+}

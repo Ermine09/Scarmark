@@ -1,0 +1,99 @@
+{{!-- The shop window (sheets/shop-window.mjs). Context: shop {name, img, greeting}; tab flags (isTab); rows (the lines of the tab shown, each with a "chosen" quantity), give and take (the barter tab); coins (the piles of coins of the purse, "use" the coins that will be paid); totals; payment; barter; flags pays, receives, canPay, manual, busy. --}}
+<div class="shop-body">
+  <header class="shop-head">
+    <img class="shop-icon" src="{{shop.img}}" alt="" />
+    <div class="shop-title">
+      <h2>{{shop.name}}</h2>
+      {{#if shop.greeting}}<p class="shop-greeting">{{shop.greeting}}</p>{{/if}}
+    </div>
+  </header>
+
+  <nav class="tabs shop-tabs">
+    <a class="{{#if isTab.goods}}active{{/if}}" data-action="shopTab" data-tab="goods">{{localize "SCARMARK.Shop.sells"}}</a>
+    <a class="{{#if isTab.buys}}active{{/if}}" data-action="shopTab" data-tab="buys">{{localize "SCARMARK.Shop.buys"}}</a>
+    {{#if hasServices}}<a class="{{#if isTab.services}}active{{/if}}" data-action="shopTab" data-tab="services">{{localize "SCARMARK.Shop.services"}}</a>{{/if}}
+    {{#if hasBarter}}<a class="{{#if isTab.barter}}active{{/if}}" data-action="shopTab" data-tab="barter">{{localize "SCARMARK.Shop.barter.tab"}}</a>{{/if}}
+  </nav>
+
+  <div class="shop-scroll">
+    {{#unless isTab.barter}}
+    {{!-- One line: name (hover: the details), what the shop has or you have, the price of one, the quantity, what it comes to, your own price and the bargain button. --}}
+    <ul class="gear-list shop-list">
+      {{#each rows}}
+      <li class="gear-entry shop-row {{#if locked}}is-locked{{/if}}" data-row="{{key}}">
+        {{#if img}}<img class="gear-icon" src="{{img}}" alt="" />{{else}}<span class="gear-icon"></span>{{/if}}
+        <span class="col-name name-text shop-name" {{#if tip}}data-sm-tip="{{tip}}"{{/if}}>{{name}}</span>
+        <span class="col-qty shop-stock" title="{{localize stockTitle}}">{{stock}}</span>
+        <span class="shop-price">{{priceText}}</span>
+        {{#if locked}}
+        <em class="shop-locked">{{localize "SCARMARK.Shop.notForSale"}}</em>
+        {{else}}
+        {{> "systems/scarmark/templates/common/shop-stepper.hbs"}}
+        <span class="shop-line-total {{#if dealt}}is-dealt{{/if}}">{{#if dealt}}<i class="fa-solid fa-handshake" title="{{localize 'SCARMARK.Shop.bargain.dealt'}}"></i> {{/if}}{{lineText}}</span>
+        <input type="number" class="shop-offer" min="0" step="1" value="{{offer}}" data-offer="{{key}}" placeholder="{{localize 'SCARMARK.Shop.offerPlaceholder'}}" title="{{localize 'SCARMARK.Shop.offerHint'}}" />
+        <button type="button" class="shop-row-bargain" data-action="bargainRow" data-basket="{{basket}}" data-id="{{id}}" {{#unless chosen}}disabled{{/unless}}>{{localize "SCARMARK.Shop.bargain.rowButton"}}</button>
+        {{/if}}
+      </li>
+      {{else}}
+      <li class="shop-empty">{{localize emptyKey}}</li>
+      {{/each}}
+    </ul>
+    {{else}}
+    {{!-- Barter: what you offer and what you would like to have; the GM answers the proposal in the chat. --}}
+    <div class="shop-barter-columns">
+    {{> "systems/scarmark/templates/common/shop-barter-list.hbs" title="SCARMARK.Shop.barter.offering" rows=give emptyKey="SCARMARK.Shop.barter.nothingToOffer"}}
+    {{> "systems/scarmark/templates/common/shop-barter-list.hbs" title="SCARMARK.Shop.barter.wanting" rows=take emptyKey="SCARMARK.Shop.nothingToSell"}}
+    </div>
+    {{/unless}}
+  </div>
+
+  {{#if isTab.barter}}
+  <section class="shop-pay shop-barter-pay">
+    <p>{{localize "SCARMARK.Shop.barter.offeredValue" sum=barter.offered}}</p>
+    <p>{{localize "SCARMARK.Shop.barter.requestedValue" sum=barter.requested}}</p>
+    <div class="shop-buttons">
+      <button type="button" data-action="proposeBarter" {{#unless barter.canPropose}}disabled{{/unless}}><i class="fa-solid fa-handshake"></i> {{localize "SCARMARK.Shop.barter.button"}}</button>
+    </div>
+  </section>
+  {{else}}
+  <section class="shop-pay">
+    <h3>{{localize "SCARMARK.Shop.pay"}}</h3>
+    <div class="shop-sums">
+      <span>{{localize "SCARMARK.Shop.sumBought"}}: {{totals.bought}}</span>
+      {{#if hasServices}}<span>{{localize "SCARMARK.Shop.sumServices"}}: {{totals.serviced}}</span>{{/if}}
+      <span>{{localize "SCARMARK.Shop.sumSold"}}: {{totals.sold}}</span>
+      <label class="shop-tip">{{localize "SCARMARK.Shop.tip"}} <input type="number" name="tip" min="0" step="1" value="{{tip}}" /> {{localize "SCARMARK.Shop.coin.1"}}</label>
+    </div>
+
+    {{#if pays}}{{#unless coins.length}}<p class="shop-poor">{{localize "SCARMARK.Shop.noCoins"}}</p>{{/unless}}{{/if}}
+    {{!-- The coins are the columns, the rows are how many you have and how many you pay with (the stacks of one coin in purses and bags are one pile). --}}
+    <table class="shop-coins">
+      <thead><tr><th></th>{{#each coins}}<th>{{name}} ({{value}})</th>{{else}}<th class="shop-empty">{{localize "SCARMARK.Shop.noCoins"}}</th>{{/each}}</tr></thead>
+      <tbody>
+        <tr><th>{{localize "SCARMARK.Shop.have"}}</th>{{#each coins}}<td>{{count}}</td>{{/each}}</tr>
+        <tr><th>{{localize "SCARMARK.Shop.use"}}</th>{{#each coins}}<td>{{#if ../pays}}<input type="number" min="0" max="{{count}}" step="1" value="{{use}}" data-coin="{{id}}" />{{else}}-{{/if}}</td>{{/each}}</tr>
+      </tbody>
+    </table>
+
+    <p class="shop-result">
+      {{#if pays}}
+        {{#if payment.ok}}
+          {{localize "SCARMARK.Shop.youPay"}} <strong>{{payment.paid}}</strong>{{#if payment.change}}, {{localize "SCARMARK.Shop.changeBack"}} <strong>{{payment.change}}</strong>{{/if}}.
+          {{#if manual}}<a data-action="autoCoins">{{localize "SCARMARK.Shop.autoCoins"}}</a>{{else}}<em>{{localize "SCARMARK.Shop.autoHint"}}</em>{{/if}}
+        {{else}}
+          <span class="shop-poor">{{localize "SCARMARK.Shop.tooPoor"}} {{payment.missing}}</span>
+        {{/if}}
+      {{else if receives}}
+        {{localize "SCARMARK.Shop.youReceive"}} <strong>{{totals.netText}}</strong>.
+      {{else}}
+        {{localize "SCARMARK.Shop.nothingToPay"}}
+      {{/if}}
+    </p>
+
+    <div class="shop-buttons">
+      <button type="button" data-action="bargain" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-comments-dollar"></i> {{localize "SCARMARK.Shop.bargain.button"}}</button>
+      <button type="button" data-action="pay" {{#unless canPay}}disabled{{/unless}}><i class="fa-solid fa-coins"></i> {{localize "SCARMARK.Shop.payButton"}}</button>
+    </div>
+  </section>
+  {{/if}}
+</div>

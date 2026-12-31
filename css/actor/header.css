@@ -1,0 +1,318 @@
+/* Actor sheet header: portrait, name, stats, condition bar, Container header. */
+
+/* ---------- Header ---------- */
+.scarmark .sheet-header {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 10px;
+}
+
+.scarmark .sheet-header .portrait {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: none;
+  cursor: pointer;
+}
+
+.scarmark .header-main .name-input {
+  font-size: 2rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  width: 100%;
+  color: var(--sm-text);
+}
+
+/* Name, species and forms start at the same left edge: no left padding on the fields. */
+.scarmark .header-main :is(.name-input, .header-subtitle input) {
+  padding-left: 0;
+  padding-right: 0;
+  margin-left: 0;
+}
+
+/* Foundry draws a shadowy box around fields in the light theme: none on the header fields (as in the dark theme). */
+.scarmark .header-main :is(input, input:hover, input:focus) {
+  box-shadow: none;
+  outline: none;
+}
+
+.scarmark .header-subtitle input {
+  background: transparent;
+  border: none;
+  color: var(--sm-text-muted);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  width: 100%;
+}
+
+/* Species and the forms under it read in one font, whether the species is the default (placeholder) or a typed value. */
+.scarmark .header-subtitle input::placeholder {
+  color: var(--sm-text-muted);
+  opacity: 1;
+}
+
+.scarmark .header-forms,
+.scarmark .header-forms button {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+}
+
+.scarmark .header-forms button {
+  color: var(--sm-text-muted);
+}
+
+/* Species with the forms buttons right after it, on one line (wrapping when the sheet is narrow). */
+.scarmark .header-subtitle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+}
+
+.scarmark .header-subtitle-row .header-subtitle {
+  flex: 0 1 auto;
+}
+
+.scarmark .header-subtitle-row .header-subtitle input {
+  field-sizing: content;
+  min-width: 6ch;
+  width: auto;
+  max-width: 100%;
+  padding-left: 0;
+}
+
+/* Nature and gender of a character under its race: two roll-downs without titles, side by side (one phrase). A blank one, that names what is to be chosen, is muted. */
+.scarmark .header-nature {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sm-gap-sm);
+  margin-top: 4px;
+}
+
+.scarmark .header-nature select {
+  width: auto;
+  max-width: 48%;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: 1px 4px;
+  font-size: var(--sm-fs-sm);
+}
+
+.scarmark .header-nature select:has(option[value=""]:checked) {
+  color: var(--sm-text-muted);
+}
+
+/* Forms next to the subtitle: the buttons that change the character into another sheet. */
+.scarmark .header-forms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sm-gap-sm);
+  font-size: var(--sm-fs-sm);
+}
+
+.scarmark .header-form {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+/* The name and, for the GM, the mask icon that adds a form right after it. */
+.scarmark .header-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scarmark .header-name-row .name-input {
+  flex: 0 1 auto;
+  field-sizing: content;
+  width: auto;
+  min-width: 6ch;
+  max-width: 100%;
+}
+
+.scarmark .header-form-add {
+  flex: none;
+  width: auto;
+  background: transparent;
+  border: none;
+  color: var(--sm-text-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 1.1rem;
+}
+
+.scarmark .header-form-add:hover {
+  color: var(--sm-text);
+}
+
+.scarmark .header-forms button {
+  width: auto;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: 1px 6px;
+  font-size: var(--sm-fs-sm);
+}
+
+.scarmark .header-forms button.is-active:disabled {
+  opacity: 1;
+  cursor: default;
+}
+
+.scarmark .header-form a {
+  color: var(--sm-text-muted);
+}
+
+.scarmark .header-stats {
+  text-align: right;
+  min-width: 220px;
+}
+
+/* Container actor header: Max capacity, Contents weight and Movable as one aligned block: labels in the left column, values (all the same width) in the right one. */
+.scarmark .container-stats {
+  display: grid;
+  grid-template-columns: auto 70px;
+  justify-content: end;
+  align-items: center;
+  gap: 6px var(--sm-gap-md);
+  margin-bottom: 6px;
+  text-align: left;
+}
+
+.scarmark .container-stats label,
+.scarmark .container-stats .container-stats-label {
+  font-weight: 700;
+}
+
+.scarmark .container-stats .container-stat-value {
+  box-sizing: border-box;
+  width: 70px;
+  min-height: 24px;
+  padding: 2px 4px;
+  text-align: center;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+}
+
+.scarmark .container-stats span.container-stat-value {
+  display: block;
+  line-height: 20px;
+  background: transparent;
+  border-color: transparent;
+}
+
+.scarmark .container-stats .container-stat-check {
+  justify-self: center;
+  margin: 0;
+}
+
+.scarmark .header-vitals {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+}
+
+.scarmark .header-vitals .penalties {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+}
+
+.scarmark .header-vitals .stat-max {
+  color: var(--sm-text-muted);
+}
+
+/* Fatigue is typed in the header: a small number field after its name. */
+.scarmark :is(.header-stats, .header-vitals) .stat-fatigue {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.scarmark :is(.header-stats, .header-vitals) .stat-fatigue input {
+  width: 34px;
+  height: 20px;
+  padding: 0 2px;
+  text-align: center;
+  font-weight: 700;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+}
+
+/* Wound Level and Burden have a tooltip: a dotted line says so. */
+.scarmark :is(.header-stats, .header-vitals) .stat-tip {
+  cursor: help;
+  text-decoration: underline dotted var(--sm-text-muted);
+  text-underline-offset: 3px;
+}
+
+/* Condition and Vitality are a line and a bar each, with room between them. */
+.scarmark .header-stats .condition {
+  margin-top: 6px;
+}
+
+.scarmark .bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--sm-track);
+  border: var(--sm-line);
+  margin-top: 2px;
+}
+
+.scarmark .bar-fill {
+  height: 100%;
+  background: var(--sm-info);
+}
+
+.scarmark .header-stats .move {
+  margin-top: 6px;
+}
+
+.scarmark .header-stats .move-value {
+  display: inline-block;
+  min-width: 34px;
+  text-align: center;
+  font-weight: 700;
+  border-bottom: var(--sm-line);
+}
+
+/* Condition bar colour by band (applyDerivedCombat: ok / wounded / critical / out / dying). */
+.scarmark .condition--wounded .bar-fill {
+  background: var(--sm-gold);
+}
+
+.scarmark .condition--critical .bar-fill,
+.scarmark .condition--out .bar-fill,
+.scarmark .condition--dying .bar-fill {
+  background: var(--sm-danger);
+}
+
+/* Vitality and Nerve under the Condition, in the same shape: the line (a click rolls it) and its bar. */
+.scarmark .header-stats .vitality,
+.scarmark .header-stats .nerve {
+  margin-top: 8px;
+  text-align: right;
+}
+
+.scarmark .header-stats .vitality a,
+.scarmark .header-stats .nerve a {
+  cursor: pointer;
+}

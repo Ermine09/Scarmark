@@ -1,0 +1,435 @@
+<!-- part: header -->
+<header class="sheet-header">
+<img class="portrait" src="icons/portrait.svg" data-action="editImage" alt="Aldric &lt;the&gt; Bold" />
+<div class="header-main">
+<div class="header-name-row">
+<input class="name-input" type="text" name="name" value="Aldric &lt;the&gt; Bold" placeholder="{SCARMARK.NamePlaceholder}" />
+</div>
+<div class="header-subtitle-row">
+<div class="header-subtitle">
+<input type="text" name="system.keeper.greeting" value="Welcome &lt;b&gt;!&lt;/b&gt;" placeholder="{SCARMARK.Shop.keeper.greeting}" />
+</div>
+</div>
+</div>
+<div class="header-stats">
+<div class="shop-header-stats">
+<div class="shop-hours" title="{SCARMARK.Shop.hours.hint}">
+<span class="shop-hours-label">{SCARMARK.Shop.hours.label}</span>
+<input type="time" name="system.hours.from" value="8" aria-label="{SCARMARK.Shop.hours.from}" />
+<span>-</span>
+<input type="time" name="system.hours.to" value="18" aria-label="{SCARMARK.Shop.hours.to}" />
+</div>
+<div class="shop-hours-state is-open">{SCARMARK.Shop.hours.openNow}</div>
+<button type="button" class="container-take" data-action="openShop">
+<i class="fa-solid fa-store">
+</i> {SCARMARK.Shop.openButton}</button>
+</div>
+</div>
+</header>
+<!-- part: goods -->
+<div class="tab goods active" data-group="primary" data-tab="goods">
+<table class="shop-goods">
+<thead>
+<tr>
+<th>
+</th>
+<th>{SCARMARK.Shop.name}</th>
+<th>{SCARMARK.Quantity}</th>
+<th>{SCARMARK.Value}</th>
+<th title="{SCARMARK.Shop.mark.hiddenHint}">{SCARMARK.Shop.mark.hidden}</th>
+<th title="{SCARMARK.Shop.mark.infiniteHint}">{SCARMARK.Shop.mark.infinite}</th>
+<th title="{SCARMARK.Shop.mark.priceHint}">{SCARMARK.Shop.mark.price}</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr data-item-id="g1">
+<td>
+<img src="icons/g1.svg" width="24" height="24" alt="" />
+</td>
+<td>Rope</td>
+<td class="shop-qty">
+<a class="sm-step" data-action="goodMinus" title="-1">
+<i class="fa-solid fa-minus">
+</i>
+</a>
+<span>3</span>
+<a class="sm-step" data-action="goodPlus" title="+1">
+<i class="fa-solid fa-plus">
+</i>
+</a>
+</td>
+<td>12</td>
+<td>
+<input type="checkbox" data-mark="hidden" checked />
+</td>
+<td>
+<input type="checkbox" data-mark="infinite" />
+</td>
+<td>
+<input type="number" min="0" step="1" data-mark="price" value="15" />
+</td>
+<td class="gear-actions">
+<a class="sm-icon" data-action="editGear" title="{SCARMARK.Skill.edit}">
+<i class="fa-solid fa-pen-to-square">
+</i>
+</a>
+<a class="sm-icon sm-delete" data-action="deleteGear" title="{SCARMARK.Delete}">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</td>
+</tr>
+<tr data-item-id="g2">
+<td>
+<img src="icons/g2.svg" width="24" height="24" alt="" />
+</td>
+<td>Axe &lt;b&gt;</td>
+<td class="shop-qty">
+<a class="sm-step" data-action="goodMinus" title="-1">
+<i class="fa-solid fa-minus">
+</i>
+</a>
+<span>1</span>
+<a class="sm-step" data-action="goodPlus" title="+1">
+<i class="fa-solid fa-plus">
+</i>
+</a>
+</td>
+<td>40</td>
+<td>
+<input type="checkbox" data-mark="hidden" />
+</td>
+<td>
+<input type="checkbox" data-mark="infinite" checked />
+</td>
+<td>
+<input type="number" min="0" step="1" data-mark="price" value="" />
+</td>
+<td class="gear-actions">
+<a class="sm-icon" data-action="editGear" title="{SCARMARK.Skill.edit}">
+<i class="fa-solid fa-pen-to-square">
+</i>
+</a>
+<a class="sm-icon sm-delete" data-action="deleteGear" title="{SCARMARK.Delete}">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</td>
+</tr>
+<tr class="shop-add-row">
+<td colspan="8">
+<a class="shop-add sm-add" data-action="addGood">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Shop.addGood}</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- part: sells -->
+<div class="tab sells active" data-group="primary" data-tab="sells">
+<div class="shop-form">
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.names}</span>
+<div class="shop-input">
+<input type="text" data-rule="sells" data-part="names" value="rope, axe" />
+<a data-action="pickName" title="{SCARMARK.Shop.pickName}">
+<i class="fa-solid fa-magnifying-glass">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.tags}</span>
+<div class="shop-input">
+<input type="text" data-rule="sells" data-part="tags" value="tool" />
+<a data-action="pickTag" title="{SCARMARK.Shop.pickTag}">
+<i class="fa-solid fa-tags">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.types}</span>
+<div class="shop-input shop-types">
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="gear" checked /> {SCARMARK.Shop.itemType.gear}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="potion" /> {SCARMARK.Shop.itemType.potion}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="weapon" /> {SCARMARK.Shop.itemType.weapon}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="missile" /> {SCARMARK.Shop.itemType.missile}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="armor" /> {SCARMARK.Shop.itemType.armor}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="container" /> {SCARMARK.Shop.itemType.container}</label>
+</div>
+</div>
+<div class="shop-field shop-field-pair">
+<span class="shop-label">{SCARMARK.Shop.rule.minPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="sells" data-part="minPrice" value="1" />
+</div>
+<span class="shop-label">{SCARMARK.Shop.rule.maxPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="sells" data-part="maxPrice" value="100" />
+</div>
+</div>
+</div>
+<h3>{SCARMARK.Shop.found} (2)<a data-action="stockFound">
+<i class="fa-solid fa-boxes-packing">
+</i> {SCARMARK.Shop.stockAll}</a>
+</h3>
+<div class="shop-found">
+<table>
+<tbody>
+<tr class="">
+<td class="shop-found-icon">
+<img src="icons/g1.svg" width="22" height="22" alt="" />
+</td>
+<td>Rope</td>
+<td class="shop-found-type">{SCARMARK.Shop.itemType.gear}</td>
+<td class="shop-found-value">12</td>
+<td class="shop-found-add">
+<a data-action="stockOne" data-uuid="Compendium.x.Item.1" title="{SCARMARK.Shop.stockOne}">
+<i class="fa-solid fa-plus">
+</i>
+</a>
+</td>
+</tr>
+<tr class="in-shop">
+<td class="shop-found-icon">
+<img src="icons/g2.svg" width="22" height="22" alt="" />
+</td>
+<td>Axe</td>
+<td class="shop-found-type">{SCARMARK.Shop.itemType.weapon}</td>
+<td class="shop-found-value">40</td>
+<td class="shop-found-add">
+<i class="fa-solid fa-check" title="{SCARMARK.Shop.inShop}">
+</i>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- part: buys -->
+<div class="tab buys active" data-group="primary" data-tab="buys">
+<label class="shop-all">
+<input type="checkbox" name="system.buys.all" checked /> {SCARMARK.Shop.rule.all}</label>
+<div class="shop-form">
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.names}</span>
+<div class="shop-input">
+<input type="text" data-rule="buys" data-part="names" value="gem" />
+<a data-action="pickName" title="{SCARMARK.Shop.pickName}">
+<i class="fa-solid fa-magnifying-glass">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.tags}</span>
+<div class="shop-input">
+<input type="text" data-rule="buys" data-part="tags" value="" />
+<a data-action="pickTag" title="{SCARMARK.Shop.pickTag}">
+<i class="fa-solid fa-tags">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.types}</span>
+<div class="shop-input shop-types">
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="gear" checked /> {SCARMARK.Shop.itemType.gear}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="potion" /> {SCARMARK.Shop.itemType.potion}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="weapon" /> {SCARMARK.Shop.itemType.weapon}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="missile" /> {SCARMARK.Shop.itemType.missile}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="armor" /> {SCARMARK.Shop.itemType.armor}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="container" /> {SCARMARK.Shop.itemType.container}</label>
+</div>
+</div>
+<div class="shop-field shop-field-pair">
+<span class="shop-label">{SCARMARK.Shop.rule.minPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="buys" data-part="minPrice" value="" />
+</div>
+<span class="shop-label">{SCARMARK.Shop.rule.maxPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="buys" data-part="maxPrice" value="" />
+</div>
+</div>
+</div>
+</div>
+<!-- part: keeper -->
+<div class="tab keeper active" data-group="primary" data-tab="keeper">
+<div class="shop-form">
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.keeper.haggle}</span>
+<div class="shop-input">
+<input type="number" min="0" max="100" step="1" name="system.keeper.haggle" value="5" />
+</div>
+</div>
+<p class="effect-hint">{SCARMARK.Shop.keeper.haggleHint}</p>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.barter.allow}</span>
+<div class="shop-input">
+<input type="checkbox" name="system.barter" checked />
+</div>
+</div>
+<div class="shop-field shop-field-top">
+<span class="shop-label">{SCARMARK.Shop.keeper.description}</span>
+<div class="shop-input">
+<textarea name="system.keeper.description" rows="3">&lt;p&gt;A fat man&lt;/p&gt;</textarea>
+</div>
+</div>
+<div class="shop-field shop-field-pair">
+<span class="shop-label">{SCARMARK.Shop.keeper.sellPercent}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" name="system.sellPercent" value="110" /> %</div>
+<span class="shop-label">{SCARMARK.Shop.keeper.buyPercent}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" name="system.buyPercent" value="40" /> %</div>
+</div>
+</div>
+<h3>{SCARMARK.Shop.keeper.byType} <a class="sm-add" data-action="addRow" data-list="typePercents">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<table class="shop-percents">
+<tr>
+<td>
+<select data-list="typePercents" data-index="0" data-field="type">
+<option value="gear" selected>{SCARMARK.Shop.itemType.gear}</option>
+<option value="potion" >{SCARMARK.Shop.itemType.potion}</option>
+<option value="weapon" >{SCARMARK.Shop.itemType.weapon}</option>
+<option value="missile" >{SCARMARK.Shop.itemType.missile}</option>
+<option value="armor" >{SCARMARK.Shop.itemType.armor}</option>
+<option value="container" >{SCARMARK.Shop.itemType.container}</option>
+</select>
+</td>
+<td>
+<label>{SCARMARK.Shop.keeper.sell} <input type="number" min="0" step="1" data-list="typePercents" data-index="0" data-field="sell" value="120" />
+</label>
+</td>
+<td>
+<label>{SCARMARK.Shop.keeper.buy} <input type="number" min="0" step="1" data-list="typePercents" data-index="0" data-field="buy" value="50" />
+</label>
+</td>
+<td>
+<a class="sm-icon sm-delete" data-action="removeRow" data-list="typePercents" data-index="0">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</td>
+</tr>
+</table>
+<h3>{SCARMARK.Shop.keeper.bySpecies} <a class="sm-add" data-action="addRow" data-list="speciesPercents">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<datalist id="shop-species">
+<option value="Elf">
+</option>
+<option value="Dwarf">
+</option>
+</datalist>
+<table class="shop-percents">
+<tr>
+<td>
+<input type="text" list="shop-species" data-list="speciesPercents" data-index="0" data-field="species" value="Elf" />
+</td>
+<td>
+<label>{SCARMARK.Shop.keeper.sell} <input type="number" min="0" step="1" data-list="speciesPercents" data-index="0" data-field="sell" value="120" />
+</label>
+</td>
+<td>
+<label>{SCARMARK.Shop.keeper.buy} <input type="number" min="0" step="1" data-list="speciesPercents" data-index="0" data-field="buy" value="50" />
+</label>
+</td>
+<td>
+<a class="sm-icon sm-delete" data-action="removeRow" data-list="speciesPercents" data-index="0">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</td>
+</tr>
+</table>
+<h3>{SCARMARK.Shop.keeper.byCharacter} <a class="sm-add" data-action="addRow" data-list="characterPercents">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<table class="shop-percents">
+<tr>
+<td>
+<select data-list="characterPercents" data-index="0" data-field="uuid">
+<option value="Actor.c1" selected>Aldric</option>
+</select>
+</td>
+<td>
+<label>{SCARMARK.Shop.keeper.sell} <input type="number" min="0" step="1" data-list="characterPercents" data-index="0" data-field="sell" value="120" />
+</label>
+</td>
+<td>
+<label>{SCARMARK.Shop.keeper.buy} <input type="number" min="0" step="1" data-list="characterPercents" data-index="0" data-field="buy" value="50" />
+</label>
+</td>
+<td>
+<a class="sm-icon sm-delete" data-action="removeRow" data-list="characterPercents" data-index="0">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</td>
+</tr>
+</table>
+</div>
+<!-- part: services -->
+<div class="tab services active" data-group="primary" data-tab="services">
+<h3>{SCARMARK.Shop.services} <a class="sm-add" data-action="addRow" data-list="services">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<table class="shop-services">
+<thead>
+<tr>
+<th>{SCARMARK.Shop.name}</th>
+<th>{SCARMARK.Shop.serviceDescription}</th>
+<th>{SCARMARK.Value}</th>
+<th>{SCARMARK.Quantity}</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<input type="text" data-list="services" data-index="0" data-field="name" value="Lodging &lt;i&gt;" />
+</td>
+<td>
+<input type="text" data-list="services" data-index="0" data-field="description" value="A bed" />
+</td>
+<td>
+<input type="number" min="0" step="1" data-list="services" data-index="0" data-field="price" value="5" />
+</td>
+<td>
+<input type="number" min="-1" step="1" data-list="services" data-index="0" data-field="quantity" value="-1" title="{SCARMARK.Shop.quantityHint}" />
+</td>
+<td>
+<a class="sm-icon sm-delete" data-action="removeRow" data-list="services" data-index="0">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>

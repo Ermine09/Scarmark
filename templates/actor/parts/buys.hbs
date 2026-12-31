@@ -1,0 +1,12 @@
+<div class="tab buys{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="buys">
+  <label class="shop-all"><input type="checkbox" name="system.buys.all" {{#if system.buys.all}}checked{{/if}} /> {{localize 'SCARMARK.Shop.rule.all'}}</label>
+  <div class="shop-form">
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.rule.names'}}</span><div class="shop-input"><input type="text" data-rule="buys" data-part="names" value="{{buysView.names}}" /><a data-action="pickName" title="{{localize 'SCARMARK.Shop.pickName'}}"><i class="fa-solid fa-magnifying-glass"></i></a></div></div>
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.rule.tags'}}</span><div class="shop-input"><input type="text" data-rule="buys" data-part="tags" value="{{buysView.tags}}" /><a data-action="pickTag" title="{{localize 'SCARMARK.Shop.pickTag'}}"><i class="fa-solid fa-tags"></i></a></div></div>
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.rule.types'}}</span><div class="shop-input shop-types">{{#each buysView.types}}<label><input type="checkbox" data-rule="buys" data-part="types" value="{{key}}" {{#if checked}}checked{{/if}} /> {{localize label}}</label>{{/each}}</div></div>
+    <div class="shop-field shop-field-pair">
+      <span class="shop-label">{{localize 'SCARMARK.Shop.rule.minPrice'}}</span><div class="shop-input"><input type="number" min="0" step="1" data-rule="buys" data-part="minPrice" value="{{buysView.minPrice}}" /></div>
+      <span class="shop-label">{{localize 'SCARMARK.Shop.rule.maxPrice'}}</span><div class="shop-input"><input type="number" min="0" step="1" data-rule="buys" data-part="maxPrice" value="{{buysView.maxPrice}}" /></div>
+    </div>
+  </div>
+</div>

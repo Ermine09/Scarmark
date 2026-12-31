@@ -1,0 +1,87 @@
+/**
+ * Authoritative game-rule CALCULATIONS (pure functions: inputs in, result out). This barrel re-exports every file of module/rules/; import from "rules/index.mjs", never from a single file.
+ *
+ * See docs/AGENTS.md (folder ownership) and docs/RULES_INDEX.md (where each mechanic lives).
+ *
+ * Lint (eslint.config.mjs) forbids Foundry globals, Math.random and imports from data/, helpers/, sheets/, foundry/ in this folder.
+ */
+export { strikeDice, injuryLevelFor, updatedThresholds, armorAfterPiercing, pickWeighted } from "./strike.mjs";
+export { capTarget, psionicTarget, outcomeLevel, isSuccess, isFailure } from "./d100.mjs";
+export { durationSeconds, wholeLength, shownDuration, effectEndTime, isTimedDuration, dayOfYear, calendarYear, clockDateText, parseClockDate } from "./time.mjs";
+export { isTimeDriven, entryKey, planUndo, withMove } from "./time-undo.mjs";
+export { seasonOn, moonPhaseAt, darknessAt } from "./sky.mjs";
+export { eventDate, eventsOn, dateKey, monthWeeks, shiftMonth } from "./history.mjs";
+export { followMoves } from "./group.mjs";
+export { getPath } from "./path.mjs";
+export { whoMatches, isSpent, moveStopsInside, movePassesThrough, passedWaypoints } from "./region-actions.mjs";
+export { isFollower, outcomeMatches, waitingFor, chainOf, chainOrder, testsToWaitFor } from "./pipeline.mjs";
+export { allowedCombatChanges } from "./combat-update.mjs";
+export { repairedArmor, armorRepairProblem, repairedWeapon, weaponRepairProblem } from "./armor-care.mjs";
+export { durabilityAt, averageDurability, wornAt, unworn, durabilitySetAt, wearOnly } from "./armor-wear.mjs";
+export { woundRuleMods, mergeMods, itemModsOf, weaponEffective, armorEffective, gearEffective, injuryEffective, applyItemMods, statChangesOf, changeOf, effectiveStat } from "./item-mods.mjs";
+export { effectFlags, withEffectFlag, isImmediateEffect, changesOf, effectTags, hasEffectTag, expandEffectTags } from "./effect-flags.mjs";
+export { rewriteTarget, rewrittenValues, rewrittenItem } from "./rewrite.mjs";
+export { PICK_KEYS, picksOf, withPicks, itemKindOf } from "./effect-picks.mjs";
+export { entriesNamed, freeName } from "./effect-names.mjs";
+export { FEMALE_GENDER } from "../config/index.mjs";
+export { isFemale, femaleNameOf, libraryNameOf, nameForm, nameFormUpdate } from "./effect-forms.mjs";
+export { REMOVE } from "./removal.mjs";
+export { compareInitiative, isFatigueRound } from "./initiative.mjs";
+export { mayMoveNow, mayMoveWithMove } from "./turn-movement.mjs";
+export { isChangeAction, changeEffectData, changeConversionProblem, changeActionFromEffect } from "./change-action.mjs";
+export { chargesOf, chargesAfterHit, onHitEffects } from "./poison.mjs";
+export { isUniqueEffect, effectIdentity, uniqueConflict, supersededEffects, outrankingEffect } from "./effect-unique.mjs";
+export { sameData, parentAction, refreshedAction, planActionRefresh, missingEntryActions, planRelinks, effectRefresh, effectParentOf, itemParentOf, itemLibraryMatch, planItemRefresh } from "./library-sync.mjs";
+export { isLimitedUse, hasNoUsesLeft, parseUses, spendsOnUse, afterUse } from "./uses.mjs";
+export { unfinishedActions, actionsFor, actionSetsOf, setOf, groupBySet, isDestroyAction, actionsFromEntry, isFinishedAction, isAddRegionAction, isTestAction, isAlterAction, isMessageAction, isRemoveAction, removalTag, REMOVE_BY_TAG, isMacroAction, isTableAction, isInjuryAction, isEffectAction, kindOf, asksTarget, targetOf, effectsMatching, parseActionTest, ownedEffectChanges, carriedEffectChanges, withinTiles, fillMessage, genderForm } from "./actions.mjs";
+export { placeNameKey, placeValue, woundPlaces, splitPlace, placeRename, locationKey, covers, locationSide, hasSides, coversLocation, splitBothSides, toggleCoverage, legacyCoverage, entryValue, entryFromValue, pickerEntries, missingLocations, armorLocationLabel } from "./locations.mjs";
+export { vitalWoundFor, vitalStateKey, severityKey, injuryFor, shockTarget, vitalChoices, clampWoundLevel, woundFields } from "./wounds.mjs";
+export { fullHealDays, healDaysLeft, levelForDays, healingRuns, activeBleedWl, healingStep, woundEdit, bleedTicks } from "./healing.mjs";
+export { isLeech, requiredAids, optionalAids, missingAids, countedAids, woundKind, treatmentBonus, treatedDays, leechedDays, mayHoldArrowhead } from "./treatment.mjs";
+export { spellLevelPenalty, invocationPenalty, spellTarget, invocationTarget, invocationFpCost, spellFatigue, invocationOpenTo } from "./esoterics.mjs";
+export { ownSkillOf, skillRecords, isReligionSkill, skillsFromItems, listedAndOld } from "./skills.mjs";
+export { isNaturalArmor, armorIsOn, startsOff, putsAway } from "./armor-worn.mjs";
+export { layerConflicts, wearTargets, catchPlan, stunHeadBonus, outermostArmor, withoutParens, withoutNumeral } from "./armor-layers.mjs";
+export { isNaturalWeapon, weaponIsReady, weaponIsSeen, containerIsSeen, canBeConcealed } from "./weapon-ready.mjs";
+export { meleeAttackOptions, feintEffect, feintedDefense } from "./attack-options.mjs";
+export { bodyState, bodyStateSkillMod, attributeStateMod, halvedDodge } from "./body-states.mjs";
+export { foldAccents, slug, rulesName, keyOf, itemNames, refersTo, isArmorPiercing, ammoKind, ammoHeldBy, isPolearm, hasHook, isBow, nameKey } from "./names.mjs";
+export { rangedBlockShields, dodgeVsMissile, rangeBand, aimKey, aimPartKeys, aimPartKey, aimPenalty, matchesAimPart, outnumberedPenaltyFor, protectionSum, magicMissileCost, magicMissileShots } from "./combat.mjs";
+export { resolveOutcome, opportunity, isBlockResult } from "./outcome.mjs";
+export { skillBase, skillCapOf, attributeSkillShift, nerveOf, enduranceOf, loadState, loadToShed, loadRoom, conditionState, conditionPctOf, conditionResourceOf, moveOf, derivedStatOf, moveResourceOf, skillPenaltyOf, skillOverridesOf, sunsignBonusOf, skillCategoryMod, fatiguePenaltyOf, loadKgOf, woundLevelOf, worstVital, conditionOf, effectiveAttribute, skillEslOf, standaloneEslOf } from "./derived.mjs";
+export { itemTotals, gearIsCarried, gearSummary, containerLoad, ownWeight, itemWeight, containerCapacity, directChildren, descendantsOf, containerDepth, containerHeight, canStoreInto, canBeStored, fullContainer, quiverRefusal, movedOf, contentsWeight, containerFill, chestLayout, containerTree, compareKeys, splitQuantity, splitOneQuantity, isUsedUpStack, stackSignature, mergeCandidates, buildTransferCopies } from "./inventory.mjs";
+export { bodyWeightKg, riderBoxes, carriedWeightKg, tokenAreaOf } from "./carrying.mjs";
+export { stateIconClasses, CROSSED_FORMS } from "./state-icon.mjs";
+export { HELPER_GROUPS, HELPER_GROUP, attackable, damageLetters, combatBuckets } from "./combat-helper.mjs";
+export { maneuverTextValues, maneuverWinner, attemptFailed, isImmovable, refusingStatus, refusingStance, stanceEffect, lostTurnReasons } from "./maneuvers.mjs";
+export { locationWeights, strikeLocationIndex, fumbleStumbleKind, impactBonusFor } from "./strike-helpers.mjs";
+export { buildRollMods, rollBonus, actorRollBonus, attributeRoll, skillRoll, additiveRollChanges, forcedOutcome, forceLevel } from "./roll-mods.mjs";
+export { blowBlocked } from "./outcome.mjs";
+export { conditionOfBody, isLootable, isProtectedItem, lootEntries, newLock, renewedLock, canStartLoot, sessionState, revealDelays } from "./loot.mjs";
+export { isDroppable, pileLook, isEmptyDropActor } from "./piles.mjs";
+export { ATTACHED_EFFECT, ATTACHED_ACTION, attachedList, attachEntry, detachAt, attachedEffectAction, asUsedActions } from "./table-attachments.mjs";
+export { shapeBounds, regionCenter, regionConfigOf, regionDataAt, regionSystemOf, regionConfigFromSystem } from "./regions.mjs";
+export { trapEffectIds, isTrapEffect, trapEffects, markerCorner, behaviorRows, goesOff, isArmed, withKnown, withoutKnown, triggerOf, inspectedRows, pickedUpRows, spendsAfterCatch, trapChance, tierRoll, spotRoll, avoidRoll, disarmRoll, momentActions, disarmNeedsRoll, resultOf, unarmsAfterCatch, disarmAward, migrateTrapSettings, trapPartsData, trapRegionShape, trapBehaviorsData, placedTrapSystem, pickedUpItemData, blueprintData, sourceOf, changesRegions, movesToken, isTrapRowPath, trapBase, isTrapData } from "./trap-actors.mjs";
+export { viewKind, stageOf } from "./view-mode.mjs";
+export { stripHtml } from "./html.mjs";
+export { shortValue, changeLines, plainText, isSkippedKey } from "./activity-log.mjs";
+export { giveProblem, receiverOf } from "./giving.mjs";
+export { ingredientOffers, matchIngredients, matchTools, matchFormula, craftableSets, craftableBatch, scaledRows, mergedChips, benchLines, spreadOver, breakSources, tierSkill, mayTry, craftOutcome } from "./crafting.mjs";
+export { containerPath, searchItems } from "./item-search.mjs";
+export { wholeValue, lumpOf, afterTaking, mergedLump, splitLump } from "./measured.mjs";
+export { defaultRowQuantity, normalizeTag, parseTags, tagsText, tagSpec, specAlternatives, normalizeSpec, isMeasuredItem, isMeasuredRow, roundAmount, generalTags, derivedTags, specLabel, hasSpec, expandTags, TAG_VOCABULARY, TAG_PARENTS } from "./tags.mjs";
+export { hasDestroyContent, destroyWaysOf, destroyTypesOf, partsOfType, partItemData, madeItemData } from "./parts.mjs";
+export { responseSecondsOf, resultSecondsOf, askSecondsOf, aimRequest, aimAnswerOf, aimShotOf, gameMacros, inviteGroups, judgeReply, finalRoster, askRequest, answerOf, wagerOf, hasItemNamed, rankingRows, sessionSnapshot, roundOutcome, roundRequests, gameMacroPlan } from "./challenges.mjs";
+export { validCarry, areaOfItem, pathsOf, itemsToMove, itemsToClaim, effectsToMove, effectsToClaim, changeSteps, formNameOk, tokenPicture } from "./forms.mjs";
+export { wholeCount, priceInPfennigs, purseTotal, changeCoins, defaultPayment, paymentWith, coinPiles, spreadCoins } from "./money.mjs";
+export { ruleActive, ruleMatches, marksOf, multiplierFor, isOffered, isPurchasable, sellPrice, isTaken, buyPrice, tradeTotals, dealDelta, isOpenAt } from "./shop.mjs";
+export { shopFromPile, missingGoods } from "./shop-convert.mjs";
+export { potionKey, kindAllowsTarget, coatableWeapon, withinReach, nearbyCreatures, canResistPotion, resistWinner, coatWithToxicity, isPoisonTestLine, doseTests, enabledTargets, lineTarget, lineEffectType, followerIds, linesFor, followerOf, woundFits, heldFrom, appliedKeys, isRepeatDose, delaySeconds, lineEffectData, followerData, keptFollowers, startedFollower, startUpdate } from "./potions.mjs";
+export { isToxicityChange, isToxicityEffect, toxicityEffectData, isEditedToxicityEffect, toxicityPlan } from "./toxicity.mjs";
+export { normalizeAngle, angleDifference, pointInSector, tokenSamplePoints, testCones, toDeg, unit, distance, centreOf, topLeftOf, radiusOf, rayInBox, rayInCircle } from "./patrol-geometry.mjs";
+export { directionCandidates, directionWeight, chooseDirection, cellKey, computeSpeed, patrolSpeed, shouldStop, stopDuration, walkDistance, walksThroughTraps, trapBlocksGuard } from "./patrol-walk.mjs";
+export { initialState, isSpotting, latchStep, afterStop, afterArrival, afterSuspiciousDelay, afterLooking, patrolHold } from "./patrol-state.mjs";
+export { normalizePath, pathKind, nextWaypoint, nearestWaypoint, waypointLabel, routeColor, pickRouteColor } from "./patrol-path.mjs";
+export { patrolSettingsOf, withReactionParam, clampSpeed, walkMultiplier, nextAwareness, effectiveSettings } from "./patrol-settings.mjs";
+export { pauseGame, investigate, reactionById } from "./patrol-reactions.mjs";
+export { injuryDataOf, splitActionPlace, resolveInjurySide, randomPlace, injuryPlaces } from "./action-injury.mjs";

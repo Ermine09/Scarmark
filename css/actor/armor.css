@@ -1,0 +1,402 @@
+/* Actor sheet Armor tab: two Combat tab boxes (combat-section): the hit locations around the figure, and the list of the armor. The mannequin rules (.sm-mannequin, its tip and colors) are shared with the armor item sheet. */
+
+/* The GM's "+ Vložiti" and "- Odníti" of the locations box: in its legend, which spans the frame (the stubs of the line at both ends are the padding of the box), so the title stands at the left, the line runs on to the links and the links end the row. The line between them is the ::after. */
+.scarmark .armor-locations > legend {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0 0 0 6px;
+  box-sizing: border-box;
+}
+
+.scarmark .armor-locations > legend:has(.armor-locations-actions)::after {
+  content: "";
+  order: 1;
+  flex: 1;
+  margin: 0 6px;
+  border-top: var(--sm-line);
+}
+
+.scarmark .armor-locations-actions {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  padding: 0 6px;
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.scarmark .armor-locations-actions a {
+  cursor: pointer;
+}
+
+.scarmark .armor-locations-actions a:hover,
+.scarmark .armor-locations-actions a[aria-pressed="true"] {
+  color: var(--sm-accent);
+}
+
+.scarmark .armor-locations-sep {
+  color: var(--sm-text-muted);
+}
+
+/* The locations that have neither a table nor a part of the figure, named while deleting. */
+.scarmark .armor-loose {
+  display: none;
+  flex-wrap: wrap;
+  gap: var(--sm-gap-sm);
+  margin: 0 0 var(--sm-gap-md);
+}
+
+.scarmark .armor-locations.is-removing .armor-loose {
+  display: flex;
+}
+
+.scarmark .armor-loose a {
+  cursor: pointer;
+  padding: 1px 8px;
+  border: 1px dashed var(--sm-accent);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text);
+}
+
+/* While deleting: the tables of the locations are outlined and a click on one picks it (the figure's parts take the hand cursor from the mannequin). */
+.scarmark .armor-locations.is-removing .armor-box {
+  cursor: pointer;
+  outline: 1px dashed var(--sm-accent);
+  outline-offset: 2px;
+}
+
+.scarmark .armor-empty {
+  margin: 0;
+  color: var(--sm-text-muted);
+  font-style: italic;
+}
+
+/* The doll: the boxes of the figure's right side, the figure, the boxes of its left side, and the aspect buttons under the figure. Both columns are subgrids of the same eight rows, so the boxes of a pair stand side by side and each row is as high as its higher box. The doll is only as wide as it needs (centered): the two box columns are equal (1fr of a max-content grid), as wide as the widest head of a box (name, the four numbers, ODL; the piece rows below take no part), and the figure between them is as tall as the columns (sheets/armor-doll.mjs sets --armor-figure-width and measures the lines from where the boxes really are). A narrow sheet makes the boxes narrower, the names then end in an ellipsis. */
+.scarmark .armor-doll {
+  position: relative;
+  display: grid;
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr) var(--armor-figure-width, 190px) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 14px;
+  row-gap: 6px;
+}
+
+/* The boxes of a side stand one under the other from the top. The column is at least as tall as the figure can be (the figure is as tall as the higher column), so a few boxes do not make the mannequin small. */
+.scarmark .armor-column {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  grid-row: 1;
+  min-height: var(--armor-doll-min-height, 380px);
+}
+
+.scarmark .armor-column:first-child { grid-column: 1; }
+.scarmark .armor-column:last-child { grid-column: 3; }
+
+.scarmark .armor-box {
+  box-sizing: border-box;
+  min-width: 0;
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-surface);
+  padding: 0 6px 3px;
+  font-size: var(--sm-fs-sm);
+  transition: border-color 0.1s, box-shadow 0.1s;
+}
+
+/* A box whose part (or the box itself) is pointed at. */
+.scarmark .armor-box.is-marked {
+  border-color: var(--sm-accent);
+  box-shadow: 0 0 0 1px var(--sm-accent);
+}
+
+/* The head and the rows end in the same column, the durability (34 px), so the numbers stand under their title. */
+.scarmark .armor-box-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  box-sizing: border-box;
+  min-height: 22px;
+  margin-bottom: 2px;
+  border-bottom: var(--sm-rule-accent);
+}
+
+/* The name of a location in the sheet font, as the names in the tables. */
+.scarmark .armor-box-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  color: var(--sm-text);
+}
+
+/* The four protection numbers: compact, so the name keeps its room, in figures of one width. */
+.scarmark .armor-box-values {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 7px;
+  white-space: nowrap;
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scarmark .armor-box-values strong {
+  color: var(--sm-text);
+}
+
+.scarmark .armor-box-dur {
+  flex: 0 0 34px;
+  text-align: center;
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+  cursor: help;
+}
+
+.scarmark .armor-box-natural {
+  color: var(--sm-text-muted);
+}
+
+/* One row per piece: the layer (on the first piece of a layer), the name, the durability at this location. Its width is the box's and adds nothing to it (width 0, at least the box), so a long piece name does not widen the column but ends in an ellipsis. */
+.scarmark .armor-box-layer {
+  width: 0;
+  min-width: 100%;
+}
+
+.scarmark .armor-box-layer {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  box-sizing: border-box;
+  min-height: 19px;
+  border-bottom: 1px solid var(--sm-border-faint);
+}
+
+.scarmark .armor-box-layer:last-child {
+  border-bottom: none;
+}
+
+.scarmark .armor-layer-no {
+  flex: 0 0 32px;
+  white-space: nowrap;
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .armor-piece-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The durability reads as a number and shows it is a field when pointed at or typed in. */
+.scarmark .armor-box input.armor-piece-dur,
+.scarmark .armor-box span.armor-piece-dur {
+  flex: 0 0 34px;
+  box-sizing: border-box;
+  width: 34px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  text-align: center;
+  font-size: var(--sm-fs-sm);
+  line-height: 15px;
+  font-variant-numeric: tabular-nums;
+  color: var(--sm-text);
+}
+
+.scarmark .armor-box input.armor-piece-dur {
+  border: 1px solid transparent;
+  border-radius: var(--sm-radius);
+  background: transparent;
+  appearance: textfield;
+}
+
+.scarmark .armor-box input.armor-piece-dur::-webkit-inner-spin-button,
+.scarmark .armor-box input.armor-piece-dur::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.scarmark .armor-box input.armor-piece-dur:hover,
+.scarmark .armor-box input.armor-piece-dur:focus {
+  border-color: var(--sm-border);
+  background: var(--sm-bg);
+}
+
+.scarmark .armor-piece.destroyed .armor-piece-name,
+.scarmark .armor-piece.destroyed input.armor-piece-dur {
+  text-decoration: line-through;
+  color: var(--sm-accent);
+}
+
+/* ---------- The figure ---------- */
+/* The colors sheets/mannequin.mjs draws with: the tint of a part (on the Armor tab as deep as its layers or its protection, config/ui.mjs MANNEQUIN_SHADES; on an armor piece where the piece covers), the part under the pointer, a part the actor or the wearer lacks. */
+.scarmark {
+  --sm-mannequin-tint: var(--sm-accent);
+  --sm-mannequin-pointed: var(--sm-info);
+  --sm-mannequin-absent: rgb(20 20 22 / 72%);
+}
+
+:where(.theme-light) .scarmark,
+.scarmark.theme-light {
+  --sm-mannequin-absent: rgb(234 226 209 / 80%);
+}
+
+.scarmark .sm-mannequin {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 502 / 1482;
+}
+
+.scarmark .sm-mannequin.sm-mannequin-pick {
+  cursor: pointer;
+}
+
+/* Pictures that did not load leave no empty frame. */
+.scarmark .sm-mannequin.sm-mannequin-failed {
+  display: none;
+}
+
+/* The name of the part under the pointer, above the pointer. */
+.scarmark .sm-mannequin-tip {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, calc(-100% - 12px));
+  padding: 2px 7px;
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-bg);
+  color: var(--sm-text);
+  font-size: var(--sm-fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: var(--sm-shadow-popup);
+}
+
+.scarmark .sm-mannequin-tip[hidden] {
+  display: none;
+}
+
+/* The figure's area is as high as the columns and adds nothing to their height (contain: size); the figure stands in its middle. */
+.scarmark .armor-figure {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  contain: size;
+  display: flex;
+  align-items: center;
+}
+
+/* All, then one button per damage aspect, in one row under the figure; the pressed one is the accent. */
+.scarmark .armor-aspects {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: center;
+  gap: var(--sm-gap-sm);
+  margin-top: var(--sm-gap-sm);
+}
+
+.scarmark .armor-aspects button {
+  flex: 0 0 auto;
+  width: auto;
+  min-width: 64px;
+  height: 22px;
+  padding: 0 10px;
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-surface);
+  color: var(--sm-text);
+  font-size: var(--sm-fs-sm);
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.scarmark .armor-aspects button[aria-pressed="true"] {
+  border-color: var(--sm-accent);
+  background: var(--sm-accent);
+  color: var(--sm-bg);
+}
+
+/* The number of the picked aspect in every box. */
+.scarmark .armor-doll[data-aspect="blunt"] [data-aspect="blunt"],
+.scarmark .armor-doll[data-aspect="blunt"] [data-aspect="blunt"] strong,
+.scarmark .armor-doll[data-aspect="edged"] [data-aspect="edged"],
+.scarmark .armor-doll[data-aspect="edged"] [data-aspect="edged"] strong,
+.scarmark .armor-doll[data-aspect="piercing"] [data-aspect="piercing"],
+.scarmark .armor-doll[data-aspect="piercing"] [data-aspect="piercing"] strong,
+.scarmark .armor-doll[data-aspect="fire"] [data-aspect="fire"],
+.scarmark .armor-doll[data-aspect="fire"] [data-aspect="fire"] strong {
+  color: var(--sm-accent);
+}
+
+.scarmark .armor-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scarmark .doll-line path {
+  fill: none;
+  stroke: var(--sm-text-muted);
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.scarmark .doll-line circle {
+  fill: var(--sm-text);
+}
+
+/* The line of a marked box. */
+.scarmark .doll-line.is-marked path {
+  stroke: var(--sm-accent);
+  stroke-width: 2;
+  opacity: 1;
+}
+
+.scarmark .doll-line.is-marked circle {
+  fill: var(--sm-accent);
+}
+
+/* Locations the figure has no place for (animals, tails). The boxes stand one under the other in columns, as the two columns of the figure do, so none hangs in the air above a taller neighbour: a column is filled from the top down, then the next one. */
+.scarmark .armor-others {
+  column-width: 280px;
+  column-gap: 6px;
+  margin-top: var(--sm-gap-md);
+}
+
+.scarmark .armor-others > .armor-box {
+  break-inside: avoid;
+  margin-bottom: 6px;
+}
+
+/* The locations of a piece, separated by commas. */
+.scarmark .armor-place {
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .armor-place:not(:last-child)::after {
+  content: ", ";
+}
+
+.scarmark .armor-place.destroyed {
+  text-decoration: line-through;
+  color: var(--sm-accent);
+}

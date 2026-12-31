@@ -1,0 +1,41 @@
+{{!-- The sheet of a trap actor (sheets/actor-trap-sheet.mjs). Context: document, trap (view/trap-view.mjs buildTrapForm), known, placedBy (the name of the user who put it on the map, or none), canEditKnown (the GM: knownList {uuid, name} as chips with a cross, knownCandidates {uuid, name} for the select), canPickUp. --}}
+<section class="trap-actor-body">
+
+  <header class="sheet-header">
+    <img class="portrait" src="{{document.img}}" data-action="editImage" alt="" />
+    <input type="text" name="name" value="{{document.name}}" placeholder="{{localize 'SCARMARK.TrapActor.namePlaceholder'}}" />
+    {{#if canPickUp}}
+    <button type="button" data-action="pickUp"><i class="fa-solid fa-hand"></i> {{localize 'SCARMARK.TrapActor.pickUp'}}</button>
+    {{/if}}
+  </header>
+
+  <fieldset class="effect-box">
+    <legend class="sm-box-title">{{localize 'SCARMARK.TrapActor.onMap'}}</legend>
+    {{#if placedBy}}<p class="effect-hint">{{localize 'SCARMARK.TrapActor.placedBy'}}: {{placedBy}}</p>{{/if}}
+    {{#if canEditKnown}}
+    <div class="trap-known">
+      <span class="effect-hint">{{localize 'SCARMARK.TrapActor.knownBy'}}:</span>
+      {{#each knownList}}
+      <span class="patrol-chip sm-chip">{{name}} <a class="sm-chip-remove" data-action="removeKnown" data-uuid="{{uuid}}" title="{{localize 'SCARMARK.TrapActor.removeKnown'}}" aria-label="{{localize 'SCARMARK.TrapActor.removeKnown'}}"><i class="fa-solid fa-xmark"></i></a></span>
+      {{else}}
+      <span class="effect-hint">{{localize 'SCARMARK.None'}}</span>
+      {{/each}}
+      <select data-add-known aria-label="{{localize 'SCARMARK.TrapActor.addKnown'}}">
+        <option value="">{{localize 'SCARMARK.TrapActor.addKnown'}}</option>
+        {{#each knownCandidates}}<option value="{{uuid}}">{{name}}</option>{{/each}}
+      </select>
+      <button type="button" data-action="addAllPlayers"><i class="fa-solid fa-users"></i> {{localize 'SCARMARK.TrapActor.addAllPlayers'}}</button>
+    </div>
+    {{else}}
+    <p class="effect-hint">{{localize 'SCARMARK.TrapActor.knownBy'}}: {{#if known}}{{known}}{{else}}{{localize 'SCARMARK.None'}}{{/if}}</p>
+    {{/if}}
+  </fieldset>
+
+  <fieldset class="effect-box">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Description'}}</legend>
+    <prose-mirror name="system.description" value="{{document.system.description}}"></prose-mirror>
+  </fieldset>
+
+  {{> "systems/scarmark/templates/trap/trap-form.hbs" trap=trap}}
+
+</section>

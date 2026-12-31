@@ -1,0 +1,10 @@
+{{!-- The GM's box with the stable key of the item (module/sheets/key-field.mjs). --}}
+{{#if @root.keyField}}
+<fieldset class="sm-box sm-key">
+  <legend class="sm-box-title">{{localize 'SCARMARK.Key.title'}}</legend>
+  <div class="field">
+    <label class="plain-label">{{localize 'SCARMARK.Key.label'}}</label>
+    <input type="text" name="{{@root.keyField.keyName}}" value="{{@root.keyField.key}}" placeholder="{{@root.keyField.placeholder}}" title="{{localize 'SCARMARK.Key.hint'}}" />
+  </div>
+</fieldset>
+{{/if~}}

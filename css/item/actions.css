@@ -1,0 +1,214 @@
+/* The Actions panel (templates/common/actions-panel.hbs). Not item-specific: it styles the panel wherever it is placed. */
+
+.scarmark .actions-panel {
+  margin-top: 14px;
+}
+
+/* Header and rows share one grid, like the Effects tab: name | what | the icons (switch, load, save, bin) (minmax(0, ..) keeps the columns put). */
+.scarmark .actions-panel .actions-header,
+.scarmark .actions-panel .action-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 88px;
+  gap: var(--sm-gap-md);
+  align-items: center;
+}
+
+.scarmark .actions-panel .sm-add {
+  grid-column: span 1;
+  justify-self: end;
+}
+
+.scarmark .actions-panel .update-actions {
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.scarmark .actions-panel .action-what {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .actions-panel .actions-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The body of an action compendium entry (templates/item/parts/action-entry.hbs): the lines of its action with no head, Add link or bin. */
+.scarmark .actions-panel .action-fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-sm);
+  padding: 6px 0;
+}
+
+.scarmark .actions-panel .action-fields + .action-fields {
+  border-top: var(--sm-line);
+}
+
+/* One row per action, like an effect: the name, then the switch and the bin on the right. A row drags out as a copy of its action. */
+.scarmark .actions-panel .action-entry {
+  padding: 4px 0;
+  border-bottom: var(--sm-line);
+  cursor: grab;
+}
+
+.scarmark .actions-panel .action-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* An action that waits for a test sits under it, indented one step per test of its chain (row.depth in --sm-depth). */
+.scarmark .actions-panel .action-chained .action-label {
+  padding-left: calc(var(--sm-depth, 1) * 14px);
+}
+
+.scarmark .actions-panel .action-chained .action-label::before {
+  content: "\21B3\00A0";
+  color: var(--sm-text-muted);
+  font-weight: 400;
+}
+
+/* The panel while an action or an Action entry is dragged over it. */
+.scarmark .actions-panel.sm-drop-target {
+  outline: 2px dashed var(--sm-accent);
+  outline-offset: 2px;
+}
+
+.scarmark .actions-panel .action-name {
+  flex: 1 1 0;
+  min-width: 0;
+  font-weight: 700;
+}
+
+.scarmark .actions-panel .action-line {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+}
+
+/* The lines of one action (templates/common/action-fields.hbs) reuse the item sheets' label and row font (item/common.css), wherever the panel is embedded: an item sheet, the effect-style boxes of the region behavior sheet, the standalone action-editor window, or an action compendium entry. */
+.scarmark .actions-panel .action-line :is(select, input[type="text"], input[type="number"]) {
+  flex: 1 1 0;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .actions-panel .action-word {
+  font-family: inherit;
+  font-size: var(--sm-fs-sm);
+  font-weight: 700;
+  min-width: 3.2em;
+}
+
+.scarmark .actions-panel .action-toggle {
+  cursor: pointer;
+}
+
+/* The row's icons share the last column, so none of them can wrap onto a line of its own. */
+/* A switched-off action stays in the list but looks inactive; the switch and the bin stay readable. */
+.scarmark .actions-panel .action-off .action-label {
+  opacity: 0.5;
+}
+
+.scarmark .actions-panel :is(.action-load, .action-save) {
+  cursor: pointer;
+}
+
+.scarmark .actions-panel .action-empty {
+  color: var(--sm-text-muted);
+}
+
+/* The "Synchronize children" link of an action compendium entry's own sheet (templates/item/parts/action-entry.hbs), above its action-fields; the effect sheet's own version sits next to its header (item/effect-sheet.css). */
+.scarmark .action-entry-sync {
+  margin-bottom: 8px;
+}
+
+.scarmark .action-entry-sync .sync-children {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-size: var(--sm-fs-sm);
+}
+
+/* The number of tiles of "tokens in range": a small box, not a full line like the roll-downs. */
+.scarmark .actions-panel .action-line input.action-range {
+  flex: 0 0 4.5em;
+  width: 4.5em;
+  text-align: center;
+}
+
+/* The sheet of a saved region (sheets/item-region-sheet.mjs). */
+.scarmark .region-item-body .region-shapes { list-style: none; margin: 0 0 0.4em; padding: 0; }
+.scarmark .region-item-body .region-none { opacity: 0.6; font-style: italic; }
+.scarmark .region-item-body .region-shape-tools { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.scarmark .region-item-body .region-colour { display: inline-flex; align-items: center; gap: 0.5em; }
+.scarmark .region-item-body .region-actions { margin-top: 0.5em; }
+
+/* The two-forms box of a message (male|female): a check box with the venus-mars icon, only in a gendered interface language. */
+.scarmark .actions-panel .action-forms {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+  color: var(--sm-text-muted);
+  cursor: pointer;
+}
+
+.scarmark .actions-panel .action-forms:has(input:checked) {
+  color: var(--sm-gold);
+}
+
+/* The Parts tab of a gear item (templates/item/gear/parts.hbs): name | way of destroying | quantity | bin, in one row; the header shares the grid. */
+.scarmark .parts-panel .actions-header,
+.scarmark .parts-panel .part-row {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 4.5em 28px;
+}
+
+.scarmark .parts-panel .actions-header .sm-add {
+  grid-column: 3 / span 2;
+}
+
+.scarmark .parts-panel .part-row {
+  cursor: default;
+}
+
+.scarmark .parts-panel .part-row select,
+.scarmark .parts-panel .part-row input[type="text"],
+.scarmark .parts-panel .part-row input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .parts-panel .part-row .col-tools {
+  justify-content: center;
+}
+
+.scarmark .parts-panel .actions-header .col-action,
+.scarmark .parts-panel .actions-header .col-what {
+  min-width: 0;
+}
+
+.scarmark .parts-panel .parts-destroy {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sm-gap-md);
+  margin-top: 10px;
+}
+
+.scarmark .parts-tag-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.scarmark .parts-tags-title { font-weight: bold; margin-right: 2px; }
+.scarmark .parts-tag.derived { opacity: 0.55; border-style: dashed; }
+.scarmark .parts-tag-add { width: auto; padding: 0 8px; }

@@ -1,0 +1,221 @@
+{{!-- A slider with its number beside it (sheets/patrol-tab.mjs wireSliderOutputs keeps the number, and the wedge of an angle, in step while it is dragged). Parameters: label (lang key), name (stored path), value, min, max, step, kind (speed, degrees, percent), wedge (draw the angle), factor (the wedge is this many times the value; 2 for a sweep of plus and minus). --}}
+{{#*inline "patrolSlider"}}
+<label class="patrol-field">
+  <span>{{localize label}}</span>
+  <span class="patrol-slider">
+    <input type="range" class="sm-slider" min="{{min}}" max="{{max}}" step="{{step}}" name="{{name}}" value="{{value}}" data-patrol-slider="{{kind}}"{{#if factor}} data-wedge-factor="{{factor}}"{{/if}} />
+    <output></output>
+    {{#if wedge}}<svg class="patrol-wedge" viewBox="-18 -18 36 36" aria-hidden="true"><circle r="16" /><path data-patrol-wedge d="" /></svg>{{/if}}
+  </span>
+</label>
+{{/inline}}
+{{!-- A number with a minus and a plus beside it, so the GM does not have to type (sheets/patrol-tab.mjs wireSteppers). Parameters: label (lang key), name, value, step, min. --}}
+{{#*inline "patrolStepper"}}
+<span class="patrol-field">
+  <span>{{localize label}}</span>
+  <span class="patrol-stepper">
+    <button type="button" data-step-for="{{name}}" data-step="-{{step}}" aria-label="-"><i class="fa-solid fa-minus"></i></button>
+    <input type="number" step="{{step}}" min="{{min}}" name="{{name}}" value="{{value}}" />
+    <button type="button" data-step-for="{{name}}" data-step="{{step}}" aria-label="+"><i class="fa-solid fa-plus"></i></button>
+    {{#if unit}}<span class="patrol-unit">{{unit}}</span>{{/if}}
+  </span>
+</span>
+{{/inline}}
+{{!-- An (i) that explains on hover (Foundry's tooltip). Parameter: text (already localized). --}}
+{{#*inline "patrolInfo"}}<i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{text}}" aria-label="{{text}}"></i>{{/inline}}
+{{!-- The "copy to another token" link at the right end of a box's title line (css: .patrol-box-actions). Parameter: section (movement, alert). --}}
+{{#*inline "patrolCopy"}}
+<span class="patrol-box-actions"><a data-copy-section="{{section}}" title="{{localize 'SCARMARK.Patrol.Copy.title'}}"><i class="fa-solid fa-copy"></i> {{localize 'SCARMARK.Patrol.Copy.short'}}</a></span>
+{{/inline}}
+{{!-- One cone of the selected level: its width and length (stored paths) and its reactions. A reaction's parameters have no name: sheets/patrol-tab.mjs writes the whole list of the cone back, because a form cannot address one element of a stored list. --}}
+{{#*inline "patrolCone"}}
+<div class="patrol-cone">
+  <span class="effect-label">{{localize legend}}</span>
+  {{> patrolSlider label="SCARMARK.Patrol.Profile.angle" name=(concat "system.patrol.profiles." level "." cone ".angle") value=data.angle min=0 max=360 step=1 kind="degrees" wedge=true}}
+  {{> patrolStepper label="SCARMARK.Patrol.Profile.range" name=(concat "system.patrol.profiles." level "." cone ".range") value=data.range min=0 step=1 unit=unit}}
+  {{#if reactions.length}}<span class="patrol-note">{{localize 'SCARMARK.Patrol.Profile.reactions'}}</span>{{/if}}
+  {{#each reactions as |reaction|}}
+  <div class="patrol-field patrol-reaction">
+    <span>{{localize reaction.label}}</span>
+    {{#each reaction.params as |param|}}
+    <label class="patrol-inline">
+      <span>{{localize param.label}}</span>
+      <input type="number" step="1" min="0" value="{{param.value}}" data-patrol-level="{{reaction.level}}" data-patrol-cone="{{reaction.cone}}" data-patrol-index="{{reaction.index}}" data-patrol-param="{{param.key}}" />
+    </label>
+    {{/each}}
+  </div>
+  {{/each}}
+</div>
+{{/inline}}
+<div class="tab patrol{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="patrol">
+
+  {{#if patrolTab}}
+
+  {{!-- The path (docs/PATROLS.md "Path"): random wandering, or the locations the token walks between, set on the map. The controls have no name: sheets/patrol-tab.mjs writes them into the token's flag, not the actor. --}}
+  {{#if patrolPath}}
+  <fieldset class="effect-box patrol-box patrol-path">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Patrol.Path.title'}}{{#if patrolPath.hasToken}} <span class="patrol-note">{{patrolPath.tokenName}}</span>{{/if}}{{#if patrolPath.points.length}}<span class="patrol-box-actions"><a data-path-copy title="{{localize 'SCARMARK.Patrol.Path.copyTitle'}}"><i class="fa-solid fa-copy"></i> {{localize 'SCARMARK.Patrol.Copy.short'}}</a></span>{{/if}}</legend>
+    {{#if patrolPath.hasToken}}
+    <div class="patrol-row">
+      <span class="patrol-seg" role="group" aria-label="{{localize 'SCARMARK.Patrol.Path.title'}}">
+        <button type="button" data-path-mode value="random" aria-pressed="{{#if patrolPath.isPath}}false{{else}}true{{/if}}"><i class="fa-solid fa-shuffle"></i> {{localize 'SCARMARK.Patrol.Path.modeRandom'}}</button>
+        <button type="button" data-path-mode value="path" aria-pressed="{{#if patrolPath.isPath}}true{{else}}false{{/if}}"><i class="fa-solid fa-route"></i> {{localize 'SCARMARK.Patrol.Path.modePath'}}</button>
+      </span>
+      {{> patrolInfo text=(concat (localize 'SCARMARK.Patrol.Path.forToken' name=patrolPath.tokenName) " " (localize patrolPath.hint))}}
+    </div>
+    {{#if patrolPath.isPath}}
+    <div class="patrol-row">
+      {{#each patrolPath.points as |point|}}
+      <span class="patrol-chip sm-chip" title="{{point.x}}, {{point.y}}">{{point.label}} <a data-path-remove="{{point.index}}" title="{{localize 'SCARMARK.Patrol.Path.remove'}}"><i class="fa-solid fa-xmark"></i></a></span>
+      {{/each}}
+      <a class="sm-add" data-path-add title="{{localize 'SCARMARK.Patrol.Path.add'}}"><i class="fa-solid fa-location-dot"></i> {{localize 'SCARMARK.Patrol.Path.add'}}</a>
+    </div>
+    {{#if patrolPath.showLoop}}
+    <div class="patrol-row">
+      <span class="patrol-seg" role="group" aria-label="{{localize 'SCARMARK.Patrol.Path.loopLabel'}}">
+        {{#each patrolPath.loops as |loop|}}
+        <button type="button" data-path-loop value="{{loop.id}}" aria-pressed="{{#if loop.selected}}true{{else}}false{{/if}}">{{localize loop.label}}</button>
+        {{/each}}
+      </span>
+    </div>
+    {{/if}}
+    {{#if patrolPath.showDiameter}}
+    <div class="patrol-row">
+      <label class="patrol-field">
+        <span>{{localize 'SCARMARK.Patrol.Path.diameter'}}</span>
+        <span class="patrol-stepper"><input type="number" step="1" min="1" value="{{patrolPath.diameter}}" data-path-diameter /><span class="patrol-unit">{{patrolPath.unitLabel}}</span></span>
+      </label>
+    </div>
+    {{/if}}
+    {{/if}}
+    {{else}}
+    <p class="hint">{{localize 'SCARMARK.Patrol.switchNoToken'}}</p>
+    {{/if}}
+  </fieldset>
+  {{/if}}
+
+  <fieldset class="effect-box patrol-box">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Patrol.Movement.title'}}{{#if patrolScope}} {{> patrolInfo text=(localize patrolScope)}}{{/if}}{{> patrolCopy section="movement"}}</legend>
+
+    <div class="patrol-row">
+      {{#if patrolTab.movement.speedRandom}}
+      <span class="patrol-field">
+        <span>{{localize 'SCARMARK.Patrol.Movement.speed'}}</span>
+        <span class="patrol-stepper">
+          <input type="number" step="0.01" min="{{patrolTab.speedSlider.min}}" max="{{patrolTab.speedSlider.max}}" name="system.patrol.movement.speedMin" value="{{patrolTab.movement.speedMin}}" />
+          <span class="patrol-unit">-</span>
+          <input type="number" step="0.01" min="{{patrolTab.speedSlider.min}}" max="{{patrolTab.speedSlider.max}}" name="system.patrol.movement.speedMax" value="{{patrolTab.movement.speedMax}}" />
+          <span class="patrol-unit">&times;</span>
+        </span>
+      </span>
+      {{else}}
+      {{> patrolSlider label="SCARMARK.Patrol.Movement.speed" name="system.patrol.movement.speed" value=patrolTab.movement.speed min=patrolTab.speedSlider.min max=patrolTab.speedSlider.max step=patrolTab.speedSlider.step kind="speed"}}
+      {{/if}}
+      <label class="checkbox-label" title="{{localize 'SCARMARK.Patrol.Movement.speedRandomHint'}}">
+        <input type="checkbox" name="system.patrol.movement.speedRandom" {{#if patrolTab.movement.speedRandom}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Movement.speedRandom'}}
+      </label>
+    </div>
+
+    <div class="patrol-row">
+      <span class="patrol-note">{{localize 'SCARMARK.Patrol.Movement.speedBasis'}}</span>
+      <label class="checkbox-label">
+        <input type="radio" name="system.patrol.movement.speedBasis" value="foundry" {{#if (eq patrolTab.movement.speedBasis "foundry")}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Movement.speedBasisFoundry'}}
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="system.patrol.movement.speedBasis" value="move" {{#if (eq patrolTab.movement.speedBasis "move")}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Movement.speedBasisMove'}}
+      </label>
+    </div>
+
+    <div class="patrol-row">
+      <label class="checkbox-label">
+        <input type="checkbox" name="system.patrol.movement.opensDoors" {{#if patrolTab.movement.opensDoors}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Movement.opensDoors'}}
+      </label>
+      <label class="checkbox-label">
+        <input type="checkbox" name="system.patrol.movement.intangible" {{#if patrolTab.movement.intangible}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Movement.intangible'}}
+      </label>
+    </div>
+  </fieldset>
+
+  {{!-- Everything below belongs to the alert level that is selected: its gaze, its two cones and their reactions, its stops. The fields write into system.patrol.profiles.<level>. --}}
+  <fieldset class="effect-box patrol-box">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Patrol.Profile.title'}}{{#if patrolScope}} {{> patrolInfo text=(localize patrolScope)}}{{/if}}{{> patrolCopy section="alert"}}</legend>
+
+    <div class="patrol-row">
+      <span class="patrol-seg patrol-levels" role="group" aria-label="{{localize 'SCARMARK.Patrol.Profile.title'}}">
+        {{#each patrolTab.awareness.levels as |level|}}
+        <button type="button" data-patrol-level value="{{level.id}}" aria-pressed="{{#if level.selected}}true{{else}}false{{/if}}"{{#if level.current}} title="{{localize 'SCARMARK.Patrol.Level.inUse'}}"{{/if}}><i class="fa-solid {{level.icon}}"></i> {{localize level.label}}{{#if level.current}} <i class="fa-solid fa-circle patrol-dot" aria-label="{{localize 'SCARMARK.Patrol.Level.inUse'}}"></i>{{/if}}</button>
+        {{/each}}
+      </span>
+      {{#if patrolTab.awareness.editingOther}}<a class="patrol-use" data-patrol-use-level="{{patrolTab.awareness.selected}}"><i class="fa-solid fa-check"></i> {{localize 'SCARMARK.Patrol.Level.use'}}</a>{{/if}}
+      {{> patrolInfo text=(localize 'SCARMARK.Patrol.Level.info')}}
+    </div>
+
+    <div class="patrol-cones">
+      {{> patrolCone cone="active" legend="SCARMARK.Patrol.Profile.activeCone" data=patrolTab.profile.active reactions=patrolTab.profile.reactions.active level=patrolTab.awareness.selected unit=patrolTab.unitLabel}}
+      {{> patrolCone cone="passive" legend="SCARMARK.Patrol.Profile.passiveCone" data=patrolTab.profile.passive reactions=patrolTab.profile.reactions.passive level=patrolTab.awareness.selected unit=patrolTab.unitLabel}}
+    </div>
+
+    <div class="patrol-row">
+      <span class="patrol-note">{{localize 'SCARMARK.Patrol.Gaze.title'}}</span>
+      <label class="checkbox-label">
+        <input type="radio" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.gaze.mode" value="follows" {{#if (eq patrolTab.gaze.mode "follows")}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Gaze.follows'}}
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.gaze.mode" value="turns" {{#if (eq patrolTab.gaze.mode "turns")}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Gaze.turns'}}
+      </label>
+      {{#if (eq patrolTab.gaze.mode "turns")}}
+      <label class="checkbox-label">
+        <input type="radio" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.gaze.sweep" value="random" {{#if (eq patrolTab.gaze.sweep "random")}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Gaze.sweepRandom'}}
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.gaze.sweep" value="degrees" {{#if (eq patrolTab.gaze.sweep "degrees")}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Gaze.sweepDegrees'}}
+      </label>
+      {{/if}}
+    </div>
+
+    {{!-- Both are used in every mode: the sweep while turning the head and while looking around at a stop, the turning speed also when the guard turns to what it saw. --}}
+    <div class="patrol-cones">
+      {{> patrolSlider label="SCARMARK.Patrol.Gaze.sweepDegreesValue" name=(concat "system.patrol.profiles." patrolTab.awareness.selected ".gaze.sweepDegrees") value=patrolTab.gaze.sweepDegrees min=0 max=180 step=1 kind="degrees" wedge=true factor=2}}
+      {{> patrolStepper label="SCARMARK.Patrol.Gaze.turnSpeed" name=(concat "system.patrol.profiles." patrolTab.awareness.selected ".gaze.turnSpeed") value=patrolTab.gaze.turnSpeed min=0 step=5}}
+    </div>
+
+    <div class="patrol-row">
+      <label class="checkbox-label">
+        <input type="checkbox" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.stops.enabled" {{#if patrolTab.stops.enabled}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Stops.title'}}
+      </label>
+    </div>
+    {{#if patrolTab.stops.enabled}}
+    <div class="patrol-cones">
+      {{> patrolSlider label="SCARMARK.Patrol.Profile.stopChance" name=(concat "system.patrol.profiles." patrolTab.awareness.selected ".stopChance") value=patrolTab.profile.stopChance min=0 max=100 step=1 kind="percent"}}
+      <span class="patrol-field">
+        <span>{{localize 'SCARMARK.Patrol.Stops.duration'}} {{> patrolInfo text=(localize 'SCARMARK.Patrol.Stops.durationHint')}}</span>
+        <span class="patrol-stepper">
+          <input type="number" step="1" min="0" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.stops.minSec" value="{{patrolTab.stops.minSec}}" />
+          <span class="patrol-unit">-</span>
+          <input type="number" step="1" min="0" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.stops.maxSec" value="{{patrolTab.stops.maxSec}}" />
+          <span class="patrol-unit">{{localize 'SCARMARK.Patrol.Stops.seconds'}}</span>
+        </span>
+      </span>
+    </div>
+    <div class="patrol-row">
+      <label class="checkbox-label">
+        <input type="checkbox" name="system.patrol.profiles.{{patrolTab.awareness.selected}}.stops.lookAround" {{#if patrolTab.stops.lookAround}}checked{{/if}} />
+        {{localize 'SCARMARK.Patrol.Stops.lookAround'}}
+      </label>
+    </div>
+    {{/if}}
+  </fieldset>
+
+  {{/if}}
+
+</div>

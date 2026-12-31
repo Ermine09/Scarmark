@@ -1,0 +1,11 @@
+{{!-- A template written the right way round: a fixture for tests/lang-guard.test.mjs. Every text comes from a lang key; the English in here is a class name, a field path or a comment. --}}
+<section class="sm-box sm-row-2">
+  <h3>{{localize "SCARMARK.Burden"}}</h3>
+  <input type="text" name="system.race" placeholder="{{localize 'SCARMARK.Race'}}" />
+  <img src="{{actor.img}}" alt="" />
+  <a data-action="rollMend" title="{{localize 'SCARMARK.Injury.mendRoll'}}" aria-label="{{localize 'SCARMARK.Injury.mend'}}"><i class="fa-solid fa-dice"></i></a>
+  <select name="system.side">
+    {{#each sides}}<option value="{{this.key}}">{{this.label}}</option>{{/each}}
+  </select>
+  <span class="col-weight">{{localize "SCARMARK.Weight"}}: {{totalWeight}}</span>
+</section>

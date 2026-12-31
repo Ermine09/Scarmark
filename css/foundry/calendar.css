@@ -1,0 +1,268 @@
+/* The calendar window (sheets/calendar-window.mjs, templates/dialogs/calendar.hbs). Its window is a .scarmark root, so the --sm-* tokens apply. Compact and easy to read: a slim header, small day cells with the number on top and the names under it, today ringed in red, the chosen day in gold, the chosen day's events right under the grid. */
+
+.sm-calendar .window-content {
+  min-width: 820px;
+  padding: var(--sm-gap-md);
+  overflow-y: auto;
+}
+
+.sm-cal-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-md);
+  font-family: var(--sm-font-body);
+}
+
+.sm-cal-body button {
+  margin: 0;
+}
+
+/* Header: the buttons are small squares, the month and the year sit together in the middle. */
+.sm-cal-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-bottom: var(--sm-gap-xs);
+  border-bottom: var(--sm-rule-accent);
+}
+
+.sm-cal-head button {
+  flex: 0 0 auto;
+  min-width: 1.8rem;
+  min-height: 1.6rem;
+  height: 1.6rem;
+  padding: 0 6px;
+  font-size: var(--sm-fs-xs);
+}
+
+.sm-cal-head .sm-cal-today {
+  margin-left: var(--sm-gap-xs);
+}
+
+.sm-cal-month {
+  flex: 1;
+  text-align: right;
+  font-family: var(--sm-font-heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--sm-gold);
+}
+
+.sm-cal-head input[name="year"] {
+  flex: 0 0 4.2rem;
+  height: 1.6rem;
+  margin: 0 auto 0 var(--sm-gap-xs);
+  padding: 0 4px;
+  text-align: center;
+  font-size: var(--sm-fs-sm);
+  font-weight: 600;
+}
+
+.sm-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.sm-cal-weekday {
+  padding: 1px 0;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sm-text-muted);
+}
+
+.sm-cal-body .sm-cal-day {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 1px;
+  min-width: 0;
+  height: 4.9rem;
+  padding: 2px 5px;
+  overflow: hidden;
+  border: 1px solid var(--sm-border-subtle);
+  border-radius: var(--sm-radius);
+  background: var(--sm-surface);
+  color: var(--sm-text);
+  text-align: left;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sm-cal-body .sm-cal-day:hover {
+  background: var(--sm-surface-hover);
+  border-color: var(--sm-border);
+}
+
+.sm-cal-body .sm-cal-day.is-today {
+  border-color: var(--sm-accent);
+  box-shadow: inset 0 0 0 1px var(--sm-accent);
+}
+
+.sm-cal-body .sm-cal-day.is-today .sm-cal-number {
+  color: var(--sm-text-strong);
+  font-weight: 700;
+}
+
+.sm-cal-body .sm-cal-day.is-selected {
+  border-color: var(--sm-gold);
+  background: color-mix(in srgb, var(--sm-gold) 10%, var(--sm-surface));
+  box-shadow: inset 0 0 0 1px var(--sm-gold);
+}
+
+.sm-cal-number {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.sm-cal-moon {
+  font-size: 0.7rem;
+  opacity: 0.75;
+}
+
+.sm-cal-season,
+.sm-cal-name,
+.sm-cal-more {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 0.68rem;
+  line-height: 1.2;
+}
+
+.sm-cal-season {
+  font-weight: 700;
+  color: var(--sm-gold);
+}
+
+/* An event of the day: a thin red bar in front, so it reads as an entry and not as a caption. */
+.sm-cal-name {
+  padding-left: 4px;
+  border-left: 2px solid var(--sm-accent);
+}
+
+.sm-cal-more {
+  color: var(--sm-text-muted);
+}
+
+/* A name and, on the last row, the number of the events that do not fit: the name takes the room, the number sits at the right. */
+.sm-cal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-width: 0;
+}
+
+.sm-cal-row .sm-cal-name {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sm-cal-row .sm-cal-more {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* The tooltip of a day (and of the date in the time panel): the events as a list, in the case they were written in. */
+#tooltip.sm-cal-tooltip {
+  text-align: left;
+  text-transform: none;
+}
+
+.sm-cal-tip {
+  margin: 0;
+  padding: 0 0 0 1.1em;
+  list-style: disc;
+  text-transform: none;
+}
+
+.sm-cal-tip li {
+  margin: 0;
+  padding: 0;
+  text-transform: none;
+}
+
+/* The chosen day: its date and sky in one line, its events in a short list. */
+.sm-cal-selected {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: var(--sm-gap-sm) var(--sm-gap-md);
+  border-top: var(--sm-rule-accent);
+  border-radius: var(--sm-radius);
+  background: color-mix(in srgb, var(--sm-surface) 50%, transparent);
+}
+
+.sm-cal-date {
+  font-family: var(--sm-font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--sm-gold);
+}
+
+.sm-cal-sky,
+.sm-cal-year,
+.sm-cal-none {
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+}
+
+.sm-cal-events {
+  max-height: 8rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.sm-cal-events li {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  margin: 0;
+  padding: 2px 0;
+  border-bottom: 1px solid var(--sm-border-subtle);
+  font-size: var(--sm-fs-sm);
+}
+
+.sm-cal-events li:last-child {
+  border-bottom: none;
+}
+
+.sm-cal-tools {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.sm-cal-tools button {
+  width: 1.5rem;
+  min-height: 1.3rem;
+  height: 1.3rem;
+  padding: 0;
+  font-size: 0.7rem;
+}
+
+.sm-cal-buttons {
+  display: flex;
+  gap: var(--sm-gap-xs);
+  margin-top: 2px;
+}
+
+.sm-cal-buttons button {
+  flex: 1;
+  min-height: 1.6rem;
+  height: 1.6rem;
+  padding: 0 6px;
+  font-size: var(--sm-fs-xs);
+}

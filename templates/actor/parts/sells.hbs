@@ -1,0 +1,34 @@
+<div class="tab sells{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="sells">
+  <div class="shop-form">
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.rule.names'}}</span><div class="shop-input"><input type="text" data-rule="sells" data-part="names" value="{{sellsView.names}}" /><a data-action="pickName" title="{{localize 'SCARMARK.Shop.pickName'}}"><i class="fa-solid fa-magnifying-glass"></i></a></div></div>
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.rule.tags'}}</span><div class="shop-input"><input type="text" data-rule="sells" data-part="tags" value="{{sellsView.tags}}" /><a data-action="pickTag" title="{{localize 'SCARMARK.Shop.pickTag'}}"><i class="fa-solid fa-tags"></i></a></div></div>
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.rule.types'}}</span><div class="shop-input shop-types">{{#each sellsView.types}}<label><input type="checkbox" data-rule="sells" data-part="types" value="{{key}}" {{#if checked}}checked{{/if}} /> {{localize label}}</label>{{/each}}</div></div>
+    <div class="shop-field shop-field-pair">
+      <span class="shop-label">{{localize 'SCARMARK.Shop.rule.minPrice'}}</span><div class="shop-input"><input type="number" min="0" step="1" data-rule="sells" data-part="minPrice" value="{{sellsView.minPrice}}" /></div>
+      <span class="shop-label">{{localize 'SCARMARK.Shop.rule.maxPrice'}}</span><div class="shop-input"><input type="number" min="0" step="1" data-rule="sells" data-part="maxPrice" value="{{sellsView.maxPrice}}" /></div>
+    </div>
+  </div>
+
+  <h3>{{localize 'SCARMARK.Shop.found'}} ({{foundCount}}){{#if foundNew}}<a data-action="stockFound"><i class="fa-solid fa-boxes-packing"></i> {{localize 'SCARMARK.Shop.stockAll' count=foundNew}}</a>{{/if}}</h3>
+  {{#if foundRule}}
+  <div class="shop-found">
+    <table>
+      <tbody>
+        {{#each found}}
+        <tr class="{{#if inShop}}in-shop{{/if}}">
+          <td class="shop-found-icon"><img src="{{img}}" width="22" height="22" alt="" /></td>
+          <td>{{name}}</td>
+          <td class="shop-found-type">{{localize typeLabel}}</td>
+          <td class="shop-found-value">{{value}}</td>
+          <td class="shop-found-add">{{#if inShop}}<i class="fa-solid fa-check" title="{{localize 'SCARMARK.Shop.inShop'}}"></i>{{else}}<a data-action="stockOne" data-uuid="{{uuid}}" title="{{localize 'SCARMARK.Shop.stockOne'}}"><i class="fa-solid fa-plus"></i></a>{{/if}}</td>
+        </tr>
+        {{else}}
+        <tr><td class="effect-hint">{{localize 'SCARMARK.Shop.foundNone'}}</td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+  {{else}}
+  <p class="effect-hint">{{localize 'SCARMARK.Shop.foundNeedsRule'}}</p>
+  {{/if}}
+</div>

@@ -1,0 +1,197 @@
+<!-- part: header -->
+<header class="sheet-header">
+<img class="portrait" src="icons/portrait.svg" data-action="editImage" alt="" />
+<div class="header-main">
+<div class="header-name-row">
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+</div>
+<div class="header-subtitle-row">
+</div>
+</div>
+<div class="header-stats">
+<div class="container-stats">
+<label for="container-max-capacity">{SCARMARK.Container.maxCapacity}</label>
+<input id="container-max-capacity" class="container-stat-value" type="number" step="1" min="0" name="system.maxCapacity" value="40" />
+<span class="container-stats-label">{SCARMARK.Container.contentsWeight}</span>
+<span class="container-stat-value contents-weight-value">0</span>
+<label for="container-movable" class="container-movable" title="{SCARMARK.Container.movableHint}">{SCARMARK.Container.movable}</label>
+<input id="container-movable" class="container-stat-check" type="checkbox" name="system.movable" disabled />
+</div>
+</div>
+</header>
+<!-- part: gear -->
+<div class="tab gear" data-group="primary" data-tab="gear">
+<table class="gear-summary-table">
+<thead>
+<tr>
+<th>
+</th>
+<th>{SCARMARK.Gear.weapon}</th>
+<th>{SCARMARK.Gear.missile}</th>
+<th>{SCARMARK.Gear.armor}</th>
+<th>{SCARMARK.Gear.miscGear}</th>
+<th>{SCARMARK.Gear.total}</th>
+<th class="body-weight-cell">{SCARMARK.Gear.bodyWeight}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="row-label">{SCARMARK.Gear.weight}</td>
+<td>1.5</td>
+<td>0.5</td>
+<td>8.1</td>
+<td>2.1</td>
+<td class="total-cell">0</td>
+<td class="body-weight-cell">
+<input type="number" step="0.5" min="0" name="system.weightOverride" value="" placeholder="" title="{SCARMARK.Gear.bodyWeightHint}" />
+</td>
+</tr>
+</tbody>
+</table>
+<div class="gear-on-person-header">
+<span class="on-person-label">{SCARMARK.Gear.onPerson}</span>
+<div class="gear-filter">
+<i class="fa-solid fa-magnifying-glass">
+</i>
+<input type="text" data-gear-filter placeholder="{SCARMARK.Gear.filterPlaceholder}" />
+<div class="gear-search-results" data-gear-results hidden>
+</div>
+</div>
+</div>
+<div class="gear-section gear-section--formula" data-layout-section="formulas">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryFormulas}</span>
+<span class="col-kind">{SCARMARK.Workbench.colKind}</span>
+<span class="col-notes">{SCARMARK.Workbench.colIngredients}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<section class="sm-chest-custom" data-layout-section="containers" data-sm-chest>
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryContainers}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight">{SCARMARK.Weight}</span>
+<span class="col-capacity">{SCARMARK.Gear.capacity}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="sm-chest-list gear-list">
+<li class="gear-empty">{SCARMARK.Container.noStored}</li>
+</ol>
+</section>
+<div class="gear-section gear-section--fold gear-section--charges" data-layout-section="gear">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryGear}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--charges" data-layout-section="consumables">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryConsumables}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--weapon" data-layout-section="weapons">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryWeapons}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-wq fold-3">{SCARMARK.Gear.wq}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold" data-layout-section="missiles">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryMissiles}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--armor" data-layout-section="armor">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryArmor}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-aq fold-3">{SCARMARK.Gear.aq}</span>
+<span class="col-layer fold-3">{SCARMARK.Gear.layer}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--charges" data-layout-section="runes">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryRunes}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</div>
+<!-- part: trap -->
+<div class="tab trap" data-group="primary" data-tab="trap">
+<section class="trap-form">
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Trap.settingsLegend} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.containerHint}" aria-label="{SCARMARK.Trap.containerHint}">
+</i>
+</legend>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Trap.afterLabel}</span>
+<select name=".after">
+</select>
+</label>
+</div>
+<label class="checkbox-label">
+<input type="checkbox" name=".unarmed" /> {SCARMARK.Trap.unarmed} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.unarmedHint}" aria-label="{SCARMARK.Trap.unarmedHint}">
+</i>
+</label>
+</fieldset>
+<details class="trap-flow" data-fold="flow">
+<summary>{SCARMARK.TrapActor.flowTitle}</summary>
+<p class="effect-hint">{SCARMARK.TrapActor.onFailure}</p>
+</details>
+</section>
+</div>

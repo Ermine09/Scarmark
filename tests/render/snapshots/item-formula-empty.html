@@ -1,0 +1,64 @@
+<!-- part: body -->
+<div class="formula-body">
+<header class="item-header formula-header">
+<img class="portrait" src="icons/item.svg" data-action="editImage" alt="" />
+<div class="formula-header-main">
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+<div class="field formula-tier">
+<label>{SCARMARK.Formula.tier}</label>
+<select name="system.tier" disabled>
+<option value="everyday" selected>{SCARMARK.Formula.tierEveryday}</option>
+<option value="handicraft">{SCARMARK.Formula.tierHandicraft}</option>
+<option value="alchemy">{SCARMARK.Formula.tierAlchemy}</option>
+</select>
+</div>
+</div>
+</header>
+<div class="sm-item-form">
+<fieldset class="sm-box formula-ingredients">
+<legend class="sm-box-title">{SCARMARK.Formula.ingredients}</legend>
+<p class="effect-hint">{SCARMARK.Formula.ingredientsHint}</p>
+<ol class="formula-list">
+<li class="action-empty">{SCARMARK.Formula.noIngredients}</li>
+</ol>
+</fieldset>
+<fieldset class="sm-box formula-tools">
+<legend class="sm-box-title">{SCARMARK.Formula.tools}</legend>
+<p class="effect-hint">{SCARMARK.Formula.toolsHint}</p>
+<ol class="formula-list">
+<li class="action-empty">{SCARMARK.Formula.noTools}</li>
+</ol>
+</fieldset>
+<fieldset class="sm-box formula-elements">
+<legend class="sm-box-title">{SCARMARK.Formula.elements}</legend>
+<p class="effect-hint">{SCARMARK.Formula.elementsHint}</p>
+<ol class="formula-list">
+<li class="action-empty">{SCARMARK.Formula.noElements}</li>
+</ol>
+</fieldset>
+<fieldset class="sm-box formula-result">
+<legend class="sm-box-title">{SCARMARK.Formula.result}</legend>
+<div class="formula-result-fields">
+<div class="field result-name">
+<label>{SCARMARK.Formula.resultNameLabel}</label>
+<input type="text" name="system.result.name" value="" placeholder="{SCARMARK.Formula.resultName}" disabled />
+</div>
+<div class="field result-quantity">
+<label>{SCARMARK.Quantity}</label>
+<input type="number" name="system.result.quantity" value="1" min="1" step="1" disabled />
+</div>
+</div>
+<p class="effect-hint">{SCARMARK.Formula.resultBlankHint}</p>
+</fieldset>
+<div class="field formula-description">
+<label class="plain-label">{SCARMARK.Description}</label>
+<prose-mirror name="system.description" value="">
+</prose-mirror>
+</div>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">
+</textarea>
+</div>
+</div>
+</div>

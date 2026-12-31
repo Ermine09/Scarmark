@@ -1,0 +1,464 @@
+/* The shop window of a customer (sheets/shop-window.mjs) and the tables of the shop sheet. */
+
+.scarmark.shop-window .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.scarmark .shop-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  flex: 1;
+}
+
+.scarmark .shop-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.scarmark .shop-empty {
+  padding: 4px 0;
+}
+
+.scarmark .shop-icon {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border: none;
+}
+
+.scarmark .shop-title h2 {
+  margin: 0;
+  border: none;
+}
+
+.scarmark .shop-greeting {
+  margin: 2px 0 0;
+  color: var(--sm-text-muted);
+  font-style: italic;
+}
+
+
+
+
+.scarmark .shop-scroll {
+  flex: 1;
+  min-height: 80px;
+  overflow-y: auto;
+}
+
+
+
+.scarmark .shop-row.is-locked {
+  opacity: 0.6;
+}
+
+
+
+.scarmark .shop-row .shop-price {
+  text-align: right;
+  font-weight: 700;
+}
+
+.scarmark .shop-row input[type="number"],
+.scarmark .shop-coins input[type="number"],
+.scarmark .shop-tip input[type="number"] {
+  width: 56px;
+  text-align: center;
+}
+
+.scarmark .shop-empty,
+.scarmark .shop-locked {
+  color: var(--sm-text-muted);
+  font-style: italic;
+}
+
+.scarmark .shop-pay {
+  border-top: var(--sm-rule-accent);
+  padding-top: 6px;
+}
+
+.scarmark .shop-pay h3 {
+  margin: 0 0 4px;
+}
+
+.scarmark .shop-sums {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 16px;
+}
+
+.scarmark .shop-tip {
+  margin-left: auto;
+}
+
+.scarmark .shop-coins {
+  width: 100%;
+  margin: 6px 0;
+  border-collapse: collapse;
+}
+
+.scarmark .shop-coins th,
+.scarmark .shop-coins td {
+  padding: 2px 6px;
+  text-align: left;
+}
+
+.scarmark .shop-coins th:not(:first-child),
+.scarmark .shop-coins td:not(:first-child) {
+  text-align: center;
+}
+
+.scarmark .shop-result {
+  margin: 4px 0;
+}
+
+.scarmark .shop-poor {
+  color: var(--sm-danger);
+  font-weight: 700;
+}
+
+.scarmark .shop-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* The shop sheet: the tables of the goods, the rules, the percentages and the services. */
+.scarmark .shop-goods,
+.scarmark .shop-services,
+.scarmark .shop-percents {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.scarmark .shop-goods th,
+.scarmark .shop-goods td,
+.scarmark .shop-services td,
+.scarmark .shop-percents td {
+  padding: 2px 4px;
+  text-align: left;
+}
+
+.scarmark .shop-goods input[type="number"],
+.scarmark .shop-percents input[type="number"],
+.scarmark .shop-services input[type="number"] {
+  width: 64px;
+}
+
+.scarmark .shop-services input[type="text"] {
+  width: 100%;
+}
+
+/* The forms of the shop sheet: every tab fills the window; a field is a label and its input in two columns. */
+.scarmark.shop-actor .tab {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scarmark .shop-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-sm);
+  width: 100%;
+  margin-top: var(--sm-gap-md);
+}
+
+.scarmark .shop-field {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sm-gap-md);
+}
+
+.scarmark .shop-label {
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .shop-input {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  min-width: 0;
+}
+
+.scarmark .shop-input input[type="text"] {
+  flex: 1;
+  min-width: 0;
+}
+
+.scarmark .shop-input input[type="number"] {
+  width: 90px;
+}
+
+.scarmark .shop-input a {
+  color: var(--sm-text-muted);
+  cursor: pointer;
+}
+
+.scarmark .shop-input a:hover {
+  color: var(--sm-gold);
+}
+
+.scarmark .shop-types {
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.scarmark .shop-all {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  margin-top: var(--sm-gap-md);
+}
+
+.scarmark .shop-add {
+  white-space: nowrap;
+}
+
+/* The headings of the sheet tabs are the small section headings of the other sheets, not the big default ones. */
+.scarmark.shop-actor .tab h3 {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  margin: 16px 0 6px;
+  padding-bottom: 3px;
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  border: none;
+  border-bottom: var(--sm-rule-accent);
+}
+
+.scarmark.shop-actor .tab h3 a {
+  margin-left: auto;
+}
+
+.scarmark .shop-services {
+  table-layout: fixed;
+}
+
+.scarmark .shop-services th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+}
+
+.scarmark .shop-services th:nth-child(1) { width: 24%; }
+.scarmark .shop-services th:nth-child(3),
+.scarmark .shop-services th:nth-child(4) { width: 84px; }
+.scarmark .shop-services th:nth-child(5) { width: 28px; }
+
+.scarmark .shop-services td,
+.scarmark .shop-percents td {
+  padding: 2px var(--sm-gap-xs);
+}
+
+.scarmark .shop-percents select {
+  width: 100%;
+}
+
+.scarmark .shop-percents td:nth-child(2),
+.scarmark .shop-percents td:nth-child(3) {
+  width: 130px;
+  white-space: nowrap;
+}
+
+.scarmark .shop-percents td:last-child {
+  width: 28px;
+}
+
+/* The table of what the filters of the Sells tab find: a scrolling list, the rows already in the shop dimmed. */
+.scarmark .shop-found {
+  max-height: 320px;
+  overflow-y: auto;
+  border: var(--sm-line);
+}
+
+.scarmark .shop-found table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.scarmark .shop-found td {
+  padding: 2px var(--sm-gap-sm);
+  border-bottom: 1px solid var(--sm-border-faint);
+}
+
+.scarmark .shop-found tr:nth-child(even) {
+  background: color-mix(in srgb, var(--sm-surface) 40%, transparent);
+}
+
+.scarmark .shop-found tr.in-shop {
+  opacity: 0.55;
+}
+
+.scarmark .shop-found-icon {
+  width: 26px;
+}
+
+.scarmark .shop-found-type,
+.scarmark .shop-found-value {
+  width: 1%;
+  white-space: nowrap;
+  color: var(--sm-text-muted);
+  text-align: right;
+}
+
+.scarmark .shop-found-add {
+  width: 28px;
+  text-align: center;
+}
+
+.scarmark .shop-qty {
+  white-space: nowrap;
+}
+
+.scarmark .shop-qty span {
+  display: inline-block;
+  min-width: 2ch;
+  text-align: center;
+}
+
+
+
+/* Two fields on one row (the bottom and top value, what the shop sells and buys at): label, input, label, input. */
+.scarmark .shop-field.shop-field-pair {
+  grid-template-columns: minmax(120px, 190px) minmax(0, 1fr) minmax(120px, 190px) minmax(0, 1fr);
+}
+
+.scarmark .shop-field-top {
+  align-items: start;
+}
+
+.scarmark .shop-input textarea {
+  flex: 1;
+  min-width: 0;
+  resize: vertical;
+}
+
+/* The header of the shop sheet: the closed tick and the open button on one line, the same width. */
+.scarmark .shop-header-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.scarmark .shop-header-stats .shop-hours {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-gap-sm);
+  font-weight: 700;
+}
+
+.scarmark .shop-header-stats .shop-hours input[type="time"] {
+  width: 84px;
+}
+
+/* One line of a fixed height, so the window does not move when the shop opens or closes. */
+.scarmark .shop-header-stats .shop-hours-state {
+  min-height: 1.3em;
+  text-align: right;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .shop-header-stats .shop-hours-state.is-open {
+  color: var(--sm-gold);
+}
+
+/* The last row of the goods: where the next item from the library goes. */
+.scarmark .shop-goods .shop-add-row td {
+  padding-top: 6px;
+}
+
+/* The lines of the shop window: icon, name, stock, price of one, quantity with + and -, what it comes to, the customer's own price and the bargain button. */
+.scarmark .shop-list .shop-row {
+  --sm-cols: 20px minmax(0, 1fr) var(--sm-col-qty) 110px auto 110px 70px auto;
+}
+
+.scarmark .shop-barter-list .shop-row {
+  --sm-cols: 20px minmax(0, 1fr) var(--sm-col-qty) 110px auto;
+}
+
+.scarmark .shop-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+
+
+.scarmark .shop-row .shop-line-total {
+  text-align: right;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .shop-row input.shop-offer {
+  width: 70px;
+}
+
+.scarmark .shop-row .shop-locked {
+  grid-column: span 4;
+  text-align: right;
+}
+
+.scarmark .shop-barter-title {
+  margin: 8px 0 4px;
+}
+
+/* The pay table: the coins are the columns. */
+.scarmark .shop-coins th,
+.scarmark .shop-coins td {
+  text-align: center;
+  padding: 2px 6px;
+}
+
+.scarmark .shop-coins tbody th {
+  text-align: left;
+}
+
+/* Barter: what you offer and what you would like side by side. */
+.scarmark .shop-barter-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--sm-gap-lg);
+  align-items: start;
+}
+
+.scarmark .shop-barter-list .shop-row {
+  --sm-cols: 20px minmax(0, 1fr) auto auto;
+}
+
+.scarmark .shop-barter-list .shop-stock {
+  display: none;
+}
+
+.scarmark .shop-row .shop-line-total.is-dealt {
+  color: var(--sm-gold);
+  font-weight: 700;
+}
+
+/* The pay table: as wide as the window, every coin a column of the same width. */
+.scarmark .shop-coins {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.scarmark .shop-coins thead th {
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .shop-coins input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+}

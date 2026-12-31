@@ -1,0 +1,35 @@
+{{!-- The thin bar under a header line: pct is how full it is, 0 to 100. --}}
+{{#*inline "bar-track"}}
+<div class="bar-track">
+  <div class="bar-fill" style="width: {{pct}}%"></div>
+</div>
+{{/inline}}
+<header class="sheet-header">
+  {{> "systems/scarmark/templates/actor/partials/header-identity.hbs" vitals=true}}
+
+  <div class="header-stats">
+    <div class="condition condition--{{system.condition.band}}">
+      <span>{{localize 'SCARMARK.ConditionLine' value=system.condition.value max=system.condition.max pct=system.condition.pct}}</span>
+      {{> bar-track pct=conditionBarPct}}
+    </div>
+
+    {{#if vitality}}
+    <div class="vitality" data-skill-id="{{vitality.id}}">
+      <a data-action="rollSkill" title="{{localize 'SCARMARK.D100Test'}}">{{localize 'SCARMARK.HeaderSkillLine' name=vitality.name value=vitality.esl max=vitality.level pct=vitality.pct}}</a>
+      {{> bar-track pct=vitality.barPct}}
+    </div>
+    {{/if}}
+
+    {{#if system.nerve}}
+    <div class="nerve">
+      <a data-action="rollNerve" title="{{localize 'SCARMARK.D100Test'}}">{{localize 'SCARMARK.Nerve.line' value=system.nerve.value max=system.nerve.max pct=system.nerve.pct}}</a>
+      {{> bar-track pct=nerve.barPct}}
+    </div>
+    {{/if}}
+
+    <div class="move">
+      <span>{{localize 'SCARMARK.Move'}}</span>
+      <span class="move-value">{{system.move}}</span>
+    </div>
+  </div>
+</header>

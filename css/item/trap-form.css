@@ -1,0 +1,143 @@
+/* The settings of a trap (templates/trap/trap-form.hbs, templates/trap/actor-sheet.hbs): the Trap tab of a gear item and of a rigged container, and the sheet of a trap actor. Built on the boxes of the effect sheet (`.effect-box`, `.effect-pair`, `.effect-hint`, effect-sheet.css). The (i) and the frame of the chips come from dialogs/patrol-list.css (`.patrol-info`, `.patrol-chip`). */
+
+/* The boxes, one under the other: the sheet of a trap actor and the form inside it (on a Trap tab the form alone). */
+.scarmark :is(.trap-actor-body, .trap-form) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-lg);
+}
+
+/* A fieldset is by default at least as wide as its widest content: let the boxes shrink to the sheet, so long text wraps inside them. */
+.scarmark :is(.trap-actor-body, .trap-form) > .effect-box {
+  min-width: 0;
+}
+
+/* The description of a trap actor: an editor in a short box, not one that fills the sheet. */
+.scarmark .trap-actor-body prose-mirror {
+  min-height: 120px;
+}
+
+/* The ones who know a trap: their chips, the select that adds one and the button that adds every player, in a row. */
+.scarmark .trap-known {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+}
+
+/* Foundry makes every select and text field as wide as its box; the ones that share a line with something else take what is left of it. */
+.scarmark .trap-known > select,
+.scarmark .trap-result-line > :is(select, input[type="text"]) {
+  flex: 1 1 180px;
+  width: auto;
+  min-width: 0;
+}
+
+/* The kind radios, one under the other. */
+.scarmark .trap-kind {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* What is folded away: the explanation of the flow and each result. */
+.scarmark :is(.trap-flow, .trap-result) > summary {
+  cursor: pointer;
+}
+
+.scarmark .trap-flow > summary {
+  font-size: var(--sm-fs-sm);
+  font-weight: 700;
+}
+
+/* The three rolls: tier, test and modifier on one line (the tier and the test share the room, the modifier is a short number). The labels of a pair start at 220px (effect-sheet.css), which would wrap the third onto a line of its own. */
+.scarmark .trap-test {
+  align-items: end;
+}
+
+.scarmark .trap-test > label {
+  flex-basis: 100px;
+}
+
+/* Not when the difficulty stands alone (a disarm with no roll). */
+.scarmark .trap-test > label:last-child:not(:first-child) {
+  flex: 0 0 80px;
+}
+
+/* One result, a rule above it. Folded: its name and what it does, wrapped when long. Open: a line with where it leads and whether the character learns the trap; a line with what it says and the menu that adds an action; the actions it does. */
+.scarmark .trap-result {
+  padding-top: 8px;
+  border-top: var(--sm-line);
+}
+
+.scarmark .trap-result > summary {
+  overflow-wrap: anywhere;
+}
+
+.scarmark .trap-result > :not(summary) {
+  margin-top: 6px;
+}
+
+.scarmark .trap-result-summary {
+  color: var(--sm-text-muted);
+}
+
+/* An open result shows it all in its fields. */
+.scarmark .trap-result[open] .trap-result-summary {
+  display: none;
+}
+
+.scarmark .trap-result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+}
+
+.scarmark .trap-result-label {
+  display: inline-block;
+  min-width: 9em;
+  font-weight: 700;
+}
+
+/* The actions of a result as a row of small chips: the name (it opens the action), what it does, the bin. */
+.scarmark .trap-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scarmark .trap-action {
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.scarmark .trap-action-label {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scarmark .trap-action-what {
+  color: var(--sm-text-muted);
+}
+
+/* No actions, no empty line under the message. */
+.scarmark .trap-result-actions:empty {
+  display: none;
+}
+
+/* A switched-off action stays in the list but looks inactive. */
+.scarmark .trap-action-off .trap-action-label {
+  opacity: 0.5;
+}
+
+/* The add menu is as wide as its text and leaves the rest of the line to the message (`select.` so it wins over the rule for every select of a line). */
+.scarmark .trap-result-line > select.trap-result-add {
+  flex: 0 0 auto;
+}

@@ -1,0 +1,17 @@
+<div class="tab services{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="services">
+  <h3>{{localize 'SCARMARK.Shop.services'}} <a class="sm-add" data-action="addRow" data-list="services"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a></h3>
+  <table class="shop-services">
+    <thead><tr><th>{{localize 'SCARMARK.Shop.name'}}</th><th>{{localize 'SCARMARK.Shop.serviceDescription'}}</th><th>{{localize 'SCARMARK.Value'}}</th><th>{{localize 'SCARMARK.Quantity'}}</th><th></th></tr></thead>
+    <tbody>
+      {{#each serviceRows}}
+      <tr>
+        <td><input type="text" data-list="services" data-index="{{index}}" data-field="name" value="{{name}}" /></td>
+        <td><input type="text" data-list="services" data-index="{{index}}" data-field="description" value="{{description}}" /></td>
+        <td><input type="number" min="0" step="1" data-list="services" data-index="{{index}}" data-field="price" value="{{price}}" /></td>
+        <td><input type="number" min="-1" step="1" data-list="services" data-index="{{index}}" data-field="quantity" value="{{quantity}}" title="{{localize 'SCARMARK.Shop.quantityHint'}}" /></td>
+        <td><a class="sm-icon sm-delete" data-action="removeRow" data-list="services" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+</div>

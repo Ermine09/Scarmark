@@ -1,0 +1,20 @@
+{{!-- The roll-downs of a region behavior (When, Who unless `whoOptions` is missing: a rigged item has none, and How often when `frequencyOptions` is given: a trap has none) and the hint under them. Used by the region sheet and the trap form. Context: behavior (view/region-sheet-view.mjs, view/trap-view.mjs). --}}
+<div class="effect-pair">
+  <label>
+    <span>{{localize 'SCARMARK.Region.whenLabel'}}</span>
+    <select name="{{behavior.prefix}}.when">{{#each behavior.whenOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </label>
+  {{#if behavior.whoOptions}}
+  <label>
+    <span>{{localize 'SCARMARK.Region.whoLabel'}}</span>
+    <select name="{{behavior.prefix}}.who">{{#each behavior.whoOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </label>
+  {{/if}}
+  {{#if behavior.frequencyOptions}}
+  <label>
+    <span>{{localize 'SCARMARK.Region.frequencyLabel'}}</span>
+    <select name="{{behavior.prefix}}.frequency">{{#each behavior.frequencyOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+  </label>
+  {{/if}}
+</div>
+<p class="effect-hint">{{behavior.whenHint}}</p>

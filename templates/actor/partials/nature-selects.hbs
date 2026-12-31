@@ -1,0 +1,17 @@
+{{!-- The nature and gender roll-downs (context: the actor sheet with personalities, genders). --}}
+    {{#if personalities}}
+    <select class="personality" name="system.personality" aria-label="{{localize 'SCARMARK.PersonalityLabel'}}">
+      <option value="">{{localize 'SCARMARK.PersonalityNone'}}</option>
+      {{#each personalities as |choice|}}
+      <option value="{{choice.key}}" {{#if (eq choice.key @root.system.personality)}}selected{{/if}}>{{localize choice.label}}</option>
+      {{/each}}
+    </select>
+    {{/if}}
+    {{#if genders}}
+    <select class="gender" name="system.gender" aria-label="{{localize 'SCARMARK.Gender.label'}}">
+      <option value="">{{localize 'SCARMARK.Gender.none'}}</option>
+      {{#each genders as |choice|}}
+      <option value="{{choice.key}}" {{#if (eq choice.key @root.system.gender)}}selected{{/if}}>{{localize choice.label}}</option>
+      {{/each}}
+    </select>
+    {{/if}}

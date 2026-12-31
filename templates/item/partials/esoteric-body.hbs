@@ -1,0 +1,33 @@
+{{!-- The body of the Spell and Invocation sheets: header, a box with a skill select and a number field, note and description. Parameters: bodyClass; legend (lang key of the box title); selectLabel (lang key), selectName, selectValue, skills ({value, label} to choose from); numLabel (lang key), numName, numValue, numMax. --}}
+<div class="{{bodyClass}}">
+
+  {{> "systems/scarmark/templates/item/partials/esoteric-header.hbs"}}
+
+  <div class="sm-item-form">
+
+    <fieldset class="sm-box sm-esoteric">
+      <legend class="sm-box-title">{{localize legend}}</legend>
+      <div class="sm-row-2">
+        <div class="field">
+          <label>{{localize selectLabel}}</label>
+          <select name="{{selectName}}">
+            <option value="" {{#if (eq selectValue "")}}selected{{/if}}>&mdash;</option>
+            {{#each skills as |skill|}}
+            <option value="{{skill.value}}" {{#if (eq ../selectValue skill.value)}}selected{{/if}}>{{skill.label}}</option>
+            {{/each}}
+          </select>
+        </div>
+        <div class="field">
+          <label>{{localize numLabel}}</label>
+          <input type="number" step="1" min="{{limits.esotericMin}}" max="{{numMax}}" name="{{numName}}" value="{{numValue}}" />
+        </div>
+      </div>
+    </fieldset>
+
+    {{> "systems/scarmark/templates/item/partials/notes-field.hbs" cls="note" grow=true}}
+
+    {{> "systems/scarmark/templates/item/partials/description-field.hbs" cls="skill-description"}}
+
+  </div>
+
+</div>

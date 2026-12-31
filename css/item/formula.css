@@ -1,0 +1,94 @@
+/* The sheet of a formula (templates/item/formula/body.hbs): tag | quantity | bin in one row. */
+/* The craft test and the result are label-over-input fields in a box, the same grid as the General box of the Details tab (css/item/equipment.css .item-basics). */
+.scarmark .formula-test-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.scarmark .formula-result-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5em 28px;
+  gap: 12px;
+  align-items: end;
+}
+
+.scarmark .formula-result-fields input {
+  width: 100%;
+  min-width: 0;
+}
+
+.scarmark .formula-result-fields .result-pick {
+  text-align: center;
+  cursor: pointer;
+  padding-bottom: 4px;
+}
+
+/* The tag of a row opens the menu on a click: it reads as a picker. */
+.scarmark .formula-row input[type=text] {
+  cursor: pointer;
+}
+
+.scarmark .formula-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scarmark .formula-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 4.5em 28px;
+  gap: var(--sm-gap-sm);
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.scarmark .formula-row input {
+  width: 100%;
+  min-width: 0;
+  font-family: inherit;
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .formula-row a,
+.scarmark .formula-ingredients .sm-add {
+  text-align: center;
+}
+
+/* A tool row has up to four cells (tag, bonus, Required, bin): the tag takes what is left, the others keep their size, so the checkbox and its label always fit. */
+.scarmark .formula-tool-row {
+  display: flex;
+  gap: var(--sm-gap-sm);
+}
+
+.scarmark .formula-tool-row input[type=text] {
+  flex: 1 1 0;
+}
+
+.scarmark .formula-tool-row input[type=number] {
+  flex: 0 0 4.5em;
+  width: 4.5em;
+}
+
+.scarmark .formula-tool-row .sm-inline-field {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.scarmark .formula-tool-row .sm-inline-field input {
+  width: auto;
+}
+
+.scarmark .formula-tool-row a {
+  flex: 0 0 28px;
+}
+
+/* An ingredient row: the item it names, the tags it asks for, the quantity and the bin. */
+.scarmark .formula-ingredients .formula-row {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 4.5em 28px;
+}
+
+.scarmark .formula-tool-row input[name$=".item"] {
+  flex: 1 1 0;
+}

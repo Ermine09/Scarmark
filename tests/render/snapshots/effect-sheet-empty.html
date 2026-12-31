@@ -1,0 +1,70 @@
+<!-- part: body -->
+<section class="effect-sheet-body">
+<header class="effect-head">
+<a class="effect-icon" data-action="editImage" role="button" tabindex="0" title="{SCARMARK.Effect.changeIcon}">
+<img src="icons/effect.svg" alt="" />
+</a>
+<input type="text" name="name" value="" placeholder="{SCARMARK.Effect.namePlaceholder}" />
+<label class="checkbox-label">
+<input type="checkbox" name="disabled" /> {SCARMARK.Effect.disabled}</label>
+</header>
+<label class="effect-female-name">
+<span>{SCARMARK.Effect.femaleName}</span>
+<input type="text" name="flags.scarmark.femaleName" value="" placeholder="{SCARMARK.Effect.femaleNamePlaceholder}" />
+</label>
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Effect.about}</legend>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Effect.aboutLabel}</span>
+<select name="flags.scarmark.effectType">
+<option value="character" selected>{SCARMARK.EffectPicker.type.character}</option>
+<option value="gear" >{SCARMARK.EffectPicker.type.gear}</option>
+<option value="weapon" >{SCARMARK.EffectPicker.type.weapon}</option>
+<option value="armor" >{SCARMARK.EffectPicker.type.armor}</option>
+<option value="wound" >{SCARMARK.EffectPicker.type.wound}</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Effect.kindLabel}</span>
+<select name="flags.scarmark.kind">
+<option value="ongoing" selected>{SCARMARK.Effect.kindOngoing}</option>
+<option value="immediate" >{SCARMARK.Effect.kindImmediate}</option>
+</select>
+</label>
+</div>
+<p class="effect-hint">{SCARMARK.Effect.hintOngoing}</p>
+</fieldset>
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Effect.changes}</legend>
+<button type="button" class="effect-add-change sm-add" data-action="addChange">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Effect.addChange}</button>
+</fieldset>
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Effect.lasts}</legend>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Effect.duration}</span>
+<span class="effect-duration">
+<input type="number" min="0" step="1" name="duration.value" value="" placeholder="{SCARMARK.Effect.noLimit}" />
+<select name="duration.units">
+<option value="seconds" selected>{SCARMARK.Effect.unit.seconds}</option>
+<option value="minutes" >{SCARMARK.Effect.unit.minutes}</option>
+<option value="hours" >{SCARMARK.Effect.unit.hours}</option>
+<option value="days" >{SCARMARK.Effect.unit.days}</option>
+<option value="weeks" >{SCARMARK.Effect.unit.weeks}</option>
+<option value="rounds" >{SCARMARK.Effect.unit.rounds}</option>
+<option value="turns" >{SCARMARK.Effect.unit.turns}</option>
+</select>
+</span>
+</label>
+</div>
+<div class="parts-tag-row effect-tag-row">
+<span class="parts-tags-title">{SCARMARK.Effect.tags}</span>
+</div>
+<p class="effect-hint">{SCARMARK.Effect.tagsHint}</p>
+<label class="checkbox-label">
+<input type="checkbox" name="flags.scarmark.unique" /> {SCARMARK.Effect.unique}</label>
+</fieldset>
+</section>

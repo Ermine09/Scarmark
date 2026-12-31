@@ -1,0 +1,255 @@
+/* Dialogs opened by Scarmark. They live outside .scarmark, so the --sm-* tokens do not exist here; colours come from core variables or the local ones below. */
+
+/* ---------- Combat helper (attack picker) ---------- */
+.smch {
+  --smch-hover: rgb(120 150 210 / 20%);
+  --smch-divider: rgb(127 127 127 / 18%);
+  --smch-chip: rgb(127 127 127 / 13%);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  max-height: calc(100vh - 155px);
+  overflow: auto;
+  padding: 2px;
+  font-size: 12px;
+}
+
+.smch .smch-group {
+  min-width: 0;
+  padding-right: 7px;
+  border-right: 1px solid var(--smch-divider);
+}
+
+.smch .smch-group:last-child {
+  padding-right: 0;
+  border-right: 0;
+}
+
+.smch .smch-group h3 {
+  margin: 0 0 5px;
+  padding: 4px 3px;
+  text-align: center;
+  }
+
+.smch .smch-item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  min-height: 28px;
+  margin: 0;
+  padding: 2px 3px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+
+.smch .smch-item:is(:hover, :focus, :focus-visible) {
+  background: var(--smch-hover);
+}
+
+/* Keyboard navigation (helpers/dialog-keyboard.mjs) needs a clear focus ring; the tint alone is too faint. */
+.smch .smch-item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.smch .smch-item img {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  border: 0;
+}
+
+.smch .smch-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smch .smch-aspects {
+  flex: none;
+  margin-left: 1px;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--smch-chip);
+  font-size: 10px;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.smch .smch-aspects:empty {
+  display: none;
+}
+
+.smch .smch-stored {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+/* ---------- Tactics window and its button in the combat helper header ---------- */
+.sm-tactics summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding: 3px 0;
+}
+
+.sm-tactics p {
+  margin: 2px 0 8px 14px;
+  white-space: pre-line;
+}
+
+.sm-tactics-open {
+  flex: none;
+  width: auto;
+  padding: 0 6px;
+  font-size: 12px;
+}
+
+/* ---------- Loot window (looting a corpse) ---------- */
+.loot-window .loot-body { display: flex; flex-direction: column; gap: 8px; padding: 4px; min-width: 320px; }
+.loot-window .loot-target { display: flex; align-items: center; gap: 8px; }
+.loot-window .loot-target select { flex: 1; }
+.loot-window .loot-searching,
+.loot-window .loot-taking,
+.loot-window .loot-empty { margin: 0; font-style: italic; opacity: 0.8; }
+.loot-window .loot-list { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.loot-window .loot-row { display: flex; align-items: center; gap: 8px; padding: 2px 4px; border-bottom: 1px solid rgb(127 127 127 / 18%); }
+.loot-window .loot-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.loot-window .loot-contents { font-size: 11px; opacity: 0.7; }
+.loot-window .loot-row button { flex: none; width: auto; }
+
+/* ---------- Potion picker (helpers/potion-dialog.mjs) ---------- */
+.sm-pick {
+  --sm-pick-hover: rgb(120 150 210 / 20%);
+  --sm-pick-divider: rgb(127 127 127 / 18%);
+  --sm-pick-chip: rgb(127 127 127 / 15%);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: calc(100vh - 200px);
+  overflow: auto;
+  padding: 2px;
+}
+
+.sm-pick .sm-pick-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--sm-pick-divider);
+}
+
+.sm-pick .sm-pick-head img {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border: 0;
+}
+
+.sm-pick .sm-pick-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sm-pick .sm-pick-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 3px;
+}
+
+.sm-pick .sm-pick-chip {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: var(--sm-pick-chip);
+  font-size: 11px;
+}
+
+.sm-pick .sm-pick-question {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.sm-pick .sm-pick-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sm-pick .sm-pick-group h3 {
+  margin: 4px 0 2px;
+  }
+
+.sm-pick .sm-pick-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sm-pick .sm-pick-row:is(:hover, :focus-visible) {
+  background: var(--sm-pick-hover);
+}
+
+.sm-pick .sm-pick-row:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.sm-pick .sm-pick-row img {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border: 0;
+}
+
+.sm-pick .sm-pick-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.sm-pick .sm-pick-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sm-pick .sm-pick-note {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+/* A choice that cannot be taken (nobody near): greyed out, says why. */
+.sm-pick .sm-pick-row.is-disabled {
+  opacity: 0.45;
+  filter: grayscale(1);
+  cursor: not-allowed;
+}
+
+.sm-pick .sm-pick-row.is-disabled:hover {
+  background: transparent;
+}

@@ -1,0 +1,5 @@
+{{!-- A titled block of the Combat tab. Partial block; parameters: legend - lang key of the title; cls - an extra class of the box (optional). A caller may define the inline partial `legendActions`: its content stands in the legend, at the right end of the frame line (the Armor tab's "+ Vložiti | - Odníti"). --}}
+<fieldset class="combat-section{{#if cls}} {{cls}}{{/if}}" data-layout-key="{{legend}}">
+  <legend class="sm-box-title">{{localize legend}}{{#> legendActions}}{{/legendActions}}</legend>
+  {{> @partial-block}}
+</fieldset>

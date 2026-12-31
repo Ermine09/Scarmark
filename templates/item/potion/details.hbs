@@ -1,0 +1,67 @@
+{{!-- The Details tab of a potion (sheets/item-potion-sheet.mjs): what it is, how toxic, and what it can be used on. The lines themselves are on the Effects tab, grouped by the targets ticked here. --}}
+{{#> "systems/scarmark/templates/item/partials/details-tab.hbs"}}
+
+  <div class="sm-item-form">
+
+    {{> "systems/scarmark/templates/item/partials/item-basics.hbs" container=true}}
+
+    <fieldset class="sm-box sm-usage">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Potion.what'}}</legend>
+      <div class="sm-row-spread">
+        <label class="sm-inline-field">
+          {{localize 'SCARMARK.Potion.kindLabel'}}
+          <select name="system.kind">{{#each kindOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        </label>
+        <label class="sm-inline-field">
+          {{localize 'SCARMARK.Gear.toxicity'}}
+          <input type="number" step="1" min="0" name="system.toxicity" value="{{system.toxicity}}" />
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="sm-box sm-potion-targets">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Potion.usedOn'}}</legend>
+      <div class="sm-row-spread">
+        {{#each targetRows}}
+        <label class="checkbox-label{{#if disabled}} is-disabled{{/if}}"><input type="checkbox" name="system.targets.{{key}}" {{#if checked}}checked{{/if}} {{#if disabled}}disabled{{/if}} /> {{label}}</label>
+        {{/each}}
+      </div>
+      {{#if system.targets.creature}}
+      <label class="sm-stack-field">
+        <span class="sm-stack-label">{{localize 'SCARMARK.Potion.personNote'}}</span>
+        <input type="text" name="system.personNote" value="{{system.personNote}}" />
+      </label>
+      {{/if}}
+      {{#if system.targets.wound}}
+      <div class="sm-stack-field">
+        <span class="sm-stack-label">{{localize 'SCARMARK.Potion.woundCauses'}}</span>
+        <div class="parts-tag-row">
+          {{#each causeChips}}
+          <span class="parts-tag sm-chip">{{label}} <a class="sm-chip-remove" data-action="removePotionCause" data-cause="{{value}}" title="{{localize 'SCARMARK.Potion.removeCause'}}"><i class="fa-solid fa-xmark"></i></a></span>
+          {{/each}}
+          {{#if causeOptions.length}}
+          <select class="potion-cause-picker" aria-label="{{localize 'SCARMARK.Potion.addCause'}}">
+            <option value="">{{localize 'SCARMARK.Potion.addCause'}}</option>
+            {{#each causeOptions}}<option value="{{value}}">{{label}}</option>{{/each}}
+          </select>
+          {{/if}}
+        </div>
+        <p class="effect-hint">{{localize 'SCARMARK.Potion.woundCausesHint'}}</p>
+      </div>
+      <div class="sm-row-spread">
+        <label class="sm-inline-field">
+          {{localize 'SCARMARK.Potion.woundMinLevel'}}
+          <input type="number" step="1" min="{{levelRange.min}}" max="{{levelRange.max}}" name="system.woundMinLevel" value="{{system.woundMinLevel}}" />
+        </label>
+        <label class="sm-inline-field">
+          {{localize 'SCARMARK.Potion.woundMaxLevel'}}
+          <input type="number" step="1" min="{{levelRange.min}}" max="{{levelRange.max}}" name="system.woundMaxLevel" value="{{system.woundMaxLevel}}" />
+        </label>
+      </div>
+      {{/if}}
+    </fieldset>
+
+    {{> "systems/scarmark/templates/item/partials/notes-field.hbs" cls="note" grow=true}}
+
+  </div>
+{{/"systems/scarmark/templates/item/partials/details-tab.hbs"}}

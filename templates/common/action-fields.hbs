@@ -1,0 +1,115 @@
+{{!-- The lines of one action: "when:" with its roll-down (for "after a test": the test it waits for and the outcome), the kind, then what the kind needs (a test, an item and its alteration, the changes of a change action with what they are about, an effect, a removal, an injury, a table, a macro or a message text) and, for a trigger that asks for a target, "on:". Parameter: row - one row of the view model from prepareActionsPanel (sheets/actions/action-panel.mjs). Used by the Actions panel and by the sheet of an action compendium entry. --}}
+  <div class="action-line">
+    <span class="action-word">{{localize 'SCARMARK.Action.when'}}:</span>
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.when cls="action-when"}}
+  </div>
+  {{#if row.showSet}}{{#unless row.isFollower}}
+  <div class="action-line">
+    <span class="action-word">{{localize 'SCARMARK.Action.setName'}}:</span>
+    <input type="text" name="{{row.set.name}}" value="{{row.set.value}}" placeholder="{{localize 'SCARMARK.Action.setPlaceholder'}}" />
+  </div>
+  {{/unless}}{{/if}}
+  {{#if row.isFollower}}
+  <div class="action-line">
+    <span class="action-word">{{localize 'SCARMARK.Action.outcomeOf'}}:</span>
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.outcomeOf cls="action-outcome-of"}}
+  </div>
+  <div class="action-line">
+    <span class="action-word">{{localize 'SCARMARK.Action.outcomeIs'}}:</span>
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.outcome cls="action-outcome"}}
+  </div>
+  {{/if}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.kind cls="action-kind"}}
+  </div>
+  {{#if row.isTest}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.test cls="action-test"}}
+  </div>
+  {{/if}}
+  {{#if row.isAlter}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.targetItem cls="action-item"}}
+  </div>
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.alteration cls="action-alteration"}}
+  </div>
+  {{/if}}
+  {{#if row.isChange}}
+  <div class="action-change" data-change-prefix="{{row.change.prefix}}">
+    <div class="action-line">
+      <span class="action-word">{{localize 'SCARMARK.Action.about'}}:</span>
+      {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.change.about cls="action-about"}}
+    </div>
+    {{#if row.change.woundAspect}}
+    <div class="action-line">
+      <span class="action-word">{{localize 'SCARMARK.Action.woundAspect'}}:</span>
+      {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.change.woundAspect cls="action-wound-aspect"}}
+    </div>
+    {{/if}}
+    {{#each row.change.rows as |change|}}
+    <div class="action-line action-change-row">
+      {{> "systems/scarmark/templates/common/roll-down.hbs" field=change.key cls="action-change-key"}}
+      {{> "systems/scarmark/templates/common/roll-down.hbs" field=change.type cls="action-change-type"}}
+      <input type="number" class="action-change-value" name="{{change.value.name}}" value="{{change.value.value}}" step="any" />
+      <a class="action-change-delete sm-icon sm-delete" data-action="deleteActionChange" data-change="{{change.index}}" data-tooltip="{{localize 'SCARMARK.Action.deleteChange'}}" aria-label="{{localize 'SCARMARK.Action.deleteChange'}}"><i class="fas fa-trash"></i></a>
+    </div>
+    {{/each}}
+    <div class="action-line">
+      <a class="action-change-add sm-add" data-action="addActionChange"><i class="fas fa-plus"></i> {{localize 'SCARMARK.Action.addChange'}}</a>
+    </div>
+  </div>
+  {{/if}}
+  {{#if row.isEffect}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.effect cls="action-effect action-effect-add"}}
+  </div>
+  {{/if}}
+  {{#if row.isRemove}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.removal cls="action-effect"}}
+  </div>
+  {{/if}}
+  {{#if row.isInjury}}
+  {{> "systems/scarmark/templates/common/injury-fields.hbs" injury=row.injury}}
+  {{/if}}
+  {{#if row.isTable}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.rollTable cls="action-table"}}
+  </div>
+  {{/if}}
+  {{#if row.isAddRegion}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.regionEntry cls="action-region-entry"}}
+  </div>
+  {{/if}}
+  {{#if row.isMacro}}
+  <div class="action-line">
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.macro cls="action-macro"}}
+  </div>
+  {{/if}}
+  {{#if row.isMessage}}
+  <div class="action-line">
+    <input type="text" class="action-message" name="{{row.message.name}}" value="{{row.message.value}}" placeholder="{{localize row.messageForms.placeholder}}" />
+    {{#if row.messageForms.shown}}
+    <label class="action-forms" title="{{localize 'SCARMARK.Action.messageFormsHint'}}">
+      <input type="checkbox" name="{{row.messageForms.name}}" {{#if row.messageForms.checked}}checked{{/if}} aria-label="{{localize 'SCARMARK.Action.messageForms'}}" />
+      <i class="fa-solid fa-venus-mars" aria-hidden="true"></i>
+    </label>
+    {{/if}}
+    <label class="action-forms" title="{{localize 'SCARMARK.Action.messageSecretHint'}}">
+      <input type="checkbox" name="{{row.messageSecret.name}}" {{#if row.messageSecret.checked}}checked{{/if}} aria-label="{{localize 'SCARMARK.Action.messageSecret'}}" />
+      <i class="fa-solid fa-user-secret" aria-hidden="true"></i>
+    </label>
+  </div>
+  {{/if}}
+  {{#if row.showOn}}
+  <div class="action-line">
+    <span class="action-word">{{localize 'SCARMARK.Action.on'}}:</span>
+    {{> "systems/scarmark/templates/common/roll-down.hbs" field=row.on cls="action-on"}}
+    {{#if row.showRange}}
+    <input type="number" class="action-range" name="{{row.range.name}}" value="{{row.range.value}}" min="1" max="100" step="1" />
+    <span class="action-word">{{localize 'SCARMARK.Action.rangeTiles'}}</span>
+    {{/if}}
+  </div>
+  {{/if}}

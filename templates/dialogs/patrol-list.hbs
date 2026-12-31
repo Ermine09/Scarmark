@@ -1,0 +1,57 @@
+{{!-- The list of the guards of the current scene (sheets/patrol-list.mjs), the list of the Gear tab (gear-section, gear-entry, col-*). Context: conesShown, speedSlider, roster ({id, name, img, enabled}), rows ({id, name, img, active, stopped, speed, speedText, mode, canRoute, alert}) from view/patrol-view.mjs patrolListContext. The bar above the list: everybody stopped, the eye that shows or hides the cones (the routes show while this window is open). A row: the walking man (patrols or stands), the token and its name (a click pans to it; a right click opens the patrol style of that token), the speed slider (the same value as the speed slider of the patrol tab), random wandering or the path (only clickable when the token has locations), the alert level (a click goes to the next), the settings (the actor's patrol tab). --}}
+<div class="pl-body">
+  {{!-- The bar stands above the list, not in the grid of the header: it is there however the columns are laid out. --}}
+  <div class="pl-bar">
+    <button type="button" data-action="stopAll" title="{{localize 'SCARMARK.Patrol.stopAllHint'}}"><i class="fa-solid fa-hand"></i> {{localize 'SCARMARK.Patrol.stopAll'}}</button>
+    <a data-action="toggleCones" class="pl-eye" title="{{localize 'SCARMARK.Patrol.showCones'}}"><i class="fa-solid {{stateIcon 'fa-eye' conesShown}}"></i></a>
+  </div>
+  {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="pl-list" rows=rows}}
+    {{#*inline "head"}}
+    <span class="pl-cell"></span>
+    <span class="col-name">{{localize 'SCARMARK.Patrol.listTitle'}}</span>
+    <span class="col-speed">{{localize 'SCARMARK.Patrol.speedColumn'}}</span>
+    <span class="pl-cell" title="{{localize 'SCARMARK.Patrol.routeColumn'}}"><i class="fa-solid fa-route"></i></span>
+    <span class="pl-cell" title="{{localize 'SCARMARK.Patrol.alertColumn'}}"><i class="fa-solid fa-bell"></i></span>
+    <span class="col-actions"></span>
+    {{/inline}}
+    {{#each rows as |row|}}
+    <li class="gear-entry" data-token-id="{{row.id}}" style="--pl-route: {{row.routeColor}}">
+      {{!-- This list shows the state (her decision 2026-12-14, an exception to the two-state icons of docs/VISUAL-STANDARDS.md): lit = patrolling, crossed and dim = standing. --}}
+      <a data-action="togglePatrol" class="pl-cell pl-switch{{#if row.active}} pl-on{{/if}}" title="{{#if row.active}}{{localize 'SCARMARK.Patrol.listOn'}}{{else}}{{localize 'SCARMARK.Patrol.listOff'}}{{/if}}" aria-label="{{#if row.active}}{{localize 'SCARMARK.Patrol.listOn'}}{{else}}{{localize 'SCARMARK.Patrol.listOff'}}{{/if}}"><i class="fa-solid {{stateIcon 'fa-person-walking-arrow-loop-left' row.stopped}}"></i></a>
+      <span class="col-name" data-action="panTo" title="{{row.name}}"><img class="pl-img" src="{{row.img}}" alt="">{{row.name}}{{#if row.canRoute}} <span class="pl-dot" aria-hidden="true"></span>{{/if}}{{#if row.own}} <i class="fa-solid fa-sliders pl-own" title="{{localize 'SCARMARK.Patrol.styleOwnShort'}}" aria-label="{{localize 'SCARMARK.Patrol.styleOwnShort'}}"></i>{{/if}}</span>
+      <span class="col-speed">
+        {{#if row.speedRandom}}
+        <span class="patrol-range" title="{{localize 'SCARMARK.Patrol.speedRangeHint'}}">
+          <span>{{localize 'SCARMARK.Patrol.speedFrom'}}</span>
+          <input type="number" data-patrol-speed-min value="{{row.speedMin}}" min="{{@root.speedSlider.min}}" max="{{@root.speedSlider.max}}" step="{{@root.speedSlider.step}}" aria-label="{{localize 'SCARMARK.Patrol.speedFrom'}}">
+          <span>{{localize 'SCARMARK.Patrol.speedTo'}}</span>
+          <input type="number" data-patrol-speed-max value="{{row.speedMax}}" min="{{@root.speedSlider.min}}" max="{{@root.speedSlider.max}}" step="{{@root.speedSlider.step}}" aria-label="{{localize 'SCARMARK.Patrol.speedTo'}}">
+        </span>
+        {{else}}
+        <input type="range" class="sm-slider" min="{{@root.speedSlider.min}}" max="{{@root.speedSlider.max}}" step="{{@root.speedSlider.step}}" value="{{row.speed}}" data-patrol-speed title="{{localize 'SCARMARK.Patrol.speedHint'}}: {{row.speedText}}" aria-label="{{localize 'SCARMARK.Patrol.speedHint'}}">
+        {{/if}}
+      </span>
+      {{#if row.canRoute}}
+      <a data-action="toggleRoute" class="pl-cell pl-route{{#if (eq row.mode 'path')}} pl-on{{/if}}" title="{{#if (eq row.mode 'path')}}{{localize 'SCARMARK.Patrol.routeIsPath'}}{{else}}{{localize 'SCARMARK.Patrol.routeIsRandom'}}{{/if}}" aria-label="{{#if (eq row.mode 'path')}}{{localize 'SCARMARK.Patrol.routeIsPath'}}{{else}}{{localize 'SCARMARK.Patrol.routeIsRandom'}}{{/if}}"><i class="fa-solid {{#if (eq row.mode 'path')}}fa-route{{else}}fa-shuffle{{/if}}"></i></a>
+      {{else}}
+      <span class="pl-cell pl-route pl-locked" title="{{localize 'SCARMARK.Patrol.routeNone'}}" aria-label="{{localize 'SCARMARK.Patrol.routeNone'}}"><i class="fa-solid fa-shuffle"></i></span>
+      {{/if}}
+      <a data-action="cycleAlert" class="pl-cell pl-alert pl-alert-{{row.alert.level}}" title="{{localize 'SCARMARK.Patrol.alertHint' level=(localize row.alert.label) next=(localize row.alert.nextLabel)}}" aria-label="{{localize 'SCARMARK.Patrol.alertHint' level=(localize row.alert.label) next=(localize row.alert.nextLabel)}}"><i class="fa-solid {{row.alert.icon}}"></i></a>
+      <span class="col-actions">
+        <a class="sm-icon" data-action="openTab" title="{{localize 'SCARMARK.Patrol.openTab'}}" aria-label="{{localize 'SCARMARK.Patrol.openTab'}}"><i class="fa-solid fa-gear"></i></a>
+      </span>
+    </li>
+    {{/each}}
+  {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+  {{!-- The roster: every creature of the scene. A tick makes it a guard (a row above, the Hlídkování tab, the HUD button); unticking stops it. --}}
+  <div class="pl-roster">
+    <div class="pl-roster-title">{{localize 'SCARMARK.Patrol.rosterTitle'}} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{localize 'SCARMARK.Patrol.rosterHint'}}"></i></div>
+    <ul class="pl-roster-list">
+      {{#each roster as |entry|}}
+      <li data-token-id="{{entry.id}}"><label><input type="checkbox" data-patrol-enable {{#if entry.enabled}}checked{{/if}}><img class="pl-img" src="{{entry.img}}" alt=""><span>{{entry.name}}</span></label></li>
+      {{else}}
+      <li class="pl-roster-empty">{{localize 'SCARMARK.Patrol.rosterEmpty'}}</li>
+      {{/each}}
+    </ul>
+  </div>
+</div>

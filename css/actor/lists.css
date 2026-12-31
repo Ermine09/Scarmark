@@ -1,0 +1,153 @@
+/* Actor sheet lists: the shared list shell (templates/actor/partials/list.hbs), the per-list column tracks (--sm-cols), the columns that fold in a narrow window and the cells that only the lists use.
+   Loaded after gear.css (same specificity: this file wins) and before base/mobile.css, which sets --sm-w2/--sm-w3 to 0 for a folded group.
+   How a list folds: docs/AGENTS.md, "How a list folds". */
+
+/* The sections of the Gear tab fold their columns in a narrow window, one group after the other: the Notes (fold-1), the weight (fold-2), the durability, the class and the layer (fold-3); css/base/mobile.css sets --sm-w2 and --sm-w3 to 0 when a group is folded, so the tracks of the others stay where they are. */
+.scarmark .gear-section--fold {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-w2, var(--sm-col-weight)) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--fold.gear-section--charges {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-w2, var(--sm-col-weight)) var(--sm-w3, var(--sm-col-flag)) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--fold.gear-section--weapon {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-w2, var(--sm-col-weight)) repeat(2, var(--sm-w3, var(--sm-col-flag))) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--fold.gear-section--armor {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-w2, var(--sm-col-weight)) var(--sm-w3, 82px) var(--sm-w3, var(--sm-col-flag)) minmax(0, 1fr) max-content;
+}
+
+/* The wounds: the name column is as wide as the longest name needs (up to the room there is; in a narrow window it shrinks to the usual width and the names are cut short). Every row has its own grid, so the tracks are shared instead: the section is the grid, and the header, the list and each row are subgrids of it. */
+.scarmark .gear-section--injury {
+  --sm-cols: minmax(var(--sm-col-item), max-content) max-content var(--sm-col-qty) var(--sm-col-weight) var(--sm-col-flag) minmax(0, 1fr) max-content;
+  display: grid;
+  grid-template-columns: var(--sm-cols);
+  column-gap: var(--sm-gap-xs);
+}
+
+.scarmark .gear-section--injury :is(.gear-section-header, .gear-list, .gear-entry, .gear-empty) {
+  grid-column: 1 / -1;
+}
+
+.scarmark .gear-section--injury :is(.gear-section-header, .gear-list, .gear-entry) {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+/* The lists that are not inventory (the Combat, Esoterics and Armor tabs): the same rows with their own columns. A number or a short text is col-num; the Notes sit before the icons. */
+.scarmark .gear-section--melee {
+  --sm-cols: var(--sm-col-item) repeat(3, var(--sm-col-num)) repeat(4, var(--sm-w2, var(--sm-col-num))) repeat(2, var(--sm-col-num)) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--missile {
+  --sm-cols: var(--sm-col-item) 90px var(--sm-col-num) repeat(4, var(--sm-w2, var(--sm-col-num))) var(--sm-col-num) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--invocation {
+  --sm-cols: var(--sm-col-item) 110px repeat(2, var(--sm-col-num)) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--psionic {
+  --sm-cols: var(--sm-col-item) repeat(4, var(--sm-col-num)) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--armor-list {
+  --sm-cols: var(--sm-col-item) repeat(4, var(--sm-col-num)) var(--sm-w3, 76px) var(--sm-w2, var(--sm-col-num)) minmax(0, 1fr) max-content;
+}
+
+/* The places of a piece of armor. */
+.scarmark .gear-entry .col-places {
+  text-align: left;
+}
+
+/* A number or a short text stays in its column (the icons are not covered by it). */
+.scarmark .gear-entry .col-num {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A short heading must not push the column wider than its number. */
+.scarmark .gear-section-header .col-num {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* A number that matters (ASL, DSL, ESL, the Wound Level). */
+.scarmark .gear-entry .strong {
+  font-weight: 700;
+  color: var(--sm-text);
+}
+
+/* The name of a row that does something when it is clicked (an attack, an invocation). */
+.scarmark .gear-entry .name-text > a {
+  cursor: pointer;
+}
+
+/* The icons after the name of a wound: a fatal wound, an arrowhead in it. */
+.scarmark .gear-entry .wound-mark {
+  flex: 0 0 auto;
+  color: var(--sm-warn);
+}
+
+/* The days to heal are typed right into the row. */
+.scarmark .gear-entry input.esoteric-field {
+  width: 3.2em;
+  padding: 1px 4px;
+  font-size: var(--sm-fs-row);
+  text-align: center;
+}
+
+.scarmark .gear-entry .bleed-heavy {
+  color: var(--sm-warn);
+  font-weight: 700;
+}
+
+/* The icons of the rows of the Esoterics tab are those of every other list (css/actor/gear.css). */
+.scarmark .gear-entry .gear-post {
+  cursor: pointer;
+  color: var(--sm-text-muted);
+}
+
+/* The number field of a row (the Circle, the Skill Level, the days to heal) fills its column, so its frame is whole and not cut by the column. */
+.scarmark .gear-entry input.esoteric-field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 1px 2px;
+  appearance: textfield;
+}
+
+.scarmark .gear-entry input.esoteric-field::-webkit-inner-spin-button,
+.scarmark .gear-entry input.esoteric-field::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+/* The Faith column is as wide as its longest value (up to the room there is): every row has its own grid, so the section is the grid and the header, the list and the rows are subgrids of it, as with the wounds. */
+.scarmark .gear-section--invocation {
+  --sm-cols: var(--sm-col-item) minmax(0, max-content) repeat(2, var(--sm-col-num)) minmax(0, 1fr) max-content;
+  display: grid;
+  grid-template-columns: var(--sm-cols);
+  column-gap: var(--sm-gap-xs);
+}
+
+.scarmark .gear-section--invocation :is(.gear-section-header, .gear-list, .gear-entry, .gear-empty) {
+  grid-column: 1 / -1;
+}
+
+.scarmark .gear-section--invocation :is(.gear-section-header, .gear-list, .gear-entry) {
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+/* A row is one line, whatever the width of the window: the Notes and the places are cut with an ellipsis (the whole text is in the tooltip) until the narrow form folds them away. */
+.scarmark .gear-entry .col-notes,
+.scarmark .gear-entry .col-places {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow-wrap: normal;
+}

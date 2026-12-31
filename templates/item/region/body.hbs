@@ -1,0 +1,39 @@
+{{!-- The body of the sheet of a saved region (sheets/item-region-sheet.mjs), under the header with its picture and name. Context: region (view/region-sheet-view.mjs buildRegionSheet), canEditOnScene. Every field is named after the data it saves; each behavior of the system has its own Actions panel. --}}
+<section class="region-item-body">
+
+  <fieldset class="effect-box">
+    <legend>{{localize 'SCARMARK.RegionSheet.shapes'}}</legend>
+    <ul class="region-shapes">
+      {{#each region.shapes}}<li>{{this}}</li>{{else}}<li class="region-none">{{localize 'SCARMARK.RegionSheet.noShape'}}</li>{{/each}}
+    </ul>
+    <div class="region-shape-tools">
+      <label class="region-colour"><span>{{localize 'SCARMARK.RegionSheet.colour'}}</span> <input type="color" name="system.color" value="{{region.color}}" /></label>
+      {{#if canEditOnScene}}
+      <button type="button" data-action="editOnScene"><i class="fa-solid fa-draw-polygon"></i> {{localize 'SCARMARK.Region.edit'}}</button>
+      {{/if}}
+    </div>
+    <p class="effect-hint">{{localize 'SCARMARK.RegionSheet.shapesHint'}}</p>
+  </fieldset>
+
+  {{#each region.behaviors as |behavior|}}
+  <fieldset class="effect-box region-behavior">
+    <legend>{{localize 'SCARMARK.RegionSheet.behavior'}}</legend>
+    <header class="effect-head">
+      <input type="text" name="{{behavior.prefix}}.name" value="{{behavior.name}}" placeholder="{{localize 'SCARMARK.Region.namePlaceholder'}}" />
+      <label class="checkbox-label"><input type="checkbox" name="{{behavior.prefix}}.disabled" {{#if behavior.disabled}}checked{{/if}} /> {{localize 'SCARMARK.Region.disabled'}}</label>
+    </header>
+    {{#if behavior.mine}}
+    {{> "systems/scarmark/templates/common/behavior-selects.hbs" behavior=behavior}}
+    <label class="checkbox-label"><input type="checkbox" name="{{behavior.prefix}}.pause" {{#if behavior.pause}}checked{{/if}} /> {{localize 'SCARMARK.Region.pause'}}</label>
+    <div class="region-actions">
+      {{> "systems/scarmark/templates/common/actions-panel.hbs" panel=behavior.panel}}
+    </div>
+    {{else}}
+    <p class="effect-hint">{{behavior.otherText}}</p>
+    {{/if}}
+  </fieldset>
+  {{else}}
+  <p class="region-none">{{localize 'SCARMARK.RegionSheet.noBehaviors'}}</p>
+  {{/each}}
+
+</section>

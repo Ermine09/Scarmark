@@ -1,0 +1,11 @@
+{{!-- The body of an action compendium entry, under the header with its icon and name: its list of actions (the Actions panel: names, switches, bins, Add; a click on a name opens the action's window). An entry can hold several actions, a bundle such as a "Full bath" that adds three library effects; the Add of any other Actions panel copies all of them. One root element, because Foundry refuses a template part that renders more than one (the sync link is only there for a GM). --}}
+<section class="action-entry-root">
+  {{#if isGM}}
+  <div class="action-entry-sync">
+    <a class="sync-children" data-action="syncChildren" title="{{localize 'SCARMARK.Sync.syncChildrenButton'}}"><i class="fa-solid fa-rotate"></i> {{localize 'SCARMARK.Sync.syncChildren'}}</a>
+  </div>
+  {{/if}}
+  <div class="action-entry-body">
+    {{> "systems/scarmark/templates/common/actions-panel.hbs" panel=actionsPanel}}
+  </div>
+</section>

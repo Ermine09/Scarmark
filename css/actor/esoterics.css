@@ -1,0 +1,27 @@
+/* Actor sheet Esoterics tab. */
+
+/* ---------- Esoterics tab ---------- */
+.scarmark .esoteric-section {
+  margin-bottom: 16px;
+}
+
+.scarmark .esoteric-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: var(--sm-rule-accent);
+  padding-bottom: 3px;
+  margin-bottom: 6px;
+}
+
+.scarmark .esoteric-section-title span {
+  font-family: var(--sm-font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--sm-text);
+}
+
+/* A block inside a section (Liturgies under Faith and invocations): its title looks like the head of a skill category, so it matches the Faith block above it. */
+.scarmark .esoteric-section > .esoteric-sub:last-child {
+  margin-bottom: 0;
+}

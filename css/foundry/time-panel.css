@@ -1,0 +1,194 @@
+/* The time panel (sheets/time-panel.mjs, templates/dialogs/time-panel.hbs): a box without a window frame in Foundry's column beside the sidebar. It is a .scarmark root, so the --sm-* tokens apply. Compact: a big clock, the date in gold under it, the sky in one muted line, small buttons. */
+
+.sm-time,
+.sm-combat {
+  flex: 0 0 auto;
+  align-self: flex-end;
+  width: max-content;
+  padding: var(--sm-gap-md) var(--sm-gap-lg);
+  border: var(--sm-line);
+  border-radius: 6px;
+  background: var(--sm-bg);
+  color: var(--sm-text);
+  box-shadow: var(--sm-shadow-popup);
+  pointer-events: auto;
+}
+
+.sm-time-top {
+  position: relative;
+}
+
+.sm-time-body .sm-time-size,
+.sm-time-body .sm-time-undo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 1.4rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--sm-text-muted);
+}
+
+.sm-time-body .sm-time-undo {
+  right: auto;
+  left: 0;
+}
+
+.sm-time-body .sm-time-undo:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.sm-time-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: center;
+  font-family: var(--sm-font-body);
+}
+
+.sm-time-clock {
+  font-size: 1.9rem;
+  font-weight: 600;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  color: var(--sm-text-strong);
+}
+
+.sm-time-date {
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--sm-border-subtle);
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--sm-gold);
+}
+
+.sm-time-sky,
+.sm-time-moon {
+  display: flex;
+  justify-content: center;
+  gap: var(--sm-gap-md);
+  padding: 0;
+  font-size: var(--sm-fs-xs);
+  line-height: 1.3;
+  color: var(--sm-text-muted);
+}
+
+.sm-time-season {
+  font-weight: 700;
+  color: var(--sm-text);
+}
+
+.sm-time-steps {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sm-time-body button,
+.sm-combat-body button {
+  min-width: 0;
+  min-height: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  padding: 0 8px;
+  font-size: var(--sm-fs-xs);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.sm-time-body .sm-time-steps button {
+  flex: 1 1 auto;
+  padding-inline: 6px;
+  letter-spacing: -0.01em;
+}
+
+.sm-time-event {
+  margin-left: 4px;
+  font-size: 0.8em;
+  color: var(--sm-accent);
+}
+
+/* Two equal columns: the buttons that move the time back stand over Calendar, those that move it forward over Set date and time. Both the grid and the panel take the width of what is in them. */
+.sm-time-controls {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 3px;
+  margin-top: 2px;
+}
+
+.sm-time-controls.sm-time-solo {
+  grid-template-columns: auto;
+}
+
+/* The compact panel keeps the width of the full one: its two buttons stay in the grid, invisible and without height. */
+.sm-time-body .sm-time-controls .sm-time-ghost {
+  grid-row: 1;
+  height: 0;
+  min-height: 0;
+  padding-block: 0;
+  border-width: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.sm-time-body .sm-time-controls .sm-time-ghost[data-action="calendar"] {
+  grid-column: 1;
+}
+
+.sm-time-body .sm-time-controls .sm-time-ghost[data-action="setDate"] {
+  grid-column: 2;
+}
+
+.sm-time-follow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sm-gap-sm);
+  font-size: var(--sm-fs-xs);
+}
+
+.sm-time-hint {
+  margin: 0;
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-warn);
+}
+
+/* Moved by the user: it floats at its saved place (left and top set by sheets/floating-panel.mjs) instead of sitting in the column. The clock and the date are the handle. */
+.sm-time.sm-floating,
+.sm-combat.sm-floating {
+  position: fixed;
+  z-index: 70;
+  align-self: auto;
+}
+
+.sm-time-clock,
+.sm-time-date {
+  cursor: grab;
+  user-select: none;
+}
+
+/* The rows only the full panel shows (sky, moon, the follow switch or hint) are in the compact panel too, invisible and without height, so the compact panel has the width of the full one whatever is in them. */
+.sm-time-extra {
+  display: contents;
+}
+
+.sm-time-body .sm-time-reserve {
+  display: block;
+  height: 0;
+  margin-top: -3px;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+/* The warning about heavy bleeding wraps inside the width the rest of the panel gives, so a long list of names does not widen it. */
+.sm-time-bleeding {
+  width: 0;
+  min-width: 100%;
+}

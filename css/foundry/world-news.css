@@ -1,0 +1,31 @@
+/* The world news dialog (sheets/world-news-dialog.mjs showNews, a .scarmark window): one line per country, the country in bold, each part a link that draws that part again. */
+
+.sm-news .window-content {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.sm-news-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-news-list li {
+  margin: 0;
+  padding: var(--sm-gap-sm) 0;
+  border-bottom: 1px solid var(--sm-border-subtle);
+  font-family: var(--sm-font-body);
+  font-size: var(--sm-fs-row);
+  line-height: 1.35;
+}
+
+.sm-news-list a {
+  color: inherit;
+  cursor: pointer;
+}
+
+.sm-news-list a:hover {
+  color: var(--sm-gold);
+  text-shadow: none;
+}

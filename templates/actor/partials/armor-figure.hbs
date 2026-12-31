@@ -1,0 +1,11 @@
+{{!-- The figure of the Armor tab, facing the viewer, in the middle column of the doll: the mannequin, the lines from the boxes to its parts, and under it the buttons that tint it by the layers (all) or by the protection against one damage aspect. sheets/armor-doll.mjs draws the figure and the lines from the boxes (their data-slot, data-shade and protection), sizes the figure to the height of the columns and switches the buttons; a part the actor lacks is dark. --}}
+<div class="armor-figure">
+  <canvas class="armor-mannequin sm-mannequin" aria-hidden="true"></canvas>
+</div>
+<svg class="armor-lines" aria-hidden="true"></svg>
+<div class="armor-aspects" role="group" aria-label="{{localize 'SCARMARK.ArmorTab.aspectsHint'}}" title="{{localize 'SCARMARK.ArmorTab.aspectsHint'}}">
+  <button type="button" data-armor-aspect="" aria-pressed="true">{{localize 'SCARMARK.ArmorTab.allAspects'}}</button>
+  {{#each @root.armorAspects as |aspect|}}
+  <button type="button" data-armor-aspect="{{aspect.key}}" aria-pressed="false">{{localize aspect.label}}</button>
+  {{/each}}
+</div>

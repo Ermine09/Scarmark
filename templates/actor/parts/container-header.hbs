@@ -1,0 +1,21 @@
+<header class="sheet-header">
+  {{> "systems/scarmark/templates/actor/partials/header-identity.hbs"}}
+
+  <div class="header-stats">
+    <div class="container-stats">
+      <label for="container-max-capacity">{{localize 'SCARMARK.Container.maxCapacity'}}</label>
+      <input id="container-max-capacity" class="container-stat-value" type="number" step="1" min="0" name="system.maxCapacity" value="{{system.maxCapacity}}" />
+      <span class="container-stats-label">{{localize 'SCARMARK.Container.contentsWeight'}}</span>
+      <span class="container-stat-value contents-weight-value">{{round1 gearSummary.total}}</span>
+      <label for="container-movable" class="container-movable" title="{{localize 'SCARMARK.Container.movableHint'}}">{{localize 'SCARMARK.Container.movable'}}</label>
+      <input id="container-movable" class="container-stat-check" type="checkbox" name="system.movable" {{#if system.movable}}checked{{/if}} {{#unless canSetMovable}}disabled{{/unless}} />
+      {{#if canSetRigged}}
+      <label for="container-rigged" class="container-movable" title="{{localize 'SCARMARK.Container.riggedHint'}}">{{localize 'SCARMARK.Container.rigged'}}</label>
+      <input id="container-rigged" class="container-stat-check" type="checkbox" name="system.isTrap" {{#if system.isTrap}}checked{{/if}} />
+      {{/if}}
+    </div>
+    {{#if canTakeChest}}
+    <button type="button" class="container-take" data-action="takeChest"><i class="fa-solid fa-hand"></i> {{localize 'SCARMARK.Container.takeChest'}}</button>
+    {{/if}}
+  </div>
+</header>

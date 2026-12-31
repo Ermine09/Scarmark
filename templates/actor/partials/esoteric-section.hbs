@@ -1,0 +1,10 @@
+{{!-- A titled block of the Esoterics tab with an Add link. Partial block; parameters: title - lang key of the title, add - data-action of the Add link, sub - true for a block inside a section (a smaller title). --}}
+<div class="esoteric-section{{#if sub}} esoteric-sub{{/if}}" data-layout-key="{{title}}">
+  <div class="esoteric-section-title">
+    <span>{{localize title}}</span>
+    {{#if @root.isOwner}}
+    <a class="sm-add" data-action="{{add}}"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a>
+    {{/if}}
+  </div>
+  {{> @partial-block}}
+</div>

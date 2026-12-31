@@ -1,0 +1,48 @@
+{{!-- One skill category: its header with the Add link and a row per skill (the Skills tab; the Combat tab; the Esoterics tab for sorcery and faith). Parameter: cat - a group of view/actor-view.mjs skillGroups or esotericSplit (noAdd: no Add link; a fixed skill has no Delete). --}}
+<div class="skills-category" data-layout-key="{{cat.fullLabel}}">
+  <div class="skills-category-header">
+    <span class="col-title">{{localize cat.fullLabel}}</span>
+    <span class="col-sb">{{localize 'SCARMARK.Skills.sb'}}</span>
+    <span class="col-ml">{{localize 'SCARMARK.Skills.ml'}}</span>
+    <span class="col-eml">{{localize 'SCARMARK.Skills.eml'}}</span>
+    <span class="col-notes">{{localize 'SCARMARK.Skills.notes'}}</span>
+    {{#if cat.noAdd}}
+    <span class="col-actions"></span>
+    {{else if @root.isOwner}}
+    <a class="col-actions sm-add" data-action="{{#if cat.addAction}}{{cat.addAction}}{{else}}addSkill{{/if}}" data-category="{{cat.key}}">
+      <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+    </a>
+    {{else}}
+    <span class="col-actions"></span>
+    {{/if}}
+  </div>
+
+  <ol class="skills-list">
+    {{#each cat.skills as |skill|}}
+    <li class="skill-entry{{#unless skill.listed}} skill-legacy{{/unless}}" data-skill-id="{{skill.id}}">
+      <a class="col-title skill-name" data-action="rollSkill">
+        <img class="skill-icon" src="{{skill.img}}" alt="" />
+        <span class="name-text">{{skill.name}}</span>
+        {{#unless skill.listed}}<span class="skill-legacy-tag" data-action="skillInfo" title="{{localize 'SCARMARK.Skill.legacyHint'}}">{{localize 'SCARMARK.Skill.legacy'}}</span>{{/unless}}
+      </a>
+      {{!-- The cap of the stored level (the stored attribute x 5, rules/derived.mjs skillCapOf); an old skill item has none and shows its Skill Base. --}}
+      <span class="col-sb">{{#if skill.system.cap}}{{skill.system.cap}}{{else}}{{skill.system.sb}}{{/if}}</span>
+      <input class="col-ml{{#if skill.system.overCap}} over-cap{{/if}}" type="number" data-skill-field="level" value="{{skill.system.level}}"{{#if skill.system.overCap}} title="{{localize 'SCARMARK.Skills.overCap' cap=skill.system.cap}}"{{/if}} aria-label="{{localize 'SCARMARK.FieldOf' field=(localize 'SCARMARK.Skills.ml') name=skill.name}}" />
+      <span class="col-eml">{{skill.system.esl}}</span>
+      <input class="col-notes" type="text" data-skill-field="notes" value="{{skill.system.notes}}" aria-label="{{localize 'SCARMARK.FieldOf' field=(localize 'SCARMARK.Skills.notes') name=skill.name}}" />
+      <span class="col-actions">
+        {{#if skill.language}}
+        {{#if @root.isOwner}}
+        <a class="skill-edit sm-icon" data-action="renameLanguage" title="{{localize 'SCARMARK.Skill.renameLanguage'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+        {{/if}}
+        {{/if}}
+        {{#if @root.isGM}}
+        {{#unless skill.fixed}}
+        <a class="skill-delete sm-icon sm-delete" data-action="deleteSkill" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+        {{/unless}}
+        {{/if}}
+      </span>
+    </li>
+    {{/each}}
+  </ol>
+</div>

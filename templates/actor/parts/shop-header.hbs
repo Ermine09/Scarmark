@@ -1,0 +1,16 @@
+<header class="sheet-header">
+  {{> "systems/scarmark/templates/actor/partials/header-identity.hbs"}}
+
+  <div class="header-stats">
+    <div class="shop-header-stats">
+      <div class="shop-hours" title="{{localize 'SCARMARK.Shop.hours.hint'}}">
+        <span class="shop-hours-label">{{localize 'SCARMARK.Shop.hours.label'}}</span>
+        <input type="time" name="system.hours.from" value="{{system.hours.from}}" aria-label="{{localize 'SCARMARK.Shop.hours.from'}}" />
+        <span>-</span>
+        <input type="time" name="system.hours.to" value="{{system.hours.to}}" aria-label="{{localize 'SCARMARK.Shop.hours.to'}}" />
+      </div>
+      <div class="shop-hours-state {{#if openNow}}is-open{{/if}}">{{#if openNow}}{{localize 'SCARMARK.Shop.hours.openNow'}}{{else}}{{localize 'SCARMARK.Shop.closed'}}{{/if}}</div>
+      <button type="button" class="container-take" data-action="openShop"><i class="fa-solid fa-store"></i> {{localize 'SCARMARK.Shop.openButton'}}</button>
+    </div>
+  </div>
+</header>

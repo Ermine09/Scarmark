@@ -1,0 +1,6 @@
+{{!-- The test roll-down of a trap (one of its three rolls): the default test, then the groups of tests. Parameters: name - the form field; test - view/trap-view.mjs testGroups. --}}
+<select name="{{name}}">
+  <option value="{{test.none.value}}" {{#if test.none.selected}}selected{{/if}}>{{test.none.label}}</option>
+  {{#each test.groups}}<optgroup label="{{label}}">{{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</optgroup>{{/each}}
+  {{#if test.unknown}}<option value="{{test.unknown.value}}" selected>{{test.unknown.label}}</option>{{/if}}
+</select>

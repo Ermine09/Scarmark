@@ -1,0 +1,1109 @@
+# Smoke test
+
+Manual checklist for Foundry v14, run on a COPY of an existing world before a release and after a change to sheets, rules or data. This is the only place that records what has not been tried in Foundry.
+
+- Status per line: `[untried]` (never run in Foundry), `[ok <version>]` (passed, with the system version), `[fail]` (add what failed). Change the prefix when you run a line; do not delete lines.
+- Format: do X, expect Y. Watch the browser console (F12): any error during world load or a check is a failure.
+- Setup: copy the world, note `version` in system.json, open in Foundry v14, reload (F5) after uploading files. Scripts named below are in scripts/imports, scripts/macros or scripts/tools.
+- Two-client checks need a GM and one or more players, each with a character token on one scene.
+
+## Language and keys
+
+- [untried] Language Czech, reload: interface Czech, no raw `SCARMARK.` key, no empty label; a new item, effect, status and wound are stored with English names.
+- [untried] Macro directory and the Scarmark Macro compendium show Czech names, the hotbar still runs them, the vision macros and the whisper speak Czech, the coin flip of an item action still runs its macro; Awareness and Request Roll give Czech text with no raw key.
+- [untried] Rules key box (GM only, under the note of a skill and a weapon): rename a combat skill, Dodge, Vitality and a shield to anything; ASL, DSL, Dodge, initiative, a Vitality effect, an invocation, a new actor's base skills and a missile Block still work; an older skill reference in the effect sheet and action editor shows as its skill. A player does not see the box.
+
+## Add menus, search pickers, tooltips
+
+- [untried] Add on Gear, Profile, Skills, Combat (injuries), Armor (hit locations), Esoterics, Containers opens a menu: search field with focus, "Blank <kind>" first, then compendium items by compendium; blank makes an empty item, a compendium pick copies data and effects outside any container.
+- [untried] Gear Add offers no runes and no weapons; Runes only runes; Weapons and Missiles only those (also from the racial traits compendium); Skills Add offers only skills of its section that the character lacks; a psyche trait Add adds a blank trait at once.
+- [untried] Search:
+  - only entries with every word remain, accents ignored, no match shows "Nothing found" with the blank entry left;
+  - Esc, a click elsewhere and scrolling close the menu;
+  - arrows, Enter, Space work;
+  - a typed search then a click on a result keeps the click.
+- [untried] Effects tab of an actor and an item offers the effect library; Actions Add offers Blank action and the action compendium entries (picking one copies its actions; empty compendium adds a blank action at once).
+- [untried] Observed character: no Add, Delete or save-to-compendium link, columns do not move, rows still open; as GM the save link shows.
+- [untried] Czech: menus, loot window and pile texts read Czech or English, never a raw key; looting and piles work with Czech item names.
+- [untried] Effect sheet, "+ Add" under Changes, click the stat: a searchable menu in groups, current one bold; "dex" filters; click or Enter picks and saves; Esc closes; arrows on the closed stat open it. The action window roll-downs (effect, test, macro, region, stat of a change) use the same search menu.
+- [untried] Missile sheet: "Bodkin" box in the Missile section (hint on hover); ticked, a piercing hit halves the armor; a missile named "Bodkin ..." shows it ticked; the GM's key box of a missile has no "Armor-piercing" box (a weapon's does).
+- [untried] Tooltips:
+  - hover an effect on the Effects tab for 0.25 s: changes, numbers, duration (off says so);
+  - hover an action: kind, when, on whom, what it does (also on a chest's Actions tab);
+  - pointer onto a toggle or delete keeps the box, mousedown hides it. Boxes stay inside the sheet window;
+  - weapons and missiles of the Combat tab and armor of the Armor tab show the Gear tab tooltip.
+- [untried] Token look:
+  - as GM hover any token, as a player hover a token that is not yours (not your own);
+  - the label lists armor one line per material ("brigandina: Paže, Nohy, Kyrys", no places, no "without"), then weapons and containers with their "(...)" parts left out;
+  - nothing for a token with nothing to show.
+- [untried] Item tooltip badges:
+  - natural, polearm, hook, armor-piercing weapons;
+  - not equipped weapon or missile;
+  - natural, rigid, fireproof, not worn armor;
+  - trap gear;
+  - a Consumable gear item with Toxicity 4, Usable, Uses left 2, weight shows one compact block with a Consumable badge and no Usable badge;
+  - with Uses left unlimited it shows Usable and no Uses line.
+
+## Sheets: actors
+
+- [untried] Open one sheet of each actor type (character, creature, npc, animal, container, shop, trap); derived values correct, no console errors. Creature and animal: 8 attributes (no Presence), no DOB or sunsign; npc: 9 attributes, no DOB field; container: maxCapacity, description, weight totals.
+- [untried] Character tabs:
+  - Journal, Profile, Skills (Vlohy & Um, opens on it), Esoterics, Combat, Armor, Gear, Containers, Effects. Faith Points only in the Esoterics statistics block;
+  - Dodge only among combat skills;
+  - Profile: Character and NPC have a free-text Specialization box, Creature and Animal do not.
+- [untried] Header:
+  - Zemdlení is a number field (type 2, stays after reopening);
+  - Condition line "Čilost a výdrž: 7 / 12";
+  - Vitality (Tuhý kořínek) as ESL / SB x 5 with a bar, a click rolls it, a toxic drink lowers it;
+  - Fatigue, Endurance, Condition, Load, Movement, Stress only in the header.
+- [untried] Hover Újma lists injuries with severity and Wound Level (heavy bleeding said; "Bez zranění" with none); hover Břímě shows kg against capacity and %, kg to put down for the next lighter step (do it: it drops by one) or how much more fits, and the rule line.
+- [untried] Skill rows (Skills, Combat, Esoterics): room left of the names and right of the (i); (i) shows attributes, sunsign bonuses, description, no empty attribute; a click on it does nothing (an old skill item's (i) opens its sheet).
+- [untried] Skills tab:
+  - attribute cards show stored and effective values;
+  - nine general skills with no Add or Delete, including Literacy (Čtení a psaní) at SL 0 on an untrained actor (also on an animal);
+  - Rhetoric (Medový jazyk, PRE) on every actor;
+  - languages: Add asks for a name, two languages keep their SL after closing, rename works, GM can delete one.
+- [untried] Combat tab:
+  - box Zkoušky boje holds only Újma, Houževnatost, Zavrávorání, Přehmat, Poškození, evenly spread;
+  - Fatigue, Burden, Endurance not on the tab;
+  - seven combat skills (also on a character that never had them and on an animal) with no Add or Delete;
+  - a value changed from 0 stays after reopening and attack and Dodge use it;
+  - no Will Capacity box;
+  - Artifact/Rune Use takes the Class from Spirit Capacity, Recharge confirms and fills it.
+- [untried] Esoterics tab, four sections (statistics, Magic, Faith and invocations, Psionic talents): the seven Arcane skills in table order on every character, no Add or Delete, SL 0 change stays; Faith Add offers every religion the character lacks; roll, SL, FP follow the statistics box and back; a creature has no Religion block.
+- [untried] Invocations show target ESL and Faith Points cost; Add without a religion warns; with one it offers common invocations and that religion's (Khrom included).
+- [untried] Scroll: scroll the Skills tab, change a skill level, the scroll position stays; switching tabs and back keeps it.
+
+## Sheets: items
+
+- [untried] Shared partials, after a fresh start of the world (no console errors): edit and delete on rows of Combat (wounds), Esoterics, Gear and formulas; Base and Skill Level on a skill and a psionic talent; both lists of the shop's Barter tab, filled and empty.
+- [untried] Open one sheet of each item type, no console errors. trait:
+  - category, description, notes. skill: category (skill/combat/esoterics), Kind for esoterics (arcane/religion, Faith Points box only for religion), three attribute dropdowns, sunsign bonuses, level;
+  - SB and ESL when embedded. psionic: same plus fatigue cost, notes, description, misfire. spell: magic type, level 1-6. invocation: religion, circle 1-5.
+- [untried] gear: weight, value, quantity, carried, container, Consumable, rune, artifact section (active, attuned, class 1-5), totals. weapon: DUR 0-16, shield, broken, attack, defense, specialization, impact grid, associated skill, rune, artifact. missile: velocity, aspect, skill, range grid, impact grid, magic, spell class 1-6. container: capacity, totals.
+- [untried] armorLocation:
+  - type, aim weights, thresholds t1/t4/t7/t10/t13/t17, Side select, risk boxes fumble/stumble/amputate;
+  - picking another location type changes aim weights and thresholds. injury: Wound Level, heavy bleeding, vital (blank/out/dying), notes, derived severity.
+- [untried] Layout at default size:
+  - gear, armor, weapon, missile, container start with In container | Quantity | Weight | Value (container: Quantity | Weight | Value | Capacity) and end with notes;
+  - armor Protection and weapon Impact are four columns in one row;
+  - gear Usage box is one row Trap | Consumable | Toxicity | Usable | Uses;
+  - missile Velocity | Durability | Aspect, Skill | Specialization, range table, magic, notes;
+  - Gear tab armor DUR "5 /10" on one line.
+- [untried] Gear tab at the default sheet size (820 px): drag a category by its name (no grip icon; the pointer is a hand) over another category standing alone: a dashed half shows on its left or right half, a line above or below it at its top or bottom edge. Drop A on the right of B: B | A in one row, C, D, E keep the whole width; then E on the right of C: C | E, D alone. Drop C on the lower half of A while A is in a pair: B | A / B | C (A over C in the right column; a line above or below shows); drop another one above A: it joins that column. Only the categories of a pair show the name, Množství, Tíže and + Vložiti (Plány a předpisy: the name, Druh and + Vložiti) lined up with their header. Drag A and C out of the pair: B has the whole width again. A category dropped in the gap between rows goes above or below the nearest row (or the nearest category, in a column). A reopened sheet keeps it. Druh of Plány a předpisy looks like Zápisky (bold small muted header).
+- [untried] Weapon GM boxes: Armor piercing, Polearm, Hook sit in the Weapon box under Natural, Shield, Broken; armor Natural, Rigid, Fireproof are one row.
+- [untried] Boxes (skill, psionic, spell, invocation, armor location, injury, a poison or disease; dark and light theme): small regular box titles, one bold label font, notes box grows with text, no divider lines or tiles; skill shows Base and Skill Level in one row (Faith Points third for religion) and a hidden description (toggle-hidden-description.js shows it); psionic shows Description and Misfire editors; values saved after reopening; Zodiac bonus Add (top right of its box) adds a row with wide sign and narrow number and a trash icon, delete the middle of three.
+- [untried] Editors: Description and Misfire start at the left with the title centred; the formatting menu is hidden until you click into the text, stays while used, hides again when you click elsewhere; typing and saving work.
+- [untried] Effect sheet, region behavior sheet, Trait sheet (dark and light): muted regular box titles (About, Changes, Lasts, Set off), bold shared label font, values a little larger; trait Description fills the window, Notes grow, Effects list below.
+- [untried] Item sheets open on Properties (weapon, gear, armor, missile, container, injury) from inventory, sidebar, compendium; switching tabs works and a change on Actions does not throw you back.
+- [untried] Parts tab (GM only) of a gear item: tags are chips with a cross, + opens a searchable vocabulary menu without tags the item has and general tags (fuel, metal, liquid) last; inherited tags show as faded chips without a cross (oil shows `liquid`, `fuel`); description of the tags above; old free-text tags stay removable; the Gear tab search finds the item by tag.
+
+## Rolls
+
+- [untried] Skill test: click a skill name; dialog with modifier; card with target (ESL + modifier, cap 95), roll, outcome (CF/MF/MS/CS).
+- [untried] Attribute test: click the die on an attribute card; multiplier (default 5) and modifier; target attribute x multiplier + modifier, cap 95.
+- [untried] Arcane skill: Esoterics, click an Arcane skill name: the same card as any skill.
+- [untried] Invocation (enough FP): picker if several religions, target skill ESL - circle x 5 (cap 95), piety line (CS -0, MS -circle, MF -0, CF -circle). Not enough FP: "Not enough Faith Points" warning, proceed rolls and FP goes to 0.
+- [untried] Psionic talent: card with target (talent ESL, cap 95); CF posts the misfire text; Fatigue rises by the talent's cost.
+- [untried] Grit button (Combat tab): card with target 2 x Condition % (cap 95) and a line whether the character fights on or is out.
+- [untried] Stun:
+  - select a token, run `game.scarmark.stunTest(canvas.tokens.controlled[0].actor)`: dialog with protection bonus, target 50 + bonus (cap 95);
+  - MF applies Stunned, CF Unconscious. Bonus: rigid helm +20, other head armor from under armor up +10, clothing and natural 0.
+- [untried] Roll modifiers:
+  - an effect with the change "Rolls - attribute tests: Dexterity Test" +10 (DEX 12 gives target 70, sheet DEX stays 12; Effects tab names it "Roll: Dexterity Test"). Try every scope with its roll: Every roll, Every skill test, a skill test, Attack rolls (melee and missile), Defense rolls (Block, Dodge), Stun test, Fumble and Stumble test, Shock roll, Casting a spell, Invocation, Psionic talent, a "roll test" action. Two effects add up;
+  - -10 lowers;
+  - +50 on a high target stops at 95;
+  - deleting the effect removes it;
+  - an item effect that transfers works the same.
+- [untried] Forced outcomes:
+  - effect "Blessing" with "Always succeeds: Every skill test" (stat menu finds it by "always"; no value field, only add): a failing roll shows Success and "Rolled 87, but <name> succeeds because of Blessing.";
+  - a roll that succeeds anyway has no line;
+  - a critical success stays critical. "Always fails: Dexterity Test" likewise. Both on one roll: ordinary roll, no line. Try an attack (both sides), Dodge, Stun, Shock, a spell, a maneuver attempt and answer, a "roll test" action. The Effects tab and tooltip show no number;
+  - disabling the effect restores ordinary rolls.
+- [untried] Fumble and Stumble buttons of the Combat tab roll the real tests (DEX or AGL x 5 with roll modifiers and forced outcomes "fumble" and "stumble"); an effect of the fumble test reacts; a failed Stumble puts Prone.
+
+## Combat (two tokens on a scene)
+
+- [untried] Hit with a weapon that has a "hit" action: the strike card is above the action card.
+- [untried] Go to round 5 with a stunned combatant first: the fatigue card is above "loses this turn".
+
+- [untried] Melee with Ignore, Block (pick a weapon), Dodge (Dodge ESL), Riposte (defender wins or ties: strikes back), Counterattack (defender wins: both strike; tie or loss: no strike): attack card, answer buttons, result card with both rolls, outcome, then strike card (location, damage, Wound Level, armor wear).
+- [untried] Ranged:
+  - missile name on the Combat tab, range band, aim;
+  - target answers Ignore, Block with a shield, Dodge. High-velocity missile vs Dodge halves Dodge (floor);
+  - Dodge against any missile is a quarter when Prone or Entangled (high-velocity no further).
+- [untried] Armor-piercing: a weapon or missile named "bodkin" halves the armor protection (floor).
+- [untried] Weapon clash: both Block and the outcome ties: WQ tests (3d6 each), loser's weapon durability -1 (floor 1), card with results.
+- [untried] Wound: effective impact at or over the location threshold makes an injury with level, aspect, location; "Add Wound" on the card adds it; every hit wears the armor at that location by 1.
+- [untried] Shock request: a wound leaving Condition 25 % or less (no Grit yet) posts "Condition N %: roll a Grit Roll" with a button that rolls it for the target.
+- [untried] Combat round fatigue: every 5th round a combatant has fought it gains +1 Fatigue and a heavy bleeding wound adds a level every 5th round counted from the wound (wounded in round 4: round 8); a chat card lists them. A combatant with no Fatigue (e.g. a container actor given a bleeding wound) still bleeds and gets no Fatigue.
+- [untried] Hit location: strike many times; every location with non-zero weight can be hit.
+- [untried] Block with a body location (instead of a weapon): when the block turns the blow aside it lands on that location as an ordinary strike (protection and one wear step of the worn armor).
+- [untried] Movement out of turn: in a combat of two player tokens a player cannot move the token whose turn it is not (notice), can on its turn; a token not in the combat moves; GM moves all; setting "Lock movement out of turn" off frees players.
+- [untried] Combat helper (T or double click a token you do not own): attacks grouped Unarmed, Close, Throwable, Missiles, Artifacts, Runes; damage letters B E P F strongest first; a click on a weapon opens its attack dialog; an artifact opens Artifact/Rune Use with it selected, OK pays the Class and an artifact weapon opens its attack dialog (a rune or other artifact stops after the capacity card).
+- [untried] Equipping:
+  - fists, kick, headbutt are on the Combat tab only without Unequip;
+  - Unequip a sword (moves to Gear, leaves attack, defense and helper dialogs), equip with the sword button;
+  - added or looted weapons and arrows start on the Gear tab;
+  - storing an equipped weapon in a bag and taking it out leaves it unequipped;
+  - equipping arrows from a quiver takes the whole stack;
+  - a chest lists weapons with no Equip button;
+  - the Unequip column fits the Combat tables without a scrollbar. The Gear tab shows the equipped sword too: its icon is the plain sword in red and unequips it, the row is not marked;
+  - a weapon that is not equipped has the plain sword (bow and arrow for missiles) that equips it;
+  - natural weapons are not listed on the Gear tab.
+- [untried] Maneuvers column:
+  - Grapple opens the unarmed test and a card "X attempted to Grapple Y" with Dodge, Break free, Give in (failed attempt: no buttons);
+  - target's owner clicks Dodge: result card, a win makes the target Grappled;
+  - Give in: attacker wins;
+  - buttons go quiet after one answer. Break free from a holder: a win removes Grappled, also when the holder's player answers. Push: Resist (STR), a win pushes back, a critical one asks a Stumble test (Prone target: note, no test). Ram vs STR 20+ says it stands firm with no buttons. Trip only with a Hook weapon (ASL -10, one card; Poleaxe yes, Pike no). Entangle: Close Combat against Dodge, no Blinded on a critical success. Opportunity lines and "Initiate" button follow the attack rule.
+- [untried] Lost turn: Stunned on a combatant (or the effect "váhá"), advance to it: chat says it loses the turn.
+- [untried] Actions column: Catch breath lowers Fatigue by 2 and says so; Prone offers Stand up, Entangled Untangle, each removes the status (also as a player).
+- [untried] Tactics column:
+  - only Defensive stance ("is in a defensive stance": attacks -20, Block and Dodge +20, 1 round);
+  - attacks against it offer no Riposte or Counterattack;
+  - its own melee dialog refuses Power strike. "Show tactics" lists Feint, Power strike, Rapid fire, Defensive stance, only the stance has Use.
+- [untried] Melee dialog:
+  - Trick (None, Feint -20, Power strike -10) and Chain attack -20 grey each other out. Feint success halves the defense target on the result card (not a state-halved Dodge again);
+  - critical success leaves no defense roll. Power strike: Fatigue +1, Impact +2, arcane weapon refused. Chain attack: Fatigue +1, ASL -20. Range dialog: Rapid fire -20 with a bow, refused with a crossbow, sling or javelin. Aim: Mid 0, High and Low -10, parts -20, Low offers hip, thigh, shin;
+  - no Disarm.
+- [untried] Statuses (token HUD): Prone (combat skills -30, others -20, Vitality unchanged, Move halved, STR/STA/DEX/AGL tests -20 incl. Fumble and Stumble, attacks against +20, no Riposte, no Stumble test); Grappled (combat -20, others -20, Move 0, attacks against +10, no Dodge, no Riposte); Entangled (as Grappled but Dodge halved; with Prone nothing adds up: combat -30, Move 0, attacks against +20); Pinned Down (skills -30, melee against +30, missile against -30); Stunned (defense -30 on all defense rolls). The effects carry no changes of their own.
+- [untried] Language Czech: maneuver and tactic texts show in Czech.
+
+## Effects
+
+- [untried] Timed effect (1 hour): advance world time past it, it is removed; reload, still gone.
+- [untried] Effect sheet key picker lists the static mods (combat, skill categories, Wound Level, Endurance, Move, Condition, Burden, Fatigue), all 9 attributes and dynamic `system.mods.skill[Name]` entries; the Move key (`system.mods.move`) -3 shows in the Move resource and token move bar, never below 0.
+- [untried] Types where an effect sits:
+  - weapon Add makes a blank effect at once (no menu) and "About" offers Weapon only;
+  - gear, missile, container offer Gear;
+  - injury offers Wound and Character;
+  - trait Character only;
+  - an old character effect on an item keeps Character;
+  - a compendium effect offers all five;
+  - Transfer shows only on a character effect of a trait or injury (or one that had it ticked).
+- [untried] Operators:
+  - weapon effect Attack "multiply" 2 and Weight "set" 0.5: Combat tab ASL uses double Attack, Gear load counts 0.5 per weapon;
+  - switching it off reverts;
+  - immediate: stored Attack and Weight rewritten once (Attack rounded, Weight not), nothing stays in Effects. A weapon effect +1 Impact changes the sheet and attack, not the stored value;
+  - an armor Protection or Durability modifier changes combat use, Durability to 0 stops protecting.
+- [untried] Character stats:
+  - Condition set 3 shows 3 and its band;
+  - Burden 2: Burden 2, AGL -2, Move -2;
+  - Move multiply 2 doubles;
+  - Endurance multiply 1.5 raises max Condition. Wounds: on an injury, Wound Level add -1 and Heavy Bleeding set 0 lower WL by 1 and the bleeding count while on.
+- [untried] Defense rolls: effect "Dodge rolls" +20 on the defender raises a Dodge, not a Block.
+- [untried] "Of your choice": library effect with "A skill of your choice" +10 and "An attribute test of your choice" +5 put on by an add-effect action asks for the skill, then the attribute, and Effects names them; a change action about "a skill of the player's choice" add 5 asks and raises the level once; closing a dialog puts nothing on; immediate with "A skill of your choice" add 5 raises the picked skill by 5.
+- [untried] Item effects on a character:
+  - library effect of Armor effects (Protection edged +1) via an add-effect action or a change action about "an armor piece the player picks" asks which piece (one unit split off a stack);
+  - no armor says so;
+  - the same with a wound picks an injury.
+- [untried] Unique effect: tick Unique, adding the same effect to the same item or actor again is refused; one given by owning (a "carried" or "owned" action) is refused silently with no warning and no "used" chat line.
+- [untried] Potion:
+  - gear item Consumable, Actions + Add blank action is a "change" action (rewrite once);
+  - "+ Add change" Strength add 1: consuming rewrites STR once, no effect left;
+  - "a weapon the player picks" with Attack add 1 asks which weapon;
+  - set to "add effect" with "is warmed up" from Character effects: consuming puts it on the character (countdown started), the item's Effects tab stays empty (Add there makes a blank effect of the item), the card says "<character> is warmed up."
+- [untried] Toxicity:
+  - Consumable ticked shows a Toxicity field beside Container and Consumable (same row and font);
+  - Toxicity 5 and Consume gives an effect Vitality -5 ending with the item's longest effect (permanent with no effect);
+  - untick Consumable hides the field.
+- [untried] Add on the character's Effects tab:
+  - menu under the button (above when no room): Blank effect first, effect compendiums grouped;
+  - scrollbar visible and the tab still;
+  - Tipsy (II) appears enabled and expires with time;
+  - Esc, a click outside or scrolling closes.
+- [untried] Keyboard: Tab reaches Add, edit, delete, toggle, Consume; Enter or Space activates; a field label click focuses its field.
+- [untried] Library save:
+  - on a character effect press Save: dialog lists effect compendiums, Character effects first, and "A new compendium..." (an existing name refused);
+  - saved in Character effects (system pack, locked again after);
+  - saving another of the same name offers only overwrite of that one;
+  - creating or renaming an effect to a name another effect compendium has is refused.
+- [untried] Load from compendium on a character effect that differs from the library one:
+  - dialog shows the library effect as its tooltip;
+  - Yes makes it the same, No changes nothing. Actions have the same "Load from compendium" icon (finds the entry the action is a copy of, shows what it would become).
+- [untried] Synchronize children (GM): library effect opened from its compendium, change a number, Synchronize children: the report lists every effect of that name in the world (characters too, also never linked); Update makes them the same and a running countdown keeps its time; a name two compendiums have is refused; an effect NOT in a compendium never shows the link. An action entry has the same link above its action fields (report lists both items, Update changes both).
+- [untried] Bundles: action compendium entry "Full bath" with three "add effect" actions; + Add on a gear item and pick it copies all three; add a fourth to the entry, Synchronize children, the item gets it.
+- [untried] Update from library on an item of a character whose library item has no actions leaves its actions; a library item with actions replaces them.
+- [untried] Update from library:
+  - circular-arrows link in an item's Actions panel header lists the action under "will be overwritten";
+  - Update makes it identical (name, message, trigger), other items unchanged until their link or scripts/macros/update-from-library.js ("Everything is identical" on rerun; deleted entry listed under "library entry is gone");
+  - a library effect picked in an add-effect action and changed follows with its transfer setting kept;
+  - on a character the Effects tab link updates library-linked effects (timed keeps countdown; effects put on by an item's action are left alone);
+  - an older same-name action is offered under "match a library entry by name" and "Link by name" links it.
+- [untried] Update items from library (update-from-library.js, GM): a gear item dragged from a world compendium twice (stack of 3 and a second copy) after the library item changed: report "Items that will be replaced with their library item"; Update keeps quantity (3 stays 3), container, carried; rerun "Everything is identical"; deleted library item "library item is gone"; weapon or armor from a compendium never listed; an actors-compendium character's Pfennig listed "matched by name" and linked after Update; a name in two item compendiums "in more than one library item", left alone; an item with a name no compendium has never listed; a renamed copy "another name than the library item", left alone.
+- [untried] Save button defaults:
+  - the floppy of a weapon effect offers "Vlivy zbraní" first, of an armor effect "Vlivy zbroje", of a gear effect and on a character's Effects tab "Vlivy na postavy", each list ending with a new compendium; an action row offers "Skutky";
+  - entries have no effect origin. An action using an effect of the item warns that the effect must be saved too;
+  - one with a library effect points at it and works on another item.
+- [untried] Overwrite dialog: saving under an existing name asks overwrite / save as new / cancel; new makes a second unrelated entry; cancel nothing; overwrite keeps the uuid, updates every existing copy with no second prompt and says how many.
+- [untried] Actions are not shared: an action added to one item does not show on another that had none (reload first).
+- [untried] Effects pruned: effects of items that are gone or not carried disappear at session start and then once a minute.
+- [untried] While carried:
+  - gear item (lucky charm) with an "add effect" action "While carried" and a timed library effect: giving it to a character puts the effect on at once with no duration;
+  - untick Carried removes it, tick restores it once;
+  - in a backpack, untick the backpack removes, tick restores;
+  - dropping or deleting the charm removes, taking it from the pile restores;
+  - never two copies, also when several items change at once.
+- [untried] Gendered effects:
+  - library effect "je oslepen dýmem" shows Female form "je oslepena dýmem";
+  - on a female character her Effects tab, token and effect tray say the female form;
+  - switching her gender to male renames it and back again;
+  - with the female copy on her "Update from library" keeps the form, a "remove effect" action naming the male name removes it, "Load from compendium" finds the library effect;
+  - an add-effect action on one female target names the effect in the female form on the card.
+- [untried] NPC gender:
+  - the NPC header has the gender roll-down (no nature);
+  - an NPC "female" using an item with a two-forms message reads the female form. Header of a character: race, then nature and gender roll-downs side by side without titles (blank read Nátura and osoba, gender offers holka krev a mlíko and kluk jak buk);
+  - NPC and creature have neither;
+  - Povaha reads Pragmatická / Pragmatický by gender.
+- [untried] Two-forms message (Czech UI): "send message" action has a man-woman icon box right of the text (Czech UI only, or when ticked); "{character} otevřel truhlu.|{character} otevřela truhlu." (placeholder pro kluka|pro holku) used with a girl, a lad, a character with no gender and an NPC says otevřela, otevřel, otevřel, otevřel; unticked shows the whole text with the |; English UI hides the box unless ticked; an old message is unchanged.
+- [untried] Female forms of texts (character gender female): fatal wound "vyřazena z boje" and "stětí - mrtva" on the strike card, injury card and sheet; failed Stun Test "omráčena", Grit Roll "Vyřazena z boje", failed poison test "neuspěla"; climbing onto a carrier "vyšplhala", giving up in a challenge round "odstoupila"; a man or no gender gets the male forms.
+
+- [untried] Character effect on an item:
+  - on a ring (gear) Effects tab, Add a library character effect (je hladce oholen): the sheet says it is about the character and Transfer is ticked;
+  - the wearer's Presence is 1 higher while the ring is carried, back when Carried is unticked or the ring is in a sack that is not carried. A blank effect on a sword switched to the character ticks Transfer too. On a consumable (Pivo) a character effect added stays without Transfer and goes on the one who drinks it. An old effect of an item opened and saved keeps its Transfer as it was.
+
+- [untried] Fish going off:
+  - drag a fish from Ryby onto a character: its Účinky tab shows Čerstvá with 6 h left. Move the time on by 6 h: Čerstvá is gone, the fish has Smradlavá and Páchne, the character's Presence is 1 lower;
+  - a second stinking fish makes it 2;
+  - dropping or giving the fish away, unticking Carried or putting it in a sack that is not carried takes it back. Give a fresh fish to another character after 2 h: it still has 4 h. Time undo puts Čerstvá back and takes the two away.
+
+## Actions and regions
+
+- [untried] Actions tab on a weapon, armor and gear item (a container actor has none): Add makes a row (name, on/off switch, red bin); clicking the name opens a window with name, "when:" and a roll-down per line that changes with the kind; all stays after reload. Drag a row to another item's Actions tab: copy added; dropping on its own list does nothing; dragging an Action item from the compendium or Items directory adds its action under the entry's name; Off: block dims and using the item no longer fires it. The panel shows what an action does ("add effect: Firm grip"), the trigger is the row's tooltip.
+- [untried] Action compendium:
+  - the empty "Actions" compendium exists (reload once if missing);
+  - an Action there shows only icon, name and "when:" roll-downs (no Actions tab, switch or bin);
+  - a gear item with Usable and + Add offers Blank action and the entry;
+  - an Action dragged onto a character is refused.
+- [untried] Use:
+  - Usable gear item with "when Used: add <effect> on Self": the row has a Use button;
+  - the chat says what was used and what happened, the effect is on the actor. Gear Details: Usable right under Consumable, Uses left right under Toxicity (also with Toxicity hidden).
+- [untried] Consume: a consumable with a "consumed" action puts the effect on the consumer with its countdown started and the card shows it.
+- [untried] Test and message actions: an action that rolls a skill or attribute shows the dice in the item's card; several actions post ONE card ("<actor> used <item>." once, each result on its own line).
+- [untried] Alter action:
+  - compendiums "Vlivy zbroje" and "Vlivy zbraní" (filled in Foundry): asks which weapon or armor piece, applies the alteration. Repair returns an armor piece to original durability and clears a weapon's broken flag;
+  - natural armor, a natural weapon and an unbroken weapon say nothing to repair;
+  - on a stack of 2+ identical weapons the alter splits one unit.
+- [untried] Poison on a blade: a weapon effect On hit with a test and 2 charges: a wounding hit shows the target a test button, a failed test puts the effect on, a charge is spent (relayed to the GM when the weapon belongs to someone else).
+- [untried] Quantity 0: set a gear item's quantity to 0 in Details: gone on save; the last arrow of a stack: the stack is gone, the shot happens; weapon, armor, missile at 0 likewise; a container at 0 stays.
+- [untried] Uses left:
+  - usable gear, quantity 5, Uses left 2, "when Used" message. Use: stack becomes 4 items with 2 uses plus 1 with 1 use (tooltip shows Uses left);
+  - use the 4-stack: 3 with 2 uses and the single item now 2 of 1 use (they join);
+  - use the 1-use item: stays with Uses left 0 and Usable unticked, not deleted;
+  - a stack of 3 of 1 use splits one empty item and 2 stay usable;
+  - Usable ticked on an empty item and Use says "has no uses left" and unticks;
+  - Uses left shows infinity for unlimited (type infinity, -1 or nothing);
+  - cancelled or refused use spends nothing;
+  - an old One-use item loads as Uses left 1;
+  - typing 0 unticks Usable in the same save.
+- [untried] Macro and Action Card:
+  - message action plus macro action `await actionCard.appendText("Extra <b>info</b>");
+  - await actionCard.appendHTML("<p><b>Bold</b></p>");` when Used: card first, then the same card shows extra text (tags escaped) and the bold line, no second message;
+  - two appends without `await` show both in call order;
+  - a macro on an inspected trigger makes a card with the text;
+  - `Hooks.on("scarmark.actionCardCreated", console.log)` logs once per run.
+- [untried] Roll table action:
+  - usable gear "when Used: roll table" on a "Scarmark Tables" table (or a world compendium table of that name): the result is a line "<table>: <result>." with the draw's dice and Foundry posts no card of its own;
+  - document results show names;
+  - renamed or deleted table: "the table of an action is gone", a new table of that name is found by the remembered name;
+  - offered also on Inspected, a weapon's Hit and a Region behavior, not Owned.
+- [untried] Roll table attachments:
+  - world roll table with three results: header link "Effects and actions of the results" lists every result with "Nothing attached" and a roll-down;
+  - attach an effect to one and an action entry to another (small x removes; twice is once; persists after reopen);
+  - a "roll table" action on an item until the effect result comes: the card shows the result and the effect added;
+  - an action entry result runs its actions;
+  - nothing attached works as before;
+  - a locked system table says it cannot save.
+- [untried] Apply injury:
+  - usable gear "when Used: apply injury" "Broken left arm", Wound Level 3, "on" empty: an injury item (Moderate, 7 days) appears, lowers Condition, card "<character> suffers Broken left arm (Wound Level 3, Severe).";
+  - Heavy Bleeding on bleeds and is said;
+  - vital "out" or "dying" sends Condition to 0 and an unconscious card AFTER the action card;
+  - Condition 25 % or less asks a Shock Roll after it;
+  - "on: someone next to you" injures the one picked (yourself or a creature you own), one you do not own is refused;
+  - also offered on Consumed, Inspected and a Region behavior, not Owned or a weapon's Hit. The Add Wound button of a strike card is unchanged.
+- [untried] Outcomes:
+  - usable gear "when Used: roll test" (Vitality), then actions "When: After a test", "test: Vitality", "is:" critical failure (add effect Unconscious), any failure (message "You feel sick, {character}."), success (message "Nothing happens.");
+  - "After a test" is offered only once the item has a test;
+  - the Actions tab lists them indented under Vitality;
+  - the card holds the roll and only what waits for the outcome;
+  - a chain's tooltip lists each action;
+  - a critical failure "roll test" (Grit) with its own "any failure" action shows both tests, the second indented deeper;
+  - the test: roll-down of Vitality's own chain does not offer actions waiting for it;
+  - deleting Vitality: waiting actions say "After a test that is gone" and never run;
+  - the same chain works on a Region behavior (a waiting "run macro" is left out with a warning);
+  - copy the item's actions to the action compendium and back: the copies wait for the copy of the test.
+- [untried] A trap or run card: words come before the dice (message above test blocks) and the card tooltip lists tests and outcomes for any run that rolled one.
+- [untried] Target ("On") list: Self, Someone next to you (or yourself), Tokens in range (with a tiles box), Every token on the scene; "someone next to you" opens the picker (you first, then the creatures touching your token, hidden tokens only for the GM), nothing has to be selected; as a player, use a comb on another player's character standing next to you: the effect is on it (a GM must be online; without one the toast says so); an item with two such actions asks once; closing the picker does nothing and says nothing; range 2 gives only tokens within two squares and you; scene: everybody; no token of yours with range says nobody is in range; a consumable's action kinds offer no "alter" or "place a saved region".
+- [untried] Message variables: `{character} opens {item}.` from an item says the carrier and item names.
+- [untried] Region behavior "Watch your step" with a message action: once or every time as set. Region "when": Stepped on posts when the move goes in (also through), Stopped on only when the move ends inside, Passed through only when a move goes in and out without stopping, Stepped off when a move comes out; log a `tokenMove` event to check `data.movement.id` and the segments.
+- [untried] Saved regions:
+  - draw a Region, its dialog has "Save to compendium" (also header): a compendium "Regions" is offered or made, saved by name as a Region item;
+  - same name asks to overwrite. Place it: usable item with "place a saved region" (when used): a region with the saved shape and behaviors appears centred on your token and the card says so;
+  - no token: told so. Region item sheet: picture, name, colour, shapes in words and squares, per behavior when/who/how often/pause and an Actions panel (only "a token enters the region" offered), other Foundry behaviors as a note;
+  - changes save;
+  - "Edit the region" puts a copy on the scene centred with its dialog, "Save to compendium" there overwrites without a question;
+  - dragging the item onto a character is refused;
+  - a re-placed region has the change.
+- [untried] Placed messages:
+  - a gear item with a "placed on the map" action "send a message" `{item} was set down by {character}.` dropped onto the map: whispered to GMs and you;
+  - a placed region action also makes its region;
+  - deleting the pile token removes the region.
+- [untried] Long and short roll-downs: the action window's effect picker offers "Blank effect" first, makes a library effect with a free name ("New Effect", "New Effect 2") in the compendium you pick, opens its sheet and names it in the action.
+
+## Compendiums and macros
+
+- [untried] Drag from packs onto a character sheet: weapon, armor, armor location, gear appear in the right tab; skills are not items.
+- [untried] Run a macro from the Scarmark Macro compendium (`scarmark.macros`): no console errors.
+- [untried] World macros, English and Czech (every text a sentence, never a raw `SCARMARK.` key or a literal `{name}` or `{count}`; with nothing selected each says so): Awareness and Passive Awareness (prompt names character and multiplier, Roll button, card with Target, Roll, outcome word and sentence); Stun Check (both causes, GM paragraph, roll handed to `game.scarmark.stunTest`); Light Picker (five buttons; each light and put-out message with the right count; missing Candle, Torch, Lantern or Lamp Oil named); Drop a Torch / Candle / Lantern ("not found" names the dropped actor, toast counts tokens; Drop a Lantern from a stack of two leaves one); Rest (card headed Rest, each line names token and old Fatigue); Request Roll (as GM Players, Visibility, Roll type, Skill, Attribute, Multiplier, Modifier; a player without a character marked; request and result cards for skill and attribute, public and private); Recharge and Artifact/Rune Use on a world older than 1.0.42-beta name the version.
+- [untried] GM macros, English and Czech:
+  - Create alterations and Create Freshly shaved (existing: notice says so by name; new: counts what was added; effect names stay English: Repair, Reinforced, Freshly shaved);
+  - Fix Armor Durability Everywhere and Sync Armor Durability (dialog explains, Apply and Cancel, final toast counts pieces, Cancel changes nothing);
+  - Toggle hidden description (both messages);
+  - Update from library (GM-only notice, report dialog with Update / Link by name / Close).
+- [untried] Version guard: paste a macro into a world running an older Scarmark (or rename lang/en.json): "This macro needs Scarmark ... or later. Update the system and reload the world (F5)." and nothing else.
+- [untried] Lights as a player with a GM connected:
+  - light a torch (Pochodeň (hořící) appears), put it out (gone), light again, light a candle (torch gone), Drop a Torch (token Odhozená pochodeň lies there, burning torch gone, light out), take the dropped torch from its container;
+  - a second torch replaces a burning one.
+- [untried] Dropped items:
+  - drag a gear item from a character onto the map: a container with a token appears (folder "Dropped items") holding it;
+  - another to the same square joins;
+  - as a player drag works the same;
+  - as GM from the sidebar or a compendium a copy lands in a container. An item with "when placed: place a saved region" gets its own container (nothing joins), the region is made around the token and the container's Actions tab shows the "placed" action;
+  - Take until empty removes container and region;
+  - deleting the token removes the region. Double click a pile as a player: loot window lists both with Take at once;
+  - take both, pile gone;
+  - "when Taken from the map" message posts as the taker;
+  - GM double click opens the sheet.
+- [untried] Pile auto-cleanup: drop an item (a plain pile), drag the item back off the pile actor's Gear tab onto a character by hand: the pile actor deletes itself when empty; deleting the pile's token directly deletes the actor.
+- [untried] Take:
+  - chest actor rows show a hand icon (Take on hover) before the name;
+  - with your token selected Take puts the item in that character (chat or notice says so);
+  - nothing selected as a player goes to your own character, as GM you are told to select a token;
+  - a pouch brings its contents;
+  - the last item of a pile removes pile and token.
+- [untried] Movable chests:
+  - GM ticks Carriable in a chest's header (chest holds a sack with a gem and gold, player Observer);
+  - the player opens it: Take puts a container named like the chest into the character with gold inside and the sack beside it;
+  - chest and its tokens gone.
+- [untried] Looting:
+  - as a player double click an NPC token at Condition 0 (or Unconscious at any Condition) you do not own: "Loot <name>?", search 10 s with items appearing one by one (gear, weapons, missiles, armor, containers; no natural weapons or armor);
+  - Take: 3 s, then in your character (a container with contents);
+  - a second player is told somebody is already looting;
+  - closing the window during a take loses and doubles nothing;
+  - 2 minutes with no take frees it;
+  - GM double click and double click on your own character at Condition 0 open the sheet.
+- [untried] Who asked: before looting, in the GM console wrap `CONFIG.queries["scarmark.lootStart"]` to log `options?.user?.name`, then let a player loot: it must name the player (if `undefined`, the GM side relies on the request's user id).
+- [untried] Query layer: the user queries registered in module/foundry/queries.mjs (registerScarmarkQueries) and combat/gm-update.mjs (registerCombatQueries) answer from a player client: loot start and take, drop light, challenge settle and has, combat item updates.
+- [untried] Nesting:
+  - backpack, pouch, purse with a gem: drop the pouch on the backpack (Containers tab) or Store: goes in with the gem;
+  - purse onto the pouch is not offered and a drop leaves it at top level;
+  - backpack onto the pouch gives a notice;
+  - carry weight and capacity count the gem, untick Carried and the gem leaves the weight;
+  - Unpack on the pouch takes it out of the backpack, on the backpack empties it;
+  - taking the backpack from a chest or pile brings the pouch and gem.
+- [untried] Fear test entry (library content): a Fear test entry on an item rolls WIL and a failure rolls the fear table whose result puts its effect on ("Max je jat hrůzou."); Consume a Bath: three effects; Bloodwither Tincture: pick a weapon, a wound with it offers the Vitality test on the strike card. Library wiring: docs/LIBRARY_CONTENT.md.
+- [untried] Library content effects: every effect has a Czech name; 20 character effects have a female form; Shave, Use perfume, Use luxury perfume name system effects.
+
+## Actor sheet partial redraw
+
+- [untried] Combat tab, click the blood drop of an injury on and off:
+  - the sheet does not twitch, the drop and the Wound Level (+N) change, the header and the open tab are right;
+  - switch to Skills (penalties of the wound) and back: every tab shows the new numbers. After the click every other button of the sheet acts once (an Add, a roll, a field edit saved once, a row double click opens one window), in the Combat tab and in the header. The Armor tab figure still works after the drop and after a visit to the Armor tab.
+
+## Debts of a lost game
+
+- [untried] A game for money (Kostkový poker, Oko bere or Pět prstů): the loser has fewer coins than the stake: all their coins go to the winner, the loser's inventory gets "Dlužní úpis - dlužník", the winner's "Dlužní úpis - věřitel", both with the note "<name> jest povinen/povinna níže zmíněné osobě částkou <the rest>: <name of the winner>" (a woman: "povinna"); the result card says who has a note. Two winners (a draw): each gets a note for half of the debt and the loser two notes, one per winner. A loser who has enough coins gets no note.
+
+## Calendar, time, news
+
+- [untried] Time panel (Simple Calendar Reborn and SmallTime off): shows at start top right beside the sidebar buttons with world date and time; expanding or collapsing the sidebar keeps it beside it, chat notifications below; the corner arrow, and a click anywhere on the panel that is not a button, switch compact (time, date, for a GM the six buttons) and full (a double click on the clock docks it and does not switch), F5 keeps it; the three buttons back stand over Calendar and the three forward over Set date and time, the box is no wider than they need and as wide compact as full (the arrow or a click does not change its width, only its height; for a player too), nothing clipped in Czech or when the date text is long; a scroll icon by the date when today has an event you may read, its tooltip lists them one per line, and it appears or goes away when an event is added or deleted; always shown after F5 (clock button and Escape do not hide it); light or dark look. Drag it by the clock or date, a double click on the clock docks it, the place is remembered per client.
+- [untried] Effects tab, time column:
+  - an effect of 2 hours shows "2 h" (not seconds), after a 30 minute step "1.5 h", under an hour minutes, under a minute seconds;
+  - a switched-off timed effect shows its whole length;
+  - a permanent effect and a rounds effect show Foundry's own text;
+  - the text is in Czech too.
+- [untried] Compendiums Otravy and Choroby:
+  - both are in the Compendiums sidebar (Item type) with 21 and 15 injuries;
+  - Alchymie has no injury left;
+  - open "Otrava: Kriplomil" (kind poison, level 2) and "Bílý mor (25)" (kind disease, the box Nákaza says "kapénky", the effect on the Účinky tab);
+  - drag one onto a character: it keeps its effect and the character gets the penalties;
+  - a weapon poison from the weapon-effects compendium offers its injury under "If it fails, the target gets".
+- [untried] Injury of the kind disease:
+  - a text box "Nákaza" (Contagion) above the Notes, the same look, grows with its text, saved with the sheet;
+  - it is not shown for a wound, a poison or no kind until something is written in it (set the kind back to disease or blunt with text in it: the box stays);
+  - Czech label "Nákaza".
+- [untried] Time undo (docs/TIME-UNDO.md), GM: the button in the top left of the time panel is grey at first and for a player not there. Give a character a wound (WL 3, 7 days) and a timed effect (1 hour) and one with a wait (a staged poison); press +1 d: the wound heals a level, the effects run out. Press the button: the time is back, the wound has its old days and level, the effects are back (the waiting one waiting again), and nothing heals again a moment later. Press +1 d four times with the wound at 1 day: it is deleted; the button three times brings it back with its old clock. Go back 3 buttons deep, F5 in the middle: the undo list is still there. The tooltip counts down the moves left; after the third undo the button is grey. An effect that took its item away (Tipsy) when it ran out: the item is back with the effect. A potion line with a follower: the follower is gone after the undo. Set date and time and Go to in the calendar are undone the same way. A new day card in the chat is not taken back (known).
+- [untried] Buttons 10 minutes, 1 hour, 1 day both ways move time; "Set date and time" sets it, 30 February refused with a warning; a player sees no buttons and follows changes.
+- [untried] Scene darkness:
+  - a scene linked in SmallTime has the switch ticked;
+  - 12:00 darkness 0;
+  - 23:00 between 0.6 (full moon) and 1 (new moon), players see it;
+  - autumn 7:00 half dark;
+  - switch off keeps the darkness;
+  - locked darkness does not change;
+  - activating another linked scene and the GM viewing a third both get the darkness of now;
+  - with SmallTime on the panel says SmallTime sets the darkness. A player sent to a third scene sees the old darkness until the GM views it or time changes while it is active.
+- [untried] Combat round advances time 60 seconds. Set 31 December 1408: panel shows it, +1 d gives 1 January 1409. Moon phases match the campaign's.
+- [untried] Calendar window (Calendar button of the panel): opens on today; old Simple Calendar notes sit on their days (29 September 1410: ÚSTUP BLEDÉHO MALOMOCENSTVÍ), 22 September marked as start of autumn, moon on four days; arrows by month and year, a year can be typed, Today returns, stops at January of year 1; a day shows up to three event names and, with more, the +N at the right of the third row (also on a day with a season label, nothing clipped); the tooltip of a day lists every event, one per line, not in capitals; event name click opens its text; the journal folder is "Calendar"; the opening height fits the screen and it can be resized.
+- [untried] GM events:
+  - add a non-repeating hidden event: opens its journal entry, shows with a crossed eye, only that year, not to a player;
+  - edit (other day, visible, yearly) moves it and a player sees it in later years too;
+  - a historical event of 1409 or later made visible is visible to all;
+  - Delete asks first;
+  - 30 February and an empty name refused. A player's calendar has no add, edit, delete or time buttons, shows only readable events, follows changes while open. "Move the world to this day" keeps the hour.
+- [untried] Chronicle:
+  - set 29 September 1410 and advance a day: one public card "Chronicle" lists the three events of 30 September oldest first with working "Read more";
+  - minutes or hours that day post nothing more, also after F5;
+  - 14 August in 1408 gives no card, from 1409 the Edict card without a link for players;
+  - a hidden non-repeating event is whispered to the GM on its day;
+  - an event with no year shows name and link only.
+- [untried] World news:
+  - the tables are "Země světa" and "Světové události" in "Scarmark Tables" (rerun adds nothing twice);
+  - the calendar shows "Generate event" (Czech "Losovat událost", globe icon) for the GM only;
+  - its dialog has roll-downs Countries and Events (tables with plain-text results only) and "Send to chat" (ticked);
+  - Generate lists "Country: event" per country, each with its own event;
+  - a click on a country or event redraws it;
+  - closing posts the "World news" card (not when unticked), nothing saved in the calendar;
+  - the tables used last are preselected;
+  - a month passing posts one card with every country and event (nothing in a world that never used the dialog);
+  - a world with no roll table says so. Roll table sheet in Edit mode with all-text results: each result's text is a field in its row, saved on change;
+  - a table with an item result keeps the core look;
+  - if the wrong cell became a field, the cell finder in foundry/table-hooks.mjs `editTextInline` needs the real class.
+
+## Inventory
+
+- [untried] Whole-number values: type a value of 3.7 on an item, save, reopen: 3; the same through an import or a worked-out value (a destroyed part, a crafted item); decimal weights are kept.
+- [untried] Weights and DUR: a weight like 0.125 shows 0.125; armor DUR shows current/original (5/10), a piece with no compendium source 5/-.
+- [untried] Click to open: a click on an item row (Gear, Skills, Combat, Esoterics) or an effect row opens its sheet; a button, link or input inside a row acts alone; a stackable item opens about 0.3 s after the click.
+- [untried] Containers section:
+  - Gear tab lists every container with weight and "used / capacity";
+  - over capacity shows capacity in the warning colour;
+  - carry, edit, delete, add work. Chest actor lists each container with its items;
+  - orphaned items under "Items without a valid container";
+  - the Gear filter narrows by name or notes;
+  - Unpack on an item takes it out, on a container empties it.
+- [untried] Stacks:
+  - double click a row with quantity 5: becomes 3 plus a new row of 2;
+  - triple click a row with identical stacks in the same container merges them (three quick clicks on a stack must not fail with "object is not extensible");
+  - different notes: nothing merges and a warning shows.
+- [untried] Gear tab:
+  - drag a gear item, a weapon and a piece of armor onto a row of the Containers section: the row is outlined with no sort line and the item goes in;
+  - a full container or a polearm is refused with its notice;
+  - dragging a container onto another still sorts the list.
+- [untried] Drag and drop:
+  - item onto a container block on the Containers tab moves it in (outline while dragging);
+  - a container to another character arrives with contents, carried;
+  - an item out of a container to another character arrives at top level;
+  - to a Container actor and back.
+- [untried] Dialog keyboard: arrows move between buttons, focus follows the mouse, a delete confirmation focuses Cancel first.
+- [untried] Container capacity:
+  - storing or dragging an item into a full bag (also from another character) or raising the quantity of a stack inside it shows "That will not fit in there any more, you greedy grabber!" and changes nothing;
+  - taking items out of an over-full bag, merging two stacks in it, using one item of a stack and taking a movable chest that holds more than its capacity work;
+  - a pouch counts against its backpack;
+  - chest actors on the map are not capped.
+- [untried] Polearms:
+  - store a pike (Polearm ticked) with the button and drag it into a bag (also from another character): shaft notice, nothing moves;
+  - untick Polearm, it goes in;
+  - a movable chest holding a pike can be taken;
+  - from a taken chest it lands beside the new container.
+- [untried] Categories:
+  - Consumable ticked moves an item to Consumables ("Ku spotřebě") on the Gear tab (Consume works), untick returns it;
+  - Add from its header;
+  - Containers tab groups contents under the inventory categories in a bag and a pouch, hides empty ones, inner containers under "Měšce, tašvice a další kapsičky";
+  - drag an item between two bags.
+- [untried] Gear tab layout:
+  - section headers stay on top while rows scroll and show item count and weight (hover: "N items, W kg");
+  - rows alternate in shade and light up under the pointer;
+  - quantity and weight columns line up across sections;
+  - a container in a container shows a guide line per level and items are indented under their category;
+  - empty sections (no runes) come after Containers and move up when they get an item;
+  - Notes use all room up to the icons;
+  - the sections list no count and weight next to the category name.
+- [untried] Store dialog (box icon of a row) offers only containers the item fits in, counting the containers they sit in, in the order of the Containers section, the current one left out.
+- [untried] Containers tab:
+  - a click on a container name folds its contents (arrow turns), another unfolds, a click on a container (name, head, a pouch row) never opens its sheet, the pen icon does, a click on an item stored in it still opens that item;
+  - the box-open icon says "Vybalit vše" and empties the container into the inventory;
+  - the weights of all the containers stand centred in one column;
+  - it survives an edit that redraws the sheet;
+  - hovering a container shows the fill bar but no list of contents. A container that holds a pouch has no "store" icon (Containers tab and the Containers section of the Gear tab);
+  - an empty one or a pouch has it. Drag an item of a pouch onto another pouch row, onto its heading, onto an item in it, and onto the outer container: it lands in exactly that one, never outside all containers.
+- [untried] A click on a column header of any table of a character sheet (Skills, Combat, Esoterics, Armor, Gear, formulas, Containers section; every column but Notes and the icons) sorts that table only, a second click reverses (no arrow on the header, the columns must not move); the other tables and the same item in another tab are not touched; the order stays after an edit that redraws the sheet and is gone when the sheet is closed; a player sorts the sheet of a character they only observe too. Plans and formulas: the Add link says Vložiti and the Kind and Ingredients headers show.
+- [untried] Stack of identical items split: double click quantity 5 -> 3 and 2 (see Stacks); Combat tab Unequip and Armor tab Take off show only the icon.
+- [untried] Undo of a deletion from a character sheet: a toast with Undo for a few seconds, and the restoring JSON in the console.
+- [untried] Search of the Gear tab (header row, after body weight) finds every owned item (containers and their contents, by name and tag) in a scrollable list; a click goes to its tab, scrolls to and marks its row (also an item in a container in a container).
+- [untried] Hidden "Parts tab" of a gear item shows to the GM only; parts and "when destroyed": destroying an item (trash with parts or "when destroyed" actions: one click deletes after 300 ms, a double click takes it apart, "Rozebrat") gives its parts by the way it is destroyed; action sets: using or consuming an item with several named sets asks which.
+- [untried] Giving:
+  - player A drags a gear item onto the token (or open sheet, A without edit rights) of B's character: B gets "X is giving you Y. Accept?";
+  - Accept moves it, Decline leaves it;
+  - a container goes with its contents and the dialog says how many items;
+  - a skill or natural weapon cannot be given;
+  - an NPC token asks the GM;
+  - B offline: A is told nobody can answer;
+  - no answer in time says "Giving failed: <reason>";
+  - dropping on a token A owns or on empty ground moves or drops as before.
+- [untried] "Save to compendium" button on item sheets.
+
+## Armor
+
+- [untried] Armor properties tab:
+  - In container, Quantity, Weight, Value;
+  - Durability, Original durability, Layer (roll-down: 0 natural, 1 clothing, 2 under armor, 3 armor I (mail), 4 armor II, 5 outer);
+  - Protection;
+  - Locations;
+  - Notes;
+  - boxes Rigid helm, Natural armor, Fireproof aligned like other checkboxes;
+  - no Material or Resistance. Original durability typed shows current/original on the Gear tab.
+- [untried] Location picker:
+  - a character gets 16 entries (Head, Neck, Chest, Belly, Left and Right Shoulder, Arm, Hand, Hip, Thigh, Shin), none of the creature locations;
+  - an animal gets creature locations with Left and Right legs;
+  - armor from the Items directory offers all 28;
+  - adding Left Arm shows a row with a remove button, removing it offers it again;
+  - coverage armor "Arm" covers both sides, "Left Arm" only the left.
+- [untried] Put on and take off:
+  - the Gear tab lists unworn armor with "Put on";
+  - the Armor tab lists worn armor (with weight) and "Take off". After the update the character's armor is on and protects as before. Take off a helm: it moves to Gear, the head loses protection, Perception goes back up;
+  - put on again. A second looted cuirass starts on Gear and changes nothing;
+  - "Put on" doubles it. A worn piece put into a bag and taken out stays off. Of a stack of two "Put on" puts on one. Natural armor has no Take off. A chest lists armor with no Put on. The Gear tab also lists worn armor, its shield icon in red, which takes it off; the row is not marked;
+  - unworn armor has the plain shield that puts it on;
+  - natural armor is not listed on the Gear tab.
+- [untried] Layers:
+  - from layer 2 up only one piece per layer, location and side: plate pauldrons over full plate arms refused with what is in the way;
+  - cuisses over a gambeson allowed;
+  - a chest piece takes no place on the thigh;
+  - clothing and natural armor unlimited. A tabard over a cuirass: a wearing hit costs both a point (outermost first; an outer piece takes the armor under it along).
+- [untried] Armor effects:
+  - a full plate harness lowers Stealth by 30 on the Skills tab (taking it off gives it back; wyvern cuirass adds 10);
+  - Thick Scales and the Exoskeleton are on without Put on and a hit wears them;
+  - a helm's Perception -1 and fine clothes only while worn;
+  - putting on armor whose layer is taken warns once (not a raw key).
+- [untried] Armor tab (between Combat and Gear): boxes "Hit locations" (Add hit location top right) and "Armor list"; a box per location WITH armor (a location without armor has none and its slot beside the figure stays empty) with B/E/P/F and a durability field per piece (frame on pointing); boxes of a side stand one under the other from the top, the column at least 380 px; a box with one piece has no empty row; the list names locations separated by commas, a destroyed piece struck through in red; Condition and Vitality bars have room in the header.
+- [untried] Mannequin:
+  - a part's colour follows layers that still protect it (none red, 1 orange, 2 yellow, 3 light green, 4+ dark green; two pieces on one layer count once, destroyed none);
+  - a part with no location on the actor is dark with no name;
+  - boxes run head, shoulder, chest, arm, hand, hip, thigh, shin on the left and neck, shoulder, belly, arm, hand, hip, thigh, shin on the right;
+  - no trash icon;
+  - a line runs from each box to its part (also after resizing and switching tabs);
+  - pointing at a box marks box, line and part (blue), pointing at a part names it above the pointer and marks its box. No "ResizeObserver" error while resizing;
+  - dark and light theme;
+  - an animal has boxes and no figure.
+- [untried] Armor tab, as GM:
+  - "+ Vložiti" and "- Odníti" sit in the frame of the Hit locations box at the top right (on the line, with the title at the left). "+" opens a dialog with a roll-down of only what the actor lacks (default name and values; with nothing to add a notice says so). "-" outlines the tables and the figure's parts;
+  - a click on a table, or on a part of the figure (also one with no armor), asks and deletes that location;
+  - a second click on "-", or any pick, ends it;
+  - a click on a table then does not open its sheet. On a humanoid a deleted normal location (a thigh, a hand) is dark on the figure and cannot be pointed at;
+  - a location with neither armor nor a part of the figure (an animal's wing or tail, a second head) is named in a row of chips above the figure while "-" is on, and a click on its name deletes it. A player sees neither link.
+- [untried] Wear:
+  - type a durability in one box: only that location changes (also after closing), 0 strikes the piece through, totals drop and the list ticks that place only;
+  - strike the same location until the armor wears: one number drops;
+  - Repair makes all places new;
+  - as a player striking an NPC with a GM online the wear is written;
+  - changing the weight of a worn piece keeps the wear. The ODL column of the list reads like 3.7/6 (average over locations / original);
+  - the Gear tab durability cell shows the average and is not an input;
+  - a Gear tab piece averaged the same everywhere (sort too).
+- [untried] Armor sheet Locations box:
+  - on a character the mannequin stands left of the list with covered parts red;
+  - pointing at a part names it ("Stehno (vpravo)") and marks its row and vice versa;
+  - a click adds the part, a second takes it off (the other side and other rows' wear stay);
+  - quick double clicks do not add twice;
+  - a part the character lacks is dark and unclickable;
+  - the roll-down still adds any location;
+  - a player who does not own the piece sees the figure but cannot click;
+  - armor in the Items directory shows every part;
+  - armor on an animal shows no mannequin.
+- [untried] Armor tab on a narrow window: the figure alone, tapping a part shows that location's table, tapping again hides it.
+- [untried] Catch the blow on the armor (a button of the strike card against a level 4+ wound with mail): mail keeps the table's durability, Fatigue +1, the new card gives a Bruise; not offered against a shot, a critical success of the attacker, a grappled or prone defender or a second time before the defender's next turn; its Add Wound carries the side (left/right) of the location like a strike's.
+- [untried] Stun Test bonus with a closed plate helm +20, a padded cap +10.
+
+## Combat tab lists and wounds
+
+- [untried] Weapons, missiles, invocations, psionic talents, armor and wounds look like Gear tab sections: same rows, header over the numbers, notes before the icons, stripe on every other row; a click on the name of a weapon, missile, invocation or talent still attacks, invokes or uses it, a click on the rest of the row opens it; typed numbers (Dní, Circle, SL) save; weapons and missiles have no quantity column on the Combat tab.
+- [untried] Narrowing the window (Combat, Armor, Gear tabs): the text of a column never runs under the icons; weapons lose Zápisky, then B E P F, then all but name and icons; missiles Zápisky, the four reaches, the rest; armor list Kryje, Tíže, ODL, the rest; Gear sections Zápisky, weight, durability/class/layer, the rest; the Notes column takes the room that is left and goes only when narrower than 70 px or the row still does not fit; rows do not grow tall (a folded cell does not wrap per letter; in the narrowest form the name and the icons of every row, a formula row too, stay on one line); every weapon, missile, armor and wound row then has an (i) tooltip.
+- [untried] Wide window:
+  - lists look as before;
+  - ASL, DSL, ESL and the Wound Level are in the normal text colour, not muted;
+  - the wound list keeps its widths, the days field and the drop of blood;
+  - the name column of the wound list is as wide as the longest name up to the room, shrinks in a narrow window.
+- [untried] Wounds row:
+  - name (e.g. "Lehká sečná rána: Pravá paže"), Újma, Dní (type into it), the drop (click switches heavy bleeding), notes, icons (stabilise, treat, leech, edit, delete);
+  - a fatal wound has a skull and an arrowhead an arrow after the name (tooltips);
+  - row tooltip lists severity, Wound Level, days, impact, place and what makes it worse;
+  - the heading of the bleeding column is a drop with tooltip "Silné krvácení";
+  - Ráz column shows the impact type;
+  - no Závažnost column.
+- [untried] The sheet does not blink when heavy bleeding is switched on and off repeatedly at the width where the injury table just fits (scrollbar room reserved).
+- [untried] Wound sheet (tabs Vlastnosti and Účinky only, no Činy): no icon in the header, no box around the name (also on hover; still typed into); row 1 Stupeň | Druh újmy | Vznikla (greyed, hh:mm dd.mm.yyyy of the world time when the wound was put on the character; empty on an old wound) ; row 2 Zahojí se (hover for the rule) | Dní do zahojení, the condition or the effect. A disease shows Příznaky (its notes) above Nákaza; other kinds keep Zápisky at the bottom. With Druh újmy drtivé, sečné, bodné or ohnivé a third row: Závažnost (greyed, derived) | Místo (one roll-down with exact places: Pravá paže, Levá paže, Hlava, Levé křídlo ...) | Osudná rána (-, vyřazen z boje, umírá, stětí - mrtev; female forms for a woman) | Ošetřeno. Sečné adds Silné krvácení (hover (i) for the rule); bodné adds Silné krvácení and Hrot v ráně. Otrava, nemoc and an empty kind show only rows 1 and 2. Change the kind: the rows change at once and nothing ticked is lost; a blunt wound that already bleeds still shows the Silné krvácení tick. An effect added on the Účinky tab now passes to the character at once (as on a trait).
+- [untried] Wound location:
+  - a wound added by hand with Location Right Arm gets the place as its name;
+  - a name typed by hand stays when another location is picked;
+  - picking an Impact type (blunt, edged, piercing, fire) fills a field, not the notes;
+  - Add Wound of a strike makes a wound with location, side, impact type and empty notes except "Způsobil(a): <name>" (also an apply-injury action's wound).
+- [untried] Strike card wound line:
+  - blunt "Modřina: Pravá paže (povrchové) · WL 1";
+  - sharp or fire "Lehká sečná rána: Pravá paže · WL 2" with no bracket;
+  - a severed limb has the bracket;
+  - the apply-injury card still lists the severity after the name. Osudná rána replaces Kritický zásah on cards, in the action editor and the sheet.
+- [untried] On the light theme an effect with its own coloured icon (Pivo, Outnumbered) shows the icon, not a black square; the item picture has no frame and an item name has no box.
+
+## Wound system (back up first; run scripts/imports/migrate-wounds-1-5-0.js: Report only, then Apply; it also runs by itself at first world start by the active GM)
+
+- [untried] Strike with 3, 5, 8, 11, 14, 18 effective impact on chest and on an arm:
+  - levels 1-6 on the chest, 1, 1, 2, 3, 4, 5 on the arm;
+  - chest level 5 knocks out, level 6 leaves dying;
+  - a severed neck says dead. Vital wounds on head, neck, chest, belly, creatures too.
+- [untried] Bleeding: a level 4 cut bleeds: the table shows "(+1)" at once and Condition counts it; at combat round 5 "(+2)"; a click on the drop stops it (added levels gone), a click on the dash starts it again.
+- [untried] Treatment (kit button): type the healer's Physician and helpers (kind and body part not asked for a wound of a strike), tick the aids; without a required aid no roll; an aid that does nothing adds nothing; the card says how the days changed; no inventory change. Stabilise a dying character with the heart button: success leaves them knocked out. Leech: one day less, once per wound.
+- [untried] Days:
+  - type another number in the days cell, the level follows downwards. Advance the calendar by 1, 7 and 30 days: days go down, levels drop, healed wounds disappear, the GM gets a card, a healed Devastating wound reminds of the permanent consequence;
+  - a bleeding or dying wound does not heal.
+- [untried] Timed library effects: a drunkenness effect of the compendium "Opilost a kocovina" on a character works and time past its duration removes it; an effect with a duration in rounds also when the combat ends early.
+- [untried] Missile strike notes to check for an arrowhead; a wound remembers aspect, body part and severed.
+
+## Skills math and Nerve
+
+- [untried] Swindle and Animal Handling are based on Presence (PRE): changing PRE moves their ESL; a creature or animal counts 0 attribute for them, as for Pickpocketing.
+- [untried] Cap: the Skills tab column Cap shows the stored attribute x 5; a level above it turns the warning colour with a tooltip, nothing clamped; the roll target stays capped at 95.
+- [untried] Attribute shift:
+  - an effect +1 DEX raises every DEX skill's ESL by 5;
+  - changing the stored DEX by hand moves nothing;
+  - Fatigue, a wound band below 50 % (DEX, AGL, PER) and load (AGL only, so Move) lower the skills of those attributes;
+  - load no longer lowers other skills' ESL.
+- [untried] Skill Base equals the stored attribute (console check: `actor.system.skillList.find(s => s.name === "Stealth").system.sb`); adding an effect `system.attributes.agl.base` Add 5 leaves the Base column unchanged. Skill ESL: SL 50 shows 50 on a rested unhurt character; effect `system.mods.skill.Stealth` Add 10 shows 60; Override 80 shows 80 whatever the SL (`skillOverridesOf`); the Base column never changes.
+- [untried] Endurance and capacity: an effect on STR or STA, or fatigue, changes neither Endurance nor carrying capacity; an effect on Carrying capacity (kg) does.
+- [untried] Nerve:
+  - Vlohy & Um tab shows the Nerve block between attributes and skills;
+  - as GM stress 3 gives Nerve = WIL - 3 and the header bar shows it;
+  - a player cannot edit stress;
+  - a click on the Nerve value asks the multiplier and rolls against Nerve.
+- [untried] Burden steps are not capped at 5 (the most is base AGL).
+- [untried] Heavy bleeding gives +1 Wound Level at once and one more every 5th round; no bandaged mark on a wound; the injury rows have no bandage button (Treat stays).
+
+## Solidify group (GM tool)
+
+- [untried] As GM the token controls have chain, unchain, solidify (a player has none); chain on three selected tokens marks each with a chain mark lower left (fewer than two: the button says so); moving any of them is refused (no leader).
+- [untried] Right-click a token:
+  - HUD has unchain and crown;
+  - the crown gives a crown mark lower right;
+  - dragging the leader slides the others by the same step, also through walls;
+  - another member's drag is refused;
+  - a player owning only the leader moves the whole group;
+  - crowning another moves the crown;
+  - pressing the crown on the leader removes it (group cannot move).
+- [untried] Solidify with a leader:
+  - the others vanish from the map (also for the GM) and show as small pictures upper right of the leader, crown hidden;
+  - dragging the leader takes them along;
+  - solidify again shows them beside the leader;
+  - without a leader it asks to crown one first.
+- [untried] Unchain on a token's HUD frees only that token (a hidden member needs solidify toggled first); unchain on the controls ends the whole group; crowning a token of a solidified group solidifies into the new leader; deleting the leader of a solidified group shows the members again.
+- [untried] Vision:
+  - a player owning a (non-leader) member of a solidified group still sees through their own token (night vision on the member only, dark scene, token vision on);
+  - nobody sees the member's token itself. Check where the HUD buttons land (right column or HUD root) and `preMoveToken`/`moveToken`.
+
+## Carrying (riders)
+
+- [untried] Drag a small token over the middle of a bigger one:
+  - the climb icon among the token controls lights up;
+  - moving away greys it;
+  - click: dialog for the mode (into the bag / ride), then a request card to the carrier's owner (Let them / Refuse; a non-owner is told only the owner can answer).
+- [untried] Let them:
+  - the small token hides, a small picture shows upper right of the carrier, chat says it climbed on, the passenger goes along when the carrier moves, the hidden token does not move;
+  - a rider keeps the view of its token. The carrier sheet's Load rose by body weight plus carried gear and lists the passenger;
+  - a body weight override on the passenger's sheet is followed;
+  - a carried token cannot climb again.
+- [untried] Copy and paste (GM): build a pyramid of three, chain the bottom one with a fourth token; copy only the bottom (Ctrl+C), paste in another scene (Ctrl+V): all four arrive, the pyramid and chain work there, and the originals are unchanged; pasting twice gives two independent sets.
+- [untried] Riding and Solidify group: chain two tokens, sit the follower on a third token (crown it first to drag it there, then crown the other): it goes with its carrier and can get down.
+- [untried] Chain:
+  - y climbs on z, then drop x on z: a choice of z or y;
+  - pick y: x's picture is a quarter of y's picture;
+  - z's Load lists both;
+  - moving z moves all three;
+  - y with x on it can also climb on z. Get down (paw) takes the whole stack off, standing in a row beside z;
+  - shaking y off takes x along and leaves z's other passengers.
+- [untried] Refuse:
+  - both roll Agility, the winner decides and chat says who won;
+  - token HUD "Get down" puts the passenger back beside the carrier;
+  - carrier HUD "Shake off a passenger" (pick if several): Strength vs Agility;
+  - deleting the carrier token puts riders on its place;
+  - a token with Move 0 cannot be moved by a player (GM can);
+  - the weight a carried character adds counts only really carried gear.
+
+## Forms (GM and one player; character with gear, a wound and an effect, token on a scene)
+
+- [untried] Keyboard: in the shop, workbench, trap and effect windows Tab reaches the icon links, Enter and Space press each once.
+
+- [untried] A mask icon beside the name (Add form): add a form with a new sheet, ticking Gear and Wounds only; the sheet is in the top actor folder "01 Podoby"; its header has a button back.
+- [untried] Give the form sheet its own prototype token picture and size; the button with the form's name changes the token picture, size and name in place, keeps combat position. Gear and wound move to the form sheet, the unticked effect stays; worn armor stays worn, equipped weapon equipped; a wound added on the form moves back with the change, natural weapons stay on the form.
+- [untried] Change with an unlinked and a linked token and as a player on an owned character (GM does the work); a token that does not follow warns and loses nothing; changing form does not end in "ActiveEffect does not exist".
+- [untried] Second form:
+  - switching between two forms goes through the first sheet;
+  - the mark next to a button removes a form (sheet stays), a form that holds the character cannot be removed;
+  - Attributes and Skills ticked show the first sheet's numbers while in the form and its own after the change back.
+
+## Crafting and the workbench (GM and one player; Handicraft skill, gear tagged stick, cord, needle, rag; formulas Torch, Fishing rod (lowest skill 30), an alchemy one the character does not own)
+
+- [untried] Formulas compendium (packs/formulas) opens with eight starter formulas (Torch, Prak, Smyčka, Padací past, Železná past, Rybářský prut, Šíp, Šipka) plus Lead bullet; on a character with the parts of the Parts compendium the workbench lists everyday ones to everybody and handicraft ones once Handicraft is at the lowest skill; Beartrap is not covered without a hammer; crafting Torch, Snare or Arrow gives a copy of the library item (effects, weight), Fishing rod and Deadfall a plain gear item.
+- [untried] The hammer among the token tools (character selected) opens the workbench (again: same window): tabs Umění alchemické (alchemy), Fortel řemeslný (everyday + handicraft), Po svém způsobu (request to the GM); each tab keeps its bench, elements and picked formula when switched. Right after an F5 (wait about five seconds) the first click on the hammer opens the window at once, not after several clicks.
+- [untried] Pick Torch:
+  - help has a line per ingredient and tool (no wrapping) with "You have:" and serving items (oil serves `fuel` and `liquid+fuel`, wax and tallow `solid+fuel`), the bench a greyed slot each;
+  - add items by the + roll-down of a slot or drop (an item the formula does not need is refused; the cross takes one unit back);
+  - skill and modifier only for a formula that rolls;
+  - Vyrobit: no roll for an everyday formula, Torch in inventory, ingredients spent, one card.
+- [untried] Fishing rod:
+  - with the skill below the minimum Vyrobit is disabled and says what is needed;
+  - raised: a test card, success makes the rod and spends ingredients, marginal failure keeps everything, critical failure spoils the ingredients. A "Roll" row (Hodit) of the formula sheet picks another skill ("as the formula says" keeps it; a formula that rolls nothing ignores it) and its own modifier.
+- [untried] Help and break up:
+  - only a Fishing kit on the character, pick Lead bullet: "Missing: lead", fire not ticked;
+  - a Break up button names the Fishing kit and the Lead sinkers it gives;
+  - press: the kit is destroyed, parts in the inventory, lead sinkers on the bench;
+  - Lead bullet also lists fuel (charcoal or pitch) missing;
+  - identical items share one Break up button (breaks the first). A line short of units offers Break up buttons of items whose parts carry the tags.
+- [untried] Several items of one name on the bench (for example three separate Nitě of 1 each for a thread row): the slot shows one chip "3x Nitě", its cross takes one unit off; ask for more sets than the inventory covers: the line "You only have the materials to make Nx item" is shown whole, wrapped across the width of the help.
+- [untried] Conditions (Podmínky): tick Fire: Vyrobit is enabled for Lead bullet once lead is on the bench; chat says the character counts on Fire, three Bullets (copies of the library missile) appear, lead spent; unticked is not covered; a formula sheet's Elements box adds and removes rows (Fire, Water; Forge left out).
+- [untried] Measured amounts:
+  - a Tallow lump (gear tagged fat) of 0.3 kg and Torch: fuel line "0.05 kg fuel", "You have: 0.3 kg Lůj";
+  - Craft: lump 0.25 kg, value down in proportion;
+  - spend it all in several crafts: item gone;
+  - destroy a Svíce: "0.045 kg Lůj" and a wick;
+  - a second: the lump is 0.09 kg (not a second row);
+  - Undo: 0.045 kg;
+  - triple click two wax lumps: one lump with both amounts;
+  - the Parts tab quantity of a wax part takes 0.045;
+  - a stack of 5 oil flasks (0.1) with Torch: takes 0.05 kg, stack becomes one lump of 0.45 kg;
+  - a measured item on the bench shows kg, not a number box;
+  - values are always whole numbers (0.9 pfennig of lard is 0).
+- [untried] Po svém způsobu:
+  - odd items on the bench, "Jak se věc jmenuje" (library names offered), words, roll with skill and modifier, extra things ("a bit of oil" 2), Fire ticked, tools (listed, not spent) and Odeslat Dějestrůjci: GM and player get a whispered card with items, extra things, "Claims at hand: Fire" and the roll;
+  - only the GM sees buttons: Spend the items, Give an item (library or plain), "Učiniti věc" (creates the item on the character: parts = items used, weight = their weight, value rounded down; asks a name if blank), Dismiss;
+  - afterwards the buttons are gone and the card says what was done.
+- [untried] Formula sheet:
+  - Ingredients and Tools each have Add tag and Add item;
+  - a tag in a row's field menu adds it (solid + fuel) or removes it when present;
+  - an item replaces the row;
+  - a row may ask several tags joined with `+`;
+  - Tools row does not overflow;
+  - the Parts tab help and chips as above.
+- [untried] Gear tab section "Blueprints and formulas": lists owned formulas (name, kind, ingredients), pencil opens, trash deletes, Add offers the Formulas compendium; a blueprint dragged onto the sheet lands there and shows in the workbench.
+- [untried] Outline number field (- and +, 1 at least): 3 makes three sets, the help asks three times the ingredients (the tool still one), the slots of the bench ask for one set only and the other two sets take their ingredients from the inventory when Craft is pressed (the bench is not emptied when the number changes); with materials for 2 only, the help says "Máš materiál pouze na výrobu 2x předmět."; one card with three tests, what was spent and made added up; several stacks of the same item (3x Nit three times) show as "9x Nit" in the help.
+- [untried] Po svém způsobu, same stacks:
+  - unknit two Twine (two stacks of 3 Nitě) - the Add menu lists Nitě once, the bench shows one line Nitě 4 / 6 (typing 6 fills both stacks), hovering over the line shows tags, value, weight and notes;
+  - a stack with another value or notes is a line of its own. A lump of wax: type 0.05 - the request card says 0.05 kg Vosk;
+  - after Spend the lump is lowered by 0.05 kg and its value in proportion, and Učiniti věc makes the part from 0.05 kg.
+- [untried] The (i) at the right end of the workbench tabs shows how to use the window on hover (a different text on Po svém způsobu); it does not move the tabs.
+- [untried] Craft chat card: one card (what happened, elements claimed, roll, lists of spent and made); taking an item apart is one card; character name bold ochre; the GM request is its own whispered card.
+- [untried] Checkboxes are not drawn twice a pixel apart; the workbench section headers do not float over rows when scrolling.
+- [untried] Alternatives in a row (`cloth+scrap|cloth+strip`): Torch accepts a rag of cloth with scrap or with strip, not a bare thread of cloth; typing `|` in the tag field of a formula works and the tag menu adds to the last alternative.
+- [untried] Thread tag: parts Nitě, Vlasy, Koňská žíně, Žíně jednorožce carry `thread` (hair parts also `hair`); a row asking for `thread` (bowstring, wick, tent) takes any of them.
+- [untried] Destroy chains: Roztrhat and Rozplést take a panel to strips, a strip to fibre, a rope to twine, twine to thread; a destroyed item never gives parts worth or weighing more than the item.
+- [untried] Tags: packs/parts and packs/formulas content load and `libraryGroups` lists the everyday formulas.
+
+## Challenges to a game (GM plus at least two player clients A, B, C; B owns two tokens)
+
+Setup: world macro folder "Hospodské hry" with subfolder "Kostky" and a script macro "Test hra" there: `const api = game.scarmark.challenges; const s = api.getSession(scope.sessionId); console.log(s); const a = await api.ask(s.id, s.participants[1].userId, { prompt: "Roll?", choices: ["Roll", "Pass"], seconds: 20 }); console.log(a); api.finishSession(s.id, { answer: a });`, plus a chat macro "Chat" in the folder. Details: docs/CHALLENGES.md.
+
+- [untried] Start the world as GM with the `scripts/games/` folder missing on the server: a warning names the game files that could not be read; the games in the world stay as they were.
+- [untried] The dice among the token controls (next to the paw, with tooltip) as A: with nothing selected and no assigned character, a notice says to select the token that plays; the dialog lists "Test hra" and not "Chat"; adding or deleting a macro in the folder updates the list; a macro outside the folder is not listed; Next lists the scene's tokens with owner, not A's own.
+- [untried] Tick B's and C's tokens:
+  - one invitation each (B with two ticked tokens gets one with a box per token);
+  - B accepts, C declines: A is told each;
+  - the game starts for A and B;
+  - the console shows the session (`status` "running", two participants, B's chosen character), B gets the question with a countdown, the session ends "finished" with the result.
+- [untried] Timeout ("Challenge response time" 10 s): countdown to 0, dialog closes, A told "did not answer in time"; an answer in the last second counts, one second late does not; closing an invitation with x is a decline; everybody declines: cancelled, macro does not run; tick nobody: the game starts for A alone.
+- [untried] B not connected:
+  - A is told and nobody invited;
+  - B disconnects while the invitation is open: the challenge goes on without B;
+  - B's token deleted after accepting but before the deadline: B left out;
+  - a throwing macro: error toast, session "failed", not run twice;
+  - the dice pressed twice: two separate challenges, each starts once;
+  - reloading A during a game offers Continue / End (see the reload checks below).
+- [untried] GM selects two NPC tokens and ticks a player's token:
+  - the player is invited and the session has three participants (two with the GM's `userId`);
+  - as a player with two own characters selected likewise;
+  - as a player tick an unowned NPC token: the GM gets the invitation (a "Play as" list for several) and plays every ticked NPC;
+  - no GM connected: nobody invited, the GM listed as not connected.
+- [untried] Play for (challenge dialog with radio buttons honor / money / items and coin counters; Poháry Štěstěny asks no bet, no free text): money with 0 coins plays for honor; money shows a fixed bet without counters and Confirm enabled; items keeps Confirm disabled until one item is picked, the + button then hides; honor shows no stake dialog and a tally card after each game; every invitation says who else is challenged and "Played for: <what>. Do you accept?"; this applies to every shipped game (its bet kind comes from `CHALLENGE_GAME_FILES`); a stale flag in an older macro is rewritten at GM start.
+- [untried] Games load themselves:
+  - GM reloads with an empty games folder: Poháry Štěstěny, Oko bere, Kostkový poker, Pět prstů, Panna a orel appear as macros (toast "Hry byly připraveny");
+  - reload again: no toast;
+  - a hand-changed macro of the same name moves to "(zálohy)" as "... (stará)" and a fresh one is made;
+  - a player (with script macro permission) sees all five.
+- [untried] Bets:
+  - Poháry Štěstěny tiles have Pfennig, Griwna, Gulden counters with - and + and "+ předmět" picks an item (value shown, once);
+  - staking more than held is allowed;
+  - after the cup a win pays coins, a loss takes the value in coins (a gulden staked with 200 pfennigs leaves 100) and the item;
+  - a loss beyond coins says "<name> nemá <sum> na doplacení. Dlužní úpis vytvořen." and an item "Dlužní úpis: ..." is in the inventory;
+  - the dialog says how much the character carries;
+  - time running out with the bet dialog and item picker open closes both and no bet is made;
+  - tiles of the betting dialog have a border and the coin boxes in the opponents dialog form a grid.
+- [untried] Bet card in every game:
+  - each game posts "kolo X" with each character "sází:" per tile (peníze "2x Pfennig", věci), after the cup "hod a + b" with "prohrává:" and "vyhrává:";
+  - other games open "Vklad do hry" with one tile and the winner's card says who takes what;
+  - a lost item goes to the winner (created on their character, taken from the loser), the winner keeps their own item, a draw leaves items.
+- [untried] Rounds:
+  - Poháry Štěstěny shows six tiles (Pohár štěstí, Malý pohár, Velký pohár, Dva stejné, Hadí oči, Královský hod) in three columns, grey note, stake box, what it would win;
+  - totals change as you type;
+  - "Potvrdit sázku" disabled with nothing staked;
+  - when all confirmed the dice roll and ONE card per round lists stakes, the dice and the results;
+  - lost stakes go to "the bank" (nobody is paid by the other players) and wins come from it;
+  - a debt (promissory note, with no creditor name) arises only for the part the character lacks after the same round's win is counted;
+  - "Přestat hrát" closes only your dialog, game ends when all left;
+  - the other games ask "Hrát znovu?" after each game and a player who gave up ranks last. Oko bere: both players get "Další kartu" or "Dost" with their own hand, a player who says Dost or reaches 21 is no longer asked;
+  - with three players nobody sees another's cards, chat only "Beru kartu." and "Dost.", the list shows every hand with "přes" over 21. Kostkový poker: round 1 everybody throws, round 2 everybody ticks dice to reroll (own dice only; Confirm waits for the least ticked boxes, boxes stop at the most; closing or timeout means keep). Pět prstů: each round both confirm at once and see their own target;
+  - a fallen player is not asked again. A `round` card "Round 1" fills in as they answer and round 2 starts only when all answered, withdrew or timed out.
+- [untried] A draw in a game played for items: the items stay with their owners, each player who staked gets a dialog with who drew and what each staked; after all agree the players hand the items over themselves; nobody pays twice.
+- [untried] Leaving and playing again:
+  - the leave button stands at the far left of a question's buttons;
+  - after "Hrát znovu" in Kostkový poker, Oko bere or Pět prstů the challenger is asked what to play for again, and the stake and pot follow the new answer. Panna a orel: stake into the pot at the start, only the guesser is asked, the winner of a round asks next, the one who lost fewer rounds takes the pot.
+- [untried] Results:
+  - a game that ends with a ranking posts one card "<game> - results" listing every player from winner to last with user in brackets and note, equal scores sharing a place (1, 2, 2, 4), the bet above;
+  - a game with no ranking posts no card.
+- [untried] Reload of the challenger in the middle of a game (Oko bere after the deal, Kostkový poker after the first throw, Pět prstů in round 2, Panna a orel after a round or two with two players, Sejmi elfa after shot 1): at the start a dialog "Pokračovat ve hře" names the game; Pokračovat posts "<hra> pokračuje.", nobody is asked for the stake again, the cards, dice and shots already rolled are the same as before the reload, the game ends and pays once.
+- [untried] Ukončit hru (or the x) in that dialog: the card "Hra <hra> byla přerušena a ukončena.", nothing is paid, and after another reload nothing is asked.
+- [untried] Reload of an invited player while a game for money runs (after the stake dialog, before the pot is paid): their next questions still come, and the pot is paid to and from them (their pledge was kept).
+- [untried] A player who went offline while the challenger reloaded: Pokračovat names them in a toast and the game goes on without them.
+- [untried] Players may write their own User flags in Foundry v14 (the challenges survive a reload only then): as a player, `await game.user.setFlag("scarmark", "challengesState", "{}")` gives no error.
+- [untried] Cheating items:
+  - give a character "Cinknuté kostky" and play Kostkový poker: only that player is asked "use your loaded dice?" (challenger and invited alike);
+  - quantity 0 does not count;
+  - "Cinknuté karty" in Oko bere: up to three ranks ticked and every later question says whether the next card is marked;
+  - an invited player's item is found (user query `challengeHas`).
+- [untried] `game.scarmark.challenges.hasItem`, `ask` with `multi: { min, max }`, `roundNote`, `betCard`, `stake`, `payPot`, `settle`, `moneyText`, `showResults` behave as docs/MACRO_API.md and docs/GAME_MACROS.md say.
+- [untried] Play again keeps the setup:
+  - Oko bere (with Cinknuté karty), Kostkový poker (with Cinknuté kostky) and Pět prstů ask for it in the first game only;
+  - "Změnit nastavení" on the "hrát znovu?" question asks it anew in the next game;
+  - a new challenge asks again.
+- [untried] Play again for money (two players, Oko bere and Sejmi elfa): "hrát znovu?" names the bet; "Hrát znovu" takes it from both with no dialog and pays the winner; "Změnit nastavení" opens the challenger's choice and the bet dialogs again; for items the dialogs come every time.
+- [untried] Sejmi elfa:
+  - challenge it (GM plus two players). Each of them gets a window with the elf picture, a roll-down of their combat skills (Ranged Combat, Close Combat; none of them: the character is told it cannot shoot) and Fire (off until a click). A click puts a white cross;
+  - clicking elsewhere moves it. Fire: the window shows "Hází se..." and then the red rhombus where the shot landed, the dashed circles of the spread (none for a critical success), the text and the points;
+  - "Pokračovat" does NOT close the window: the next shot of that player starts at once, whatever the others do, in the same window (no flicker, the zoom is kept);
+  - the window closes after the 3rd shot. Přiblížit/Oddálit make the picture larger (1x, 2x, 3x) with scrollbars, centred on the aim;
+  - the eye can be clicked at 3x. Nothing is in the chat until the 3rd shot is done;
+  - then there is one card per player with the three shots (each with its test and what it hit; a shot that was not taken is a line saying so), and after them the results card, which ranks by points;
+  - a critical failure showed a text about the bolt or knife and scored 0. With one player only (nobody ticked) it is played alone. A player who is slow to aim does not hold the others: they finish all 3 shots. Press X on a result, then start a new game: that player gets a window again. A user with two characters sees two windows, one a step aside of the other. Pressing X on the window leaves the game at once (the player ranks last as "vzdal(a) se"; alone, the game ends with no results). After the results and the payment the challenger picks what to play for;
+  - then ONE stake dialog (with "Přestat hrát") replaces the separate "Hrát znovu?" question;
+  - honor games and solo play keep only "Hrát znovu?".
+- [untried] Sejmi elfa, the mask check: aim at the middle of the eye as a character with a high Ranged Combat (a critical success lands exactly there): the shot says "Oko: 10 b." Aim on the board next to the elf: "Prkno: 0 b.". The player never sees the masks, only the picture.
+
+## Shops
+
+- [untried] Shop sheet (GM only; a player cannot open it): no "not for sale" column, "Add from the library" is the last goods row, hovering a tab name shows its explanation, bottom and top value on one row, greeting under the name, shopkeeper description, "Barter" tick, header Open/Closed alignment; the library offers a world item over a system item of the same name and tags from this system's and the world's compendiums only; Item Piles merchant macro copies goods in containers and tops up an existing shop (report says when items could not become goods).
+- [untried] Hours: from 08:00 to 18:00 in the shop header; world time outside them: a player cannot open the shop and a trade is refused; inside it opens; empty hours: always open.
+- [untried] Shop window (player double clicks the shop token): hover a name shows item details; + and - change quantity, type a proposed price, Bargain on a row and at the bottom (GM gets a whisper); coins as piles by value: 1 pfennig loose, 12 in a purse and 10 in a purse in a bag show 23; paying 5 takes the loose one and four from the purse; stepper partial (templates/common/shop-stepper.hbs) works in the window and the shop sheet.
+- [untried] Barter: Barter ticked shows the player the Barter tab; offer items, pick wanted ones, "Vyměnit?": the GM sees a card with both values; Alter changes quantities, Refuse closes, Trade moves the items; a failed trade refunds coins.
+- [untried] Bargain:
+  - a player types a price and presses Bargain: the GM card has Accept, Alter the price, Refuse;
+  - Alter sends it back (the player gets a notice and buttons);
+  - after Accept the row shows the agreed price (handshake) and paying uses it once;
+  - chat cards wrap long text and button words.
+- [untried] Percentages by species: a shop with Dwarf at 50 %: a dwarf pays half, an elf the normal price.
+- [untried] Shop and trap actors: the animal, shop and trap sheets open without errors; the shop sheet partial behavior-selects and stepper render.
+
+## Trap actors
+
+- [untried] A gear item's Trap tab (shows only when Trap is ticked): the box Trap (kind with an (i) each, When / Who, after, Unarmed, shape, size, can be passed, pause), "How a trap works" (folded), then Spotting, Avoiding and Disarming with difficulty, test, modifier and four results each. Switch the kind to a trap in an item: Who, shape, size, can be passed and pause go, When offers only "is inspected" and "is picked up". Set the disarm difficulty to 0: "No roll", and the test and the results of Disarming go; set it back: they are as they were. Pick a skill as a test: the brackets of the difficulty show the penalty (the chance in %). A message and "+ Add" of a result save once.
+- [untried] The trap actor's sheet: the same form, and the description is a text editor (a formatted description from the item shows formatted, no HTML tags).
+- [untried] Drag the item onto the map:
+  - one unit goes (the last one is gone);
+  - a trap actor appears in folder "Traps" with a token at the grid square (drawn only for the GM, the placer and who knows the trap) and a Region around it (console clean: region shape, token level on a scene with levels);
+  - a GM can drag from the sidebar, a compendium or a trap actor.
+- [untried] A character walks in:
+  - one card with the spot roll and, after a plain success, the avoid roll, with the message and actions of each result. After it caught somebody: stays armed (goes off again), stays unarmed (nothing until the GM unticks Unarmed), or is removed (token, region and actor gone, the parts in a pile). Moving the trap token moves the region;
+  - the placer (Known by) is not caught.
+- [untried] A trap with When "stopped on" and a token standing on it: editing a message of the trap sets nothing off (the region is not made again).
+- [untried] Set the success of Spotting to "Go on to disarming": the character rolls to disarm on the same card; a success takes the trap and says so. The same on a rigged chest and a rigged item: the trap comes off.
+- [untried] Disarm:
+  - double click a visible trap token as a player. Disarm difficulty 0 or the placer: no roll, the whole trap goes into the inventory. Otherwise the disarm roll: a critical success gives the parts and a blueprint, a success the parts (a rigged item: the item without the trap), a miss or a critical miss sets it off with no second roll. The GM's Pick up button takes it without asking;
+  - deleting the token deletes region and trap actor;
+  - dragging a trap from a compendium works (index field `system.isTrap`).
+- [untried] Trap difficulty (2026-12-30): set a trap to spot tier 2 and let a character with Perception 10, then 20, walk in: the target on the card is 45, then 65 (plus the trap's modifier). With a skill test the target follows the skill (50 gives 45, 80 gives 57). Tier 5 with Perception 6 shows 5.
+- [untried] Trap card (2026-12-30): walk into a trap, notice it and fail to avoid it: "<name> bezelstně kráčí kupředu...", the Perception test, its message, the Agility test, then message, wound and effect. Open a rigged chest and take a rigged item: the first line says so.
+- [untried] One change on a trap (2026-12-30): on a trap with a message and an injury, change in turn the avoid difficulty, the spot modifier, a result and pause: the message and injury stay and the disarm difficulty does not move.
+- [untried] Compendium Pasti (2026-12-30): it lists 28 traps, Gear has none; drag an old and a new one onto the map, set it off with a player: the wound says the trap caused it, the effect shows the trap as its source (also once a used-up trap is gone), Čepel na pružině and Dusivý kouř hurt again.
+- [untried] Compendiums (2026-12-30, restart Foundry): Mok a krmě (28) and Zavazadla a pouzdra (16) are there, Kejkle všeliké is not, Výbava has its five folders; fishing still catches junk; saving a bag to a world compendium offers "bags" first.
+- [untried] A rigged item: close the question after noticing the trap, then open or take it again: asked again, and the avoid roll follows. One set to stay unarmed that catches the one who takes it is Unarmed in their inventory.
+- [untried] Library traps (Past na medvědy, Ježci proti jízdě, Oko na zvěř, Dýmovnice I, Drát se zvonci, Prkno s hřeby, Lapací síť, Nastražená kuše, Čepel na pružině, Past ze střepů, Jedová jehla, Kyvná kláda, Zábleskový prášek; each with the effect it leaves where it has one): beartrap steps give PER and AGL tests then the wound and "vězí v pasti"; the smoke bomb trap puts "je oslepen dýmem" (female form on a woman).
+- [untried] The trap dialog has no injury field; the old trap actions ("create region", "set it off", "disarm the trap", "show the token") and "Knows the trap" are gone.
+
+## Patrols
+
+Set up: a scene with walls, a closed door, a locked door, a trap token and a dead-end corridor; two creature or NPC tokens; one player token. World setting Patrols on, logged in as the only GM.
+
+- [untried] Sheet (GM): a creature, NPC and animal sheet show "Hlídkuje" in the header; ticking it shows the tab "Hlídkování" (unticking hides it, the values stay); a player sees neither. A character sheet has neither.
+- [untried] Tab:
+  - the sections Pohyb, Pohled, Zastávky, Hlídá look like the other tabs;
+  - the speed is a slider (0.01 to 0.4), the cone angles (0 to 360), the sweep (0 to 180) and the stop chance (0 to 100 %) are sliders, each with its number beside it that follows while dragging, the angles with a wedge (the sweep's is twice its number), and the same value shows in the list of guards (move one, the other follows, also with the list open);
+  - Hlídá Líně / Poctivě / Horlivě shows that level's cones, stop chance and reactions;
+  - every field saves and survives a reload;
+  - the delay of Prověřit saves (0 too) and the guard still investigates afterwards (the reaction is kept). An unlinked token's sheet (from the token) saves on that token only.
+- [untried] Token HUD (GM): the walking-person button on a token whose actor has Hlídkuje switches its patrol on and off (lit while on); switched on, the token starts to wander; a failure of a guard shows a warning and switches it off. The Hlídkuje checkbox sits in the subtitle row of the header and the NPC, creature and animal sheets keep their layout (also the narrow form).
+- [untried] Token controls, the walking icon:
+  - the roster under the list shows every creature, NPC and animal token of the scene, and a row appears for each one ticked Hlídkuje;
+  - the row's icon switches that token on and off;
+  - a right click on a row opens "Styl hlídkování" of that token. Put two tokens of one actor, change one (e.g. cone range, alert level): a slider icon marks it, the other keeps the actor's style, and the two walk differently. "Zpět na styl aktéra" removes the style of the token. Changing the actor's tab afterwards moves only the tokens without a style of their own.
+- [untried] Speed: a switched-on token with the default settings walks at about a fifth of the speed of dragging it across the map (multiplier 0.2); with the Move basis a slow zombie is slower than a dog.
+- [untried] List:
+  - the same icon in the token controls opens the list of the scene's tokens that can patrol;
+  - a click on a name pans there;
+  - the row icon switches the patrol (crossed while standing);
+  - a right click opens the settings;
+  - the eye shows or hides the cones (GM only, passive lighter, active darker);
+  - the list redraws when a token changes and lists another scene's tokens after a scene change.
+- [untried] Walking:
+  - a patrolling token walks in smooth segments at about its Move per 2 s (multiplier 1), around walls, never with its middle through a wall, never out of the scene;
+  - in the dead end it turns back;
+  - two guards in a corridor do not walk into each other;
+  - random stops happen and it looks around while stopped (cones sweep).
+- [untried] Doors: with Otevírá dveře it stops at the closed door, opens it and walks through; the locked door stops it; without Otevírá dveře the closed door stops it.
+- [untried] Traps: a guard walks around the trap and never sets it off; with Nehmotnost it walks through walls, doors and the trap without setting the trap off, but not out of the scene.
+- [untried] Pause: pausing freezes every guard (the last short step may finish); unpausing goes on; a guard that was suspicious or stopped when the game was paused waits the rest of its time after the pause, not less.
+- [untried] Active spot:
+  - the player token steps into a guard's active cone: the game pauses once, that guard stops and its row is switched off;
+  - it stays still after unpausing until switched on again. Behind a wall it is not seen (seen with Nehmotnost).
+- [untried] Passive spot: in the passive cone the guard stops, waits 3 s, turns its cones to where the token was (even if it left), walks there, looks around and walks on; stepping into its active cone meanwhile pauses the game.
+- [untried] Path:
+  - on the Hlídkování tab press "Add location": the cursor becomes a cross and a notice appears;
+  - one click on the map puts a lettered dot there (only the GM sees it; players never). Escape instead of the click cancels. Drag a dot: it moves and stays after a reload. Right click a dot, or the bin in the tab: it goes. With one dot the token (switched on) walks into the circle and wanders inside it;
+  - the diameter field changes the circle. With two it walks a-b-a-b;
+  - with three the select appears: back and forth gives a-b-c-b-a, circle gives a-b-c-a-b-c. A wall between two dots: the token finds its way round or needs a dot at the corner (known limit). A token with no dots wanders as before. The dots of every token with a route show only while the list of guards is open.
+- [untried] Doors:
+  - a guard that opens a closed door (Opens doors on) walks through and the door closes behind it once the guard is 1.5 squares past;
+  - with a player token standing in the doorway it stays open until the token leaves;
+  - a door that was open before is never closed by the guard.
+- [untried] The style window of a token (right click on a row of the list) has the same Trasa section for that token; no "no token on this scene" text there.
+- [untried] Path copy:
+  - with a path set, press "Copy to another token", click another creature token on the map: it gets the same dots (its dots show because the list is open) and walks the same route;
+  - its old path is replaced. Click on empty map or a player character: a warning, nothing copied. Escape ends the mode.
+- [untried] The list of guards: open it from the token controls several times (also right after a scene change, with no guards, and with a narrow window): the eye bar is always above the list.
+- [untried] The redone list and tab (2026-12-16): the list has "Všichni stát" (all patrolling), the eye, and per row the walking man, token, name, a speed slider (works while the token stands), the route icon (dead without locations), the alert icon (a click goes Líně, Poctivě, Horlivě and the cones on the map change) and the gear (opens the tab). On the tab: Trasa Náhodně / Po trase (the locations stay while it is on Náhodně, the token wanders; back on Po trase it follows them), with 3 places the end of the path buttons, with 1 place the diameter field; the speed slider is short, "Náhodná" turns it into two numbers and the guard's speed changes from leg to leg; no "Uvázán"; the two cones stand side by side, Dosah has - and +; Zastávky ticked shows the chance and the length (one number = a fixed stop, two = random); each of the three boxes has "Zkopírovat jinému tokenu" and a click on a token on the map gives it that part (the target then has a style of its own).
+- [untried] Alert levels on the tab:
+  - click Horlivě while the guard is on Líně - the tab shows the Horlivě cones, the dot stays on Líně, the cones on the map do not change;
+  - "Použít tuto úroveň" moves the dot and the guard goes by Horlivě;
+  - the icon in the list moves the dot too. A token with its own style shows a small sliders icon in the list;
+  - its window says "Vlastní styl".
+- [untried] Setting Patrols off: every guard stops at once; on again: they walk on. A second GM's client does not move anything (only the active GM runs patrols).
+- [untried] List of guards:
+  - a patrolling token's walking man is lit, a standing one crossed and dim;
+  - the card icon opens that actor's sheet on Hlídkování. Hlídkuje on the sheet (token not linked: its own sheet) is ticked while the token patrols, unticking stops it, and switching in the list ticks or unticks it on the open sheet;
+  - an actor with no token on the scene has Hlídkuje greyed out.
+- [untried] List of guards:
+  - no pen button in a row;
+  - a right click on a row still opens the style window of the token. A slider in every row (0.01 to 0.4): greyed while the token does not patrol;
+  - drag it while a token patrols (the list does not jump under the pointer): the guard walks slower or faster from its next step once you release;
+  - the Hlídkování tab of that actor shows the same value, also when it is open while you drag in the list;
+  - the reverse too (drag it on the tab, the list follows). An actor that never had a patrol style stored: the tab is not empty, and moving the slider saves a style.
+- [untried] Several guards switched on, nothing else touched (no sheet opened): every one keeps walking for minutes. If one stands still, run `console.table(game.scarmark.patrols.status().guards)` in the GM's console and look for "has not finished the move" warnings: `moveWaitingMs` growing means Foundry is not finishing that token's moves; `state` other than walking means it is stopped, suspicious or investigating.
+- [untried] Foundry v14 assumptions of foundry/patrol-director.mjs (console, no error and the expected result): `CONFIG.Canvas.polygonBackends.move.testCollision(a, b, { type: "move", mode: "closest" })` gives a vertex whose `edges` hold the wall (doors found); a trap region answers `region.testPoint({ x, y, elevation: 0 })`; `canvas.dimensions.sceneRect` excludes the padding; a token update with `animation.duration` animates for that long.
+
+## Adaptive sheets and activity log
+
+- [untried] Narrow a character sheet step by step and widen it (client setting "Sheet view" can force Computer or Mobile): a wide window is as before.
+- [untried] Tabs:
+  - narrowing the window, the names of the tabs turn into icons (Kronika a book, Boj swords, Zbroj a shield, Výbava a sack, ...; hover shows the name) when they no longer fit in one row;
+  - only when the icons do not fit either they become a menu button with the open tab's name;
+  - a chosen tab, a click elsewhere or Escape closes the list. Profile: when a trait title wraps, physical traits go above the psyche ones.
+- [untried] Skills, Combat, Esoterics:
+  - short names drop the Notes, then only name and ESL;
+  - the (i) of a skill shows its tooltip on a tap. Tables: when a table would scroll sideways Notes go, then only name, bold numbers and icons;
+  - (i) of a weapon or armor row shows its tooltip. Gear and Containers: on overflow the Notes go and each row has an (i) (a second tap hides it).
+- [untried] Each part comes back when the window is wide enough again; the header stats go under the name when narrow.
+- [untried] Activity log: console (F12, filter "Scarmark |") shows every item, actor, effect, token, combat and combatant created, changed (old -> new) or deleted and every chat card, with the user.
+
+## Refactor pass (partials and splits, nothing new on screen)
+
+- [untried] Effects tab header links (Update from library, load, save; templates/common/effect-header-links.hbs) work on a character, NPC, creature and an item (GM only).
+- [untried] Region and trap behavior selects (templates/common/behavior-selects.hbs) offer the same When/Who/Frequency choices and save.
+- [untried] Shop window steppers (templates/common/shop-stepper.hbs): + and - change quantity and price.
+- [untried] Armor tab figure after the `makeTints`/`fitFigure`/`drawLines` split:
+  - figure, tints, lines unchanged;
+  - row clicks (single, double, triple on stacks) unchanged;
+  - the search menu and the Actions panel rows (state, flags, roll-downs) unchanged;
+  - hidden settings and menus listed in Settings.
+- [untried] Wound migration runs as the last step of world start by the active GM (at once, and again when a GM becomes the active one) and sets `woundsMigrated` only after a clean run; the games macro folder is made once (`ensureFolder`).
+- [untried] Dead CSS removed: the Effects list and Actions panel header rows, legend of the effect sheet boxes and tools column look as before; nothing unstyled on the workbench, armor boxes or the Actions panel.
+- [untried] Library helpers after the clean-up: an item copied from the library keeps no `_stats`; a maneuver answer on a card from before the attempt was kept does not throw; Gift answer never came says "Giving failed: <reason>".
+- [untried] css/README.md lists the 35 stylesheets in system.json order; every stylesheet in system.json loads (no 404 for css/actor/lists.css after uploading).
+
+## Scenes and art
+
+- [untried] The six scenes of the `scenes` compendium (Pod statkem, Statek, Tiché místo, Městské uličky, Střed města, Most) show their maps (Most uses `battlemaps/road/Crossroads.jpg`); actors and scenes load media from `art/scarmark/(journal|maps|sounds|tokens)/`.
+
+## Console checks
+
+Run as GM in the Foundry console.
+
+- [untried] Schema check:
+  - dump the instantiated schema of every Actor and Item data model before and after a data-model change and diff it (`node tests/tools/schema-snapshot.mjs` compares against the committed snapshot outside Foundry; in Foundry walk `CONFIG.Actor.dataModels` and `CONFIG.Item.dataModels`, recording each field's class and options). Expect all 7 Actor types (character, creature, npc, animal, container, shop, trap) and all 15 Item types (including action, region, formula) from system.json;
+  - function `initial` values recorded with their return value.
+- [untried] Golden assumption (a): a skill's `sb` equals the stored attribute (see Skills math); (b) the compendium-actors adapter applies Active Effect changes (all phase "initial") after the embedded items are prepared and before the actor's `prepareDerivedData`: on a world actor with a transferred trait effect with skill-mod changes the ESL equals the golden number.
+- [untried] Foundry v14 behaviors the code assumes (confirm once, then mark ok): a user query handler gets `{ user }`; `Actor#setFlag` works on the synthetic actor of an unlinked token; `ApplicationV2.close` can be awaited during a take; `dropCanvasData` is reached for a drag from an actor sheet and `false` stops Foundry's own handling; `tokenMoveOut` reaches a behavior that lists it; `tokenEnter` comes with `tokenMoveIn` when a token stops inside; `preMoveToken` and `moveToken` carry `movement.origin` and `destination`; `foundry/calendar.mjs` still replaces `_decomposeTimeYears` correctly (the last day of a leap year shows as 31 December); a status effect made from `CONFIG.statusEffects` keeps its set change on Move for Pinned Down; a `multiply`, `at least` or `set` change on `system.mods.*` keys with no accumulator (`condition`, `burden`, `skill.<name>`).
+- [untried] A rigged container:
+  - the GM ticks Rigged (under Přenosná; a player sees neither the tick nor the Trap tab);
+  - the Trap tab has no region, kind, when, who or pause. Add an apply-injury action of kind "Otrava" to the failure of Spotting. A player opens the chest: the spot roll, then the injury (its kind on the wound sheet is Otrava);
+  - opening it again does not catch that character again;
+  - the GM opening it does nothing. After "is removed": Rigged is unticked.
+- [untried] Refactor check 2026-12-11 (shared helpers): a player takes an item from a pile in the loot window and from a chest with the Take button (both answered, the pile refreshes and goes when empty); a taken movable chest leaves no token behind, and taking a chest placed as an unlinked token leaves the other tokens of its actor alone.
+- [untried] Refactor check 2026-12-11:
+  - the Containers section lists containers in the order of the store dialog;
+  - the yes/no questions read as before (delete an effect that comes from an item: bold names; loot a body; drink a second dose; disarm a trap; remove a calendar event);
+  - the Trap tab of a gear item shows its hint, a rigged container's does not;
+  - the potion Effects tab: titles Živý tvor / Zbraň / Zbroj / Věc z výbavy / Újma with the accent rule, column names once at the top, each target's Add (right end of its title) opens the effect menu;
+  - a blank pick and a library pick both land in that target's list and open with that target's stats;
+  - toggle, load and save on its lines, the other effects only delete;
+  - the armor location picker and the potion kind picker do not save the sheet when changed.
+- [untried] A potion for wounds of the kind Otrava (Lze použít na: Újmu, Druh újmy: Otrava) can be used on that wound; a salve that changes a wound at once asks "again?" on the second dose to the same wound.
+- [untried] Potion sheet: no Actions tab; the Effects tab has a header on the Other effects list and the load / save icons for the GM; Lze použít na: Popisek při použití as a full-width field, Druh újmy as chips with a cross and a dropdown.
+- [untried] Potion effect sheets: open the effect of a line for each target (Živý tvor, Zbraň, Zbroj, Věc z výbavy, Újma) and the toxicity: each opens, the "about" choice offers only that kind, a new line from the Add menu opens too. An old wound that had actions loads without them (open one, no Činy tab, nothing in the console).
+- [untried] Effect with "Bodná: Silné krvácení" and "Sečná: Silné krvácení" (add 1) on a character with a stab, a cut and a blow wound: the stab and the cut bleed heavily (droplet), the blow does not; a new cut gained while the effect lasts bleeds at once; removing the effect stops it.
+- [untried] Injury sheet:
+  - "Zahojí se" by time shows the days;
+  - "s koncem účinku" shows a fixed text and the days stop counting with the world time;
+  - "jedině..." shows a text field and the wound stays;
+  - the Combat tab list shows that text instead of the days.
+- [untried] Compendiums:
+  - the sidebar has Nářadí a nástroje, Výtvory alchemické, Čáry máry and Součásti a suroviny;
+  - the 11 "je otráven" effects are in Vlivy na postavy;
+  - a weapon with "nese jed" still applies its injury;
+  - an alter action lists the effects of Vlivy zbraní / zbroje.
+- [untried] Gear tab:
+  - put on armor and equip a weapon and a missile: the row has no bar, no check mark and no red tint, the striped rows keep their stripes, the icon is the same plain icon, red;
+  - the Combat and Armor tabs still show the crossed icon. Two categories side by side: no (i) on any row, the tooltip shows on hover. Drag the window from wide to narrower than about 640 px of tab width and back: the pair stacks into two whole-width bands with full rows (Notes, then the numbers fold as the window narrows) and goes side by side again with compact rows;
+  - nothing jumps, flickers or ends in a stage that does not fit.
+- [untried] Stopping (2026-12-16): with several guards walking, All stop makes every token stand at once, in the middle of its step (no walking on to the end of the segment); the same for the walking man in the list, the HUD button and the Hlídkuje tick of a sheet; switching the world setting "patrols" off stops them where they are.
+- [untried] Route colours (2026-12-16): five tokens with paths show five different colours (dots, lines, list marks), and the list and the map agree.
+- [untried] (older) Route colours (2026-12-16): two tokens with paths show their dots and lines in different colours on the map; the list shows a dot of the same colour after the name of each and the route icon (follows a path) in that colour; a token without locations has no dot.
+- [untried] Live changes (2026-12-16): while a guard walks, drag its speed slider in the list: the walk is cut at once and the next leg has the new speed; switch the route icon, move or remove a location, change the alert level, shorten the stop time while it stands: the guard obeys from the next moment, not after the old walk or stop.
+- [untried] Routes only with the list (2026-12-16): with the list closed no route dots or lines are on the map, whatever is selected; the left icon opens the list and every route appears in its colour, draggable; closing the list hides them; "Add location" on the tab with the list closed opens it first and the click places the dot.
+- [untried] Traps and guards (2026-12-16): the trap sheet "On the map" shows "Položil" and chips of who knows the trap (the placer's user among them), the cross takes one off, the select adds a creature of the scene or a user; a patrolling guard that knows a passable trap walks over it and it does not go off; one that does not know it walks into it and the trap goes off with its own rolls; a pit with the box "Lze přejít" off and known to the guard: it walks round; take the GM off the list: the GM's guards walk into the trap.
+
+- [untried] List of guards, random speed (2026-12-16): tick "Náhodná" on a token's Hlídkování tab: its row in the list shows "od [x] do [y]" instead of the slider, with the tab's values; change either number (also x above y): the tab follows, the lower one is stored as the minimum; untick it and the slider returns at the token's own speed (not the middle).
+- [untried] Region moves on the v14 API (2026-12-16): the console shows no "The segments property is deprecated" warning when a token moves through a region with a behavior; "Stopped on" still posts only when the move ends inside, "Passed through" only when it goes in and out, also for a move of several waypoints (ruler with a middle point).
+- [untried] Hlídkuje as "may patrol" (2026-12-16): an NPC sheet that was never ticked has the checkbox and no Hlídkování tab; the token HUD has no walking button; the list of patrols shows no row for it but lists it in the roster at the bottom, unticked. Tick it in the roster: a row appears with the slider and icons, its sheet gets the Hlídkování tab (also an already open sheet), the HUD button appears. Tick it on the sheet instead: the same, and the roster shows the tick. Start it walking, then untick: it stops where it stands, the row and the tab go. A token that was walking before this change is still listed as ticked.
+- [untried] Route colours (2026-12-16): give three guards a route each, note the colours, remove the middle one's route and add another: the other two keep theirs, the new one gets one not in use; reload the world: nothing changed. A scene whose routes were made before: open the list once, the colours stay as they were and stay after removing a route.
+- [untried] Roster ticks (2026-12-16): in the list of patrols tick two or three creatures one after another: each becomes a row at once (the redraw after the first tick does not stop the next ones); a creature with two tokens, one of them already walking, shows ticked in the roster and has a row.
+- [untried] Trap sets off trap (2026-12-16): put a trap token (the swinging log) so that it lies inside the region of another (the bell wire), also drag it in and out: no card from the second trap; a character walking in still sets both off.
+- [untried] List of patrols resizable (2026-12-16): drag the corner of the window smaller and larger: the list of guards scrolls, the bar with "all stop" and the roster stay visible, nothing is cut off at the minimum size.
+
+- [untried] Debug trap editing (2026-12-29): run `debug-trap-editing.js` as GM, On; as a player: edit a placed trap (Actors sidebar), a rigged container's Trap tab, a world trap item and a library trap, each change is kept; Off: the player can edit none of them and the packs are locked again.
+- [untried] Trap injuries (2026-12-29): in a trap form Add > Injury: the row opens a window with only injury fields; kind poison hides Location; Both shoulders makes two injuries, one each side; High - random hits no leg; heal days, symptoms and arrowhead arrive on the injury sheet; the creation time is filled in.
+- [untried] Trap effects (2026-12-29): on a trap item Add > Effect > blank: the effect sheet opens; add a change; put the trap on the map, trigger it: the character has the effect with the change and the carrier of the item never had it; pick the trap up: the effect is still on the item; click an effect of a library trap: it becomes its own copy; delete it: gone from the item's Effects tab.
+- [untried] Effects that wait on a trap (2026-12-29): put a trap with a 1 minute effect and a status (prone) on the map: its token shows no icon; move the time by an hour: the effect is still on the trap; trigger it: the character has it for a minute from now. A character with a poison picks up a trap with a stronger one: both stay.
+- [untried] Folded trap results (2026-12-29): each result of the trap form is one line with its route and actions, cut with an ellipsis in a narrow window, whole in the tooltip; open two, change a route, type a message, add an injury: both stay open and the form does not jump; the same on a gear item, a rigged container and a trap actor.
+- [untried] Patrols and the pit (2026-12-17): switch a guard on, then give it the status prone: it stops where it stands and the patrol stays on; remove prone (Stand up): it walks again. Give another guard sleeping, unconscious or dead: it stops and its patrol is off (the list and the HUD show it off) and stays off after the status is removed. Let a character step into Jáma s kůly: the effect "spadl do jámy" lies on the actor, the character is prone (Stand up takes it off), and the piercing wound is on a different place each time, a guard that falls in lies still until it stands. The action window of an injury offers "Any place of the body (random)" right after None.
+
+## Initiative and round fatigue
+
+- [untried] Start a combat (sidebar tracker and Combat Tracker Dock): everyone rolls 1d100 + Initiative, one order card appears without hidden tokens, no "rolls for Initiative!" cards.
+- [untried] Next round rerolls; previous round restores the old order without a new card.
+- [untried] A combatant added in round 4 tires in round 8, one from the start in round 5.
+- [untried] Next and previous turn pass over dead and unconscious combatants; a woken one is rolled and listed again from the next round.
+- [untried] The round card lists the order, then who gained Fatigue and who bled; hidden tokens are in neither.
+- [untried] As a player, a heavily bleeding wound shows "You are bleeding!" in the combat panel in and out of combat (also after reload); it goes once the bleeding stops.
+- [untried] Sidebar tracker: scene creatures show greyed; the sword adds and removes them; leaving and rejoining keeps "since round N".
+- [untried] Surprise attack button before start: card for round 0, only the attacker moves; starting the combat gives a normal round 1.
+- [untried] The combat panel's "Now acting" follows each turn; a player sees nothing for a hidden combatant.
+- [untried] As a player: moving out of turn, or after attacking, asks the GM; yes moves the token.
+- [untried] Combat panel under the clock: appears with a combat, compact and full; GM adds a token from the drop-down, starts, moves turns and rounds, ends; a player sees no hidden fighter and their own round count.
+- [untried] Outside combat, moving time 5 minutes adds 1 WL to a heavy bleed (GM-only card); during a combat only the rounds add it.
+- [untried] The GM's time panel names those bleeding heavily (compact and full) and drops the line once they are bandaged.
+- [untried] Drag both the time and the combat panel, reload, and dock each again with a double click (clock, round heading).
+- [untried] As a player on their turn: "Your turn." with the round and the end-turn icon, which passes the turn (also at the end of a round); a long name is shortened to initials or cut, with the full one in the tooltip.
+- [untried] A combatant added mid-round gets initiative 0 and goes last; the next round they roll normally.

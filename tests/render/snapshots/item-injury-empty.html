@@ -1,0 +1,68 @@
+<!-- part: header -->
+<header class="sheet-header item-header">
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+</header>
+<!-- part: details -->
+<div class="tab details" data-group="primary" data-tab="details">
+<div class="injury-body sm-item-form">
+<fieldset class="sm-box sm-wound">
+<legend class="sm-box-title">{SCARMARK.Section.wound}</legend>
+<div class="sm-row-4">
+<div class="field injury-wound-level">
+<label>{SCARMARK.Injury.levelShort}</label>
+<input type="number" step="1" min="0" name="system.woundLevel" value="1" />
+</div>
+<div class="field injury-aspect">
+<label>{SCARMARK.Injury.aspect}</label>
+<select name="system.aspect">
+<option value="">
+</option>
+<option value="blunt" >{SCARMARK.InjuryCause.blunt}</option>
+<option value="edged" >{SCARMARK.InjuryCause.edged}</option>
+<option value="piercing" >{SCARMARK.InjuryCause.piercing}</option>
+<option value="fire" >{SCARMARK.InjuryCause.fire}</option>
+<option value="poison" >{SCARMARK.InjuryCause.poison}</option>
+<option value="disease" >{SCARMARK.InjuryCause.disease}</option>
+</select>
+</div>
+<div class="field injury-made">
+<label>{SCARMARK.Injury.created}</label>
+<input type="text" value="" disabled />
+</div>
+</div>
+<div class="sm-row-2 injury-heal-row">
+<div class="field injury-heal-mode">
+<label title="{SCARMARK.Injury.healModeHint}">{SCARMARK.Injury.healMode.label}</label>
+<select name="system.healMode">
+<option value="" selected>{SCARMARK.Injury.healMode.days}</option>
+<option value="effect" >{SCARMARK.Injury.healMode.effect}</option>
+<option value="special" >{SCARMARK.Injury.healMode.special}</option>
+</select>
+</div>
+<div class="field injury-heal-days">
+<label title="{SCARMARK.Injury.healDaysHint}">{SCARMARK.Injury.healUntil}</label>
+<input type="number" step="1" min="0" name="system.healDays" value="" />
+</div>
+</div>
+</fieldset>
+<input type="hidden" name="system.symptoms" value="" />
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">
+</textarea>
+</div>
+</div>
+</div>
+<!-- part: effects -->
+<div class="tab effects" data-group="primary" data-tab="effects">
+<div class="effects-flat">
+<div class="effects-header">
+<span class="col-name">{SCARMARK.Effect.effect}</span>
+<span class="col-duration">{SCARMARK.Effect.duration}</span>
+<span class="col-changes">{SCARMARK.Effect.changes}</span>
+</div>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+</div>

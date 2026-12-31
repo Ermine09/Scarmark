@@ -1,0 +1,73 @@
+<div class="tab armor{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="armor">
+
+  {{#> "systems/scarmark/templates/actor/partials/combat-section.hbs" legend="SCARMARK.ArmorTab.locations" cls="armor-locations"}}
+    {{!-- Only the GM adds and deletes hit locations, with the two links on the frame of the box, at the right end of its title line (sheets/armor-locations.mjs). --}}
+    {{#*inline "legendActions"}}{{#if isGM}}<span class="armor-locations-actions"><a class="sm-add" data-location-add title="{{localize 'SCARMARK.ArmorTab.addLocation'}}"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a><span class="armor-locations-sep">|</span><a class="sm-add" data-location-remove aria-pressed="false" title="{{localize 'SCARMARK.ArmorTab.deleteLocation'}}"><i class="fa-solid fa-minus"></i> {{localize 'SCARMARK.Delete'}}</a></span>{{/if}}{{/inline}}
+
+    {{!-- A location with no table and no part of the figure to click (an animal's tail, a second head) while deleting. --}}
+    {{#if armorDoll.loose.length}}
+    <div class="armor-loose">
+      {{#each armorDoll.loose as |entry|}}<a data-location-id="{{entry.id}}">{{entry.name}}</a>{{/each}}
+    </div>
+    {{/if}}
+
+    {{#if armorDoll.figure}}
+    <div class="armor-doll">
+      <ul class="armor-slots" hidden>
+        {{#each armorDoll.slots as |entry|}}<li data-slot="{{entry.slot}}" data-location-id="{{entry.id}}">{{entry.name}}</li>{{/each}}
+      </ul>
+      <div class="armor-column">
+        {{#each armorDoll.left as |entry|}}
+        {{> "systems/scarmark/templates/actor/partials/armor-box.hbs" box=entry}}
+        {{/each}}
+      </div>
+      {{> "systems/scarmark/templates/actor/partials/armor-figure.hbs"}}
+      <div class="armor-column">
+        {{#each armorDoll.right as |entry|}}
+        {{> "systems/scarmark/templates/actor/partials/armor-box.hbs" box=entry}}
+        {{/each}}
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if armorDoll.others.length}}
+    <div class="armor-others">
+      {{#each armorDoll.others as |entry|}}
+      {{> "systems/scarmark/templates/actor/partials/armor-box.hbs" box=entry}}
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#unless armorDoll.figure}}{{#unless armorDoll.others.length}}
+    <p class="armor-empty">{{localize 'SCARMARK.None'}}</p>
+    {{/unless}}{{/unless}}
+  {{/"systems/scarmark/templates/actor/partials/combat-section.hbs"}}
+
+  {{#> "systems/scarmark/templates/actor/partials/combat-section.hbs" legend="SCARMARK.ArmorTab.list"}}
+    {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--armor-list" rows=armorList}}
+      {{#*inline "head"}}
+        <span class="col-name">{{localize 'SCARMARK.Combat.name'}}</span>
+        {{#each @root.aspectLetters}}<span class="col-num">{{this}}</span>{{/each}}
+        <span class="col-num fold-3" title="{{localize 'SCARMARK.ArmorTab.durabilityAverageHint'}}">{{localize 'SCARMARK.Combat.wq'}}</span>
+        <span class="col-num fold-2">{{localize 'SCARMARK.Weight'}}</span>
+        <span class="col-places">{{localize 'SCARMARK.ArmorTab.places'}}</span>
+        <span class="col-actions"></span>
+      {{/inline}}
+      {{#each armorList as |piece|}}
+      <li class="gear-entry" data-item-id="{{piece.id}}">
+        <span class="col-name"><span class="name-text">{{piece.name}}</span></span>
+        {{#each piece.protection}}<span class="col-num">{{this}}</span>{{/each}}
+        <span class="col-num fold-3">{{#if (eq piece.original null)}}&infin;{{else}}{{piece.current}}/{{piece.original}}{{/if}}</span>
+        <span class="col-num fold-2">{{num piece.weight}}</span>
+        <span class="col-places">
+          {{#each piece.places as |place|}}
+          <span class="armor-place{{#if place.destroyed}} destroyed{{/if}}"{{#if place.destroyed}} title="{{localize 'SCARMARK.ArmorTab.destroyed'}}"{{/if}}>{{place.name}}</span>
+          {{/each}}
+        </span>
+        <span class="col-actions">{{#unless piece.natural}}<a data-action="takeOffArmor" title="{{localize 'SCARMARK.ArmorTab.takeOff'}}"><i class="fa-solid fa-user-shield"></i></a>{{/unless}}{{#if piece.removable}}{{#if @root.isGM}}<a class="sm-icon sm-delete" data-action="deleteGear" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}{{/if}}</span>
+      </li>
+      {{/each}}
+    {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+  {{/"systems/scarmark/templates/actor/partials/combat-section.hbs"}}
+
+</div>

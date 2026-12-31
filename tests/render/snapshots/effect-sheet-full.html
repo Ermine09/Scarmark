@@ -1,0 +1,423 @@
+<!-- part: body -->
+<section class="effect-sheet-body">
+<header class="effect-head">
+<a class="effect-icon" data-action="editImage" role="button" tabindex="0" title="{SCARMARK.Effect.changeIcon}">
+<img src="icons/effect.svg" alt="" />
+</a>
+<input type="text" name="name" value="Tonic &lt;b&gt;" placeholder="{SCARMARK.Effect.namePlaceholder}" />
+<label class="checkbox-label">
+<input type="checkbox" name="disabled" /> {SCARMARK.Effect.disabled}</label>
+<a class="sync-children" data-action="syncChildren" title="{SCARMARK.Sync.syncChildrenButton}">
+<i class="fa-solid fa-rotate">
+</i> {SCARMARK.Sync.syncChildren}</a>
+</header>
+<label class="effect-female-name">
+<span>{SCARMARK.Effect.femaleName}</span>
+<input type="text" name="flags.scarmark.femaleName" value="" placeholder="{SCARMARK.Effect.femaleNamePlaceholder}" />
+</label>
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Effect.about}</legend>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Effect.aboutLabel}</span>
+<select name="flags.scarmark.effectType">
+<option value="character" selected>{SCARMARK.EffectPicker.type.character}</option>
+<option value="gear" >{SCARMARK.EffectPicker.type.gear}</option>
+<option value="weapon" >{SCARMARK.EffectPicker.type.weapon}</option>
+<option value="armor" >{SCARMARK.EffectPicker.type.armor}</option>
+<option value="wound" >{SCARMARK.EffectPicker.type.wound}</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Effect.kindLabel}</span>
+<select name="flags.scarmark.kind">
+<option value="ongoing" selected>{SCARMARK.Effect.kindOngoing}</option>
+<option value="immediate" >{SCARMARK.Effect.kindImmediate}</option>
+</select>
+</label>
+</div>
+<p class="effect-hint">{SCARMARK.Effect.hintOngoing}</p>
+</fieldset>
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Effect.changes}</legend>
+<div class="effect-change-row effect-change-head">
+<span>{SCARMARK.Effect.colStat}</span>
+<span>{SCARMARK.Effect.colDo}</span>
+<span>{SCARMARK.Effect.colValue}</span>
+<span>{SCARMARK.Effect.colPriority}</span>
+<span>
+</span>
+</div>
+<div class="effect-change-row">
+<select name="system.changes.0.key">
+<optgroup label="{SCARMARK.EffectPicker.groupCombat}">
+<option value="system.mods.meleeAttack" >{SCARMARK.EffectPicker.meleeAttack}</option>
+<option value="system.mods.meleeDefense" >{SCARMARK.EffectPicker.meleeDefense}</option>
+<option value="system.mods.missileAttack" >{SCARMARK.EffectPicker.missileAttack}</option>
+<option value="system.mods.incomingMelee" >{SCARMARK.EffectPicker.incomingMelee}</option>
+<option value="system.mods.incomingMissile" >{SCARMARK.EffectPicker.incomingMissile}</option>
+<option value="system.mods.outnumbered" >{SCARMARK.EffectPicker.outnumbered}</option>
+<option value="system.mods.defense" >{SCARMARK.EffectPicker.defense}</option>
+<option value="system.mods.impact" >{SCARMARK.EffectPicker.impact}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupSkills}">
+<option value="system.mods.skills.skill" >{SCARMARK.EffectPicker.skillsSkill}</option>
+<option value="system.mods.skills.combat" >{SCARMARK.EffectPicker.skillsCombat}</option>
+<option value="system.mods.skills.esoterics" >{SCARMARK.EffectPicker.skillsEsoterics}</option>
+<option value="system.mods.skills.psionic" >{SCARMARK.EffectPicker.skillsPsionic}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupPenalties}">
+<option value="system.mods.injury" >{SCARMARK.EffectPicker.injury}</option>
+<option value="system.mods.endurance" >{SCARMARK.EffectPicker.endurance}</option>
+<option value="system.mods.capacity" >{SCARMARK.EffectPicker.capacity}</option>
+<option value="system.mods.move" >{SCARMARK.EffectPicker.move}</option>
+<option value="system.mods.condition" >{SCARMARK.EffectPicker.condition}</option>
+<option value="system.mods.burden" >{SCARMARK.EffectPicker.burden}</option>
+<option value="system.resources.fatigue" >{SCARMARK.EffectPicker.fatigue}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupAttributes}">
+<option value="system.attributes.str.base" selected>{SCARMARK.Attribute.str}</option>
+<option value="system.attributes.sta.base" >{SCARMARK.Attribute.sta}</option>
+<option value="system.attributes.dex.base" >{SCARMARK.Attribute.dex}</option>
+<option value="system.attributes.agl.base" >{SCARMARK.Attribute.agl}</option>
+<option value="system.attributes.wil.base" >{SCARMARK.Attribute.wil}</option>
+<option value="system.attributes.per.base" >{SCARMARK.Attribute.per}</option>
+<option value="system.attributes.pre.base" >{SCARMARK.Attribute.pre}</option>
+<option value="system.attributes.int.base" >{SCARMARK.Attribute.int}</option>
+<option value="system.attributes.spi.base" >{SCARMARK.Attribute.spi}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupIndividual}">
+<option value="system.mods.skill.Vitality" >Vitality</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupWounds}">
+<option value="system.mods.wound.any.woundLevel" >{SCARMARK.EffectPicker.woundAny}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.any.heavyBleeding" >{SCARMARK.EffectPicker.woundAny}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.blunt.woundLevel" >{SCARMARK.InjuryCause.blunt}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.blunt.heavyBleeding" >{SCARMARK.InjuryCause.blunt}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.edged.woundLevel" >{SCARMARK.InjuryCause.edged}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.edged.heavyBleeding" >{SCARMARK.InjuryCause.edged}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.piercing.woundLevel" >{SCARMARK.InjuryCause.piercing}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.piercing.heavyBleeding" >{SCARMARK.InjuryCause.piercing}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.fire.woundLevel" >{SCARMARK.InjuryCause.fire}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.fire.heavyBleeding" >{SCARMARK.InjuryCause.fire}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.poison.woundLevel" >{SCARMARK.InjuryCause.poison}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.poison.heavyBleeding" >{SCARMARK.InjuryCause.poison}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.disease.woundLevel" >{SCARMARK.InjuryCause.disease}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.disease.heavyBleeding" >{SCARMARK.InjuryCause.disease}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollGeneral}">
+<option value="system.rollMods.all" >{SCARMARK.EffectPicker.roll.all}</option>
+<option value="system.rollMods.allAttributes" >{SCARMARK.EffectPicker.roll.allAttributes}</option>
+<option value="system.rollMods.allSkills" >{SCARMARK.EffectPicker.roll.allSkills}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollCombat}">
+<option value="system.rollMods.attack" >{SCARMARK.EffectPicker.roll.attack}</option>
+<option value="system.rollMods.defense" >{SCARMARK.EffectPicker.roll.defense}</option>
+<option value="system.rollMods.dodge" >{SCARMARK.EffectPicker.roll.dodge}</option>
+<option value="system.rollMods.block" >{SCARMARK.EffectPicker.roll.block}</option>
+<option value="system.rollMods.riposte" >{SCARMARK.EffectPicker.roll.riposte}</option>
+<option value="system.rollMods.counterstrike" >{SCARMARK.EffectPicker.roll.counterstrike}</option>
+<option value="system.rollMods.stun" >{SCARMARK.EffectPicker.roll.stun}</option>
+<option value="system.rollMods.fumble" >{SCARMARK.EffectPicker.roll.fumble}</option>
+<option value="system.rollMods.stumble" >{SCARMARK.EffectPicker.roll.stumble}</option>
+<option value="system.rollMods.shock" >{SCARMARK.EffectPicker.roll.shock}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollOther}">
+<option value="system.rollMods.spell" >{SCARMARK.EffectPicker.roll.spell}</option>
+<option value="system.rollMods.invocation" >{SCARMARK.EffectPicker.roll.invocation}</option>
+<option value="system.rollMods.psionic" >{SCARMARK.EffectPicker.roll.psionic}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupPick}">
+<option value="system.mods.skill.@pick" >{SCARMARK.EffectPicker.pick.skill0}</option>
+<option value="system.rollMods.skill.@pick" >{SCARMARK.EffectPicker.pick.skill1}</option>
+<option value="system.attributes.@pick.base" >{SCARMARK.EffectPicker.pick.attribute0}</option>
+<option value="system.rollMods.attribute.@pick" >{SCARMARK.EffectPicker.pick.attribute1}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollAttributes}">
+<option value="system.rollMods.attribute.str" >{SCARMARK.Attribute.str} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.sta" >{SCARMARK.Attribute.sta} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.dex" >{SCARMARK.Attribute.dex} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.agl" >{SCARMARK.Attribute.agl} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.wil" >{SCARMARK.Attribute.wil} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.per" >{SCARMARK.Attribute.per} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.pre" >{SCARMARK.Attribute.pre} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.int" >{SCARMARK.Attribute.int} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.spi" >{SCARMARK.Attribute.spi} {SCARMARK.Test}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollSkills}">
+<option value="system.rollMods.skill.Vitality" >Vitality {SCARMARK.Test}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupAlways.success}">
+<option value="system.rollMods.always.success.all" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.all}</option>
+<option value="system.rollMods.always.success.allAttributes" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.allAttributes}</option>
+<option value="system.rollMods.always.success.allSkills" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.allSkills}</option>
+<option value="system.rollMods.always.success.attack" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.attack}</option>
+<option value="system.rollMods.always.success.defense" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.defense}</option>
+<option value="system.rollMods.always.success.dodge" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.dodge}</option>
+<option value="system.rollMods.always.success.block" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.block}</option>
+<option value="system.rollMods.always.success.riposte" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.riposte}</option>
+<option value="system.rollMods.always.success.counterstrike" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.counterstrike}</option>
+<option value="system.rollMods.always.success.stun" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.stun}</option>
+<option value="system.rollMods.always.success.fumble" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.fumble}</option>
+<option value="system.rollMods.always.success.stumble" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.stumble}</option>
+<option value="system.rollMods.always.success.shock" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.shock}</option>
+<option value="system.rollMods.always.success.spell" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.spell}</option>
+<option value="system.rollMods.always.success.invocation" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.invocation}</option>
+<option value="system.rollMods.always.success.psionic" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.psionic}</option>
+<option value="system.rollMods.always.success.attribute.str" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.str} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.sta" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.sta} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.dex" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.dex} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.agl" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.agl} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.wil" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.wil} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.per" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.per} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.pre" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.pre} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.int" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.int} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.spi" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.spi} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.skill.Vitality" >{SCARMARK.EffectShort.always.success}: Vitality {SCARMARK.Test}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupAlways.failure}">
+<option value="system.rollMods.always.failure.all" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.all}</option>
+<option value="system.rollMods.always.failure.allAttributes" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.allAttributes}</option>
+<option value="system.rollMods.always.failure.allSkills" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.allSkills}</option>
+<option value="system.rollMods.always.failure.attack" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.attack}</option>
+<option value="system.rollMods.always.failure.defense" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.defense}</option>
+<option value="system.rollMods.always.failure.dodge" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.dodge}</option>
+<option value="system.rollMods.always.failure.block" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.block}</option>
+<option value="system.rollMods.always.failure.riposte" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.riposte}</option>
+<option value="system.rollMods.always.failure.counterstrike" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.counterstrike}</option>
+<option value="system.rollMods.always.failure.stun" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.stun}</option>
+<option value="system.rollMods.always.failure.fumble" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.fumble}</option>
+<option value="system.rollMods.always.failure.stumble" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.stumble}</option>
+<option value="system.rollMods.always.failure.shock" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.shock}</option>
+<option value="system.rollMods.always.failure.spell" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.spell}</option>
+<option value="system.rollMods.always.failure.invocation" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.invocation}</option>
+<option value="system.rollMods.always.failure.psionic" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.psionic}</option>
+<option value="system.rollMods.always.failure.attribute.str" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.str} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.sta" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.sta} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.dex" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.dex} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.agl" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.agl} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.wil" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.wil} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.per" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.per} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.pre" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.pre} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.int" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.int} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.spi" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.spi} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.skill.Vitality" >{SCARMARK.EffectShort.always.failure}: Vitality {SCARMARK.Test}</option>
+</optgroup>
+</select>
+<select name="system.changes.0.type">
+<option value="add" selected>{SCARMARK.Effect.changeType.add}</option>
+<option value="multiply" >{SCARMARK.Effect.changeType.multiply}</option>
+<option value="upgrade" >{SCARMARK.Effect.changeType.upgrade}</option>
+<option value="downgrade" >{SCARMARK.Effect.changeType.downgrade}</option>
+<option value="override" >{SCARMARK.Effect.changeType.override}</option>
+</select>
+<input type="text" name="system.changes.0.value" value="2" />
+<input type="number" step="1" name="system.changes.0.priority" value="" placeholder="20" />
+<input type="hidden" name="system.changes.0.phase" value="initial" />
+<a class="effect-change-delete sm-icon sm-delete" data-action="deleteChange" data-index="0" role="button" tabindex="0" title="{SCARMARK.Effect.deleteChange}">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</div>
+<div class="effect-change-row">
+<select name="system.changes.1.key">
+<optgroup label="{SCARMARK.EffectPicker.groupCombat}">
+<option value="system.mods.meleeAttack" >{SCARMARK.EffectPicker.meleeAttack}</option>
+<option value="system.mods.meleeDefense" >{SCARMARK.EffectPicker.meleeDefense}</option>
+<option value="system.mods.missileAttack" >{SCARMARK.EffectPicker.missileAttack}</option>
+<option value="system.mods.incomingMelee" >{SCARMARK.EffectPicker.incomingMelee}</option>
+<option value="system.mods.incomingMissile" >{SCARMARK.EffectPicker.incomingMissile}</option>
+<option value="system.mods.outnumbered" >{SCARMARK.EffectPicker.outnumbered}</option>
+<option value="system.mods.defense" >{SCARMARK.EffectPicker.defense}</option>
+<option value="system.mods.impact" >{SCARMARK.EffectPicker.impact}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupSkills}">
+<option value="system.mods.skills.skill" >{SCARMARK.EffectPicker.skillsSkill}</option>
+<option value="system.mods.skills.combat" >{SCARMARK.EffectPicker.skillsCombat}</option>
+<option value="system.mods.skills.esoterics" >{SCARMARK.EffectPicker.skillsEsoterics}</option>
+<option value="system.mods.skills.psionic" >{SCARMARK.EffectPicker.skillsPsionic}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupPenalties}">
+<option value="system.mods.injury" >{SCARMARK.EffectPicker.injury}</option>
+<option value="system.mods.endurance" >{SCARMARK.EffectPicker.endurance}</option>
+<option value="system.mods.capacity" >{SCARMARK.EffectPicker.capacity}</option>
+<option value="system.mods.move" >{SCARMARK.EffectPicker.move}</option>
+<option value="system.mods.condition" >{SCARMARK.EffectPicker.condition}</option>
+<option value="system.mods.burden" >{SCARMARK.EffectPicker.burden}</option>
+<option value="system.resources.fatigue" >{SCARMARK.EffectPicker.fatigue}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupAttributes}">
+<option value="system.attributes.str.base" >{SCARMARK.Attribute.str}</option>
+<option value="system.attributes.sta.base" >{SCARMARK.Attribute.sta}</option>
+<option value="system.attributes.dex.base" >{SCARMARK.Attribute.dex}</option>
+<option value="system.attributes.agl.base" >{SCARMARK.Attribute.agl}</option>
+<option value="system.attributes.wil.base" >{SCARMARK.Attribute.wil}</option>
+<option value="system.attributes.per.base" >{SCARMARK.Attribute.per}</option>
+<option value="system.attributes.pre.base" >{SCARMARK.Attribute.pre}</option>
+<option value="system.attributes.int.base" >{SCARMARK.Attribute.int}</option>
+<option value="system.attributes.spi.base" >{SCARMARK.Attribute.spi}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupIndividual}">
+<option value="system.mods.skill.Vitality" selected>Vitality</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupWounds}">
+<option value="system.mods.wound.any.woundLevel" >{SCARMARK.EffectPicker.woundAny}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.any.heavyBleeding" >{SCARMARK.EffectPicker.woundAny}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.blunt.woundLevel" >{SCARMARK.InjuryCause.blunt}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.blunt.heavyBleeding" >{SCARMARK.InjuryCause.blunt}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.edged.woundLevel" >{SCARMARK.InjuryCause.edged}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.edged.heavyBleeding" >{SCARMARK.InjuryCause.edged}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.piercing.woundLevel" >{SCARMARK.InjuryCause.piercing}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.piercing.heavyBleeding" >{SCARMARK.InjuryCause.piercing}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.fire.woundLevel" >{SCARMARK.InjuryCause.fire}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.fire.heavyBleeding" >{SCARMARK.InjuryCause.fire}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.poison.woundLevel" >{SCARMARK.InjuryCause.poison}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.poison.heavyBleeding" >{SCARMARK.InjuryCause.poison}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+<option value="system.mods.wound.disease.woundLevel" >{SCARMARK.InjuryCause.disease}: {SCARMARK.EffectPicker.wound.woundLevel}</option>
+<option value="system.mods.wound.disease.heavyBleeding" >{SCARMARK.InjuryCause.disease}: {SCARMARK.EffectPicker.wound.heavyBleeding}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollGeneral}">
+<option value="system.rollMods.all" >{SCARMARK.EffectPicker.roll.all}</option>
+<option value="system.rollMods.allAttributes" >{SCARMARK.EffectPicker.roll.allAttributes}</option>
+<option value="system.rollMods.allSkills" >{SCARMARK.EffectPicker.roll.allSkills}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollCombat}">
+<option value="system.rollMods.attack" >{SCARMARK.EffectPicker.roll.attack}</option>
+<option value="system.rollMods.defense" >{SCARMARK.EffectPicker.roll.defense}</option>
+<option value="system.rollMods.dodge" >{SCARMARK.EffectPicker.roll.dodge}</option>
+<option value="system.rollMods.block" >{SCARMARK.EffectPicker.roll.block}</option>
+<option value="system.rollMods.riposte" >{SCARMARK.EffectPicker.roll.riposte}</option>
+<option value="system.rollMods.counterstrike" >{SCARMARK.EffectPicker.roll.counterstrike}</option>
+<option value="system.rollMods.stun" >{SCARMARK.EffectPicker.roll.stun}</option>
+<option value="system.rollMods.fumble" >{SCARMARK.EffectPicker.roll.fumble}</option>
+<option value="system.rollMods.stumble" >{SCARMARK.EffectPicker.roll.stumble}</option>
+<option value="system.rollMods.shock" >{SCARMARK.EffectPicker.roll.shock}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollOther}">
+<option value="system.rollMods.spell" >{SCARMARK.EffectPicker.roll.spell}</option>
+<option value="system.rollMods.invocation" >{SCARMARK.EffectPicker.roll.invocation}</option>
+<option value="system.rollMods.psionic" >{SCARMARK.EffectPicker.roll.psionic}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupPick}">
+<option value="system.mods.skill.@pick" >{SCARMARK.EffectPicker.pick.skill0}</option>
+<option value="system.rollMods.skill.@pick" >{SCARMARK.EffectPicker.pick.skill1}</option>
+<option value="system.attributes.@pick.base" >{SCARMARK.EffectPicker.pick.attribute0}</option>
+<option value="system.rollMods.attribute.@pick" >{SCARMARK.EffectPicker.pick.attribute1}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollAttributes}">
+<option value="system.rollMods.attribute.str" >{SCARMARK.Attribute.str} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.sta" >{SCARMARK.Attribute.sta} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.dex" >{SCARMARK.Attribute.dex} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.agl" >{SCARMARK.Attribute.agl} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.wil" >{SCARMARK.Attribute.wil} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.per" >{SCARMARK.Attribute.per} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.pre" >{SCARMARK.Attribute.pre} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.int" >{SCARMARK.Attribute.int} {SCARMARK.Test}</option>
+<option value="system.rollMods.attribute.spi" >{SCARMARK.Attribute.spi} {SCARMARK.Test}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupRollSkills}">
+<option value="system.rollMods.skill.Vitality" >Vitality {SCARMARK.Test}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupAlways.success}">
+<option value="system.rollMods.always.success.all" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.all}</option>
+<option value="system.rollMods.always.success.allAttributes" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.allAttributes}</option>
+<option value="system.rollMods.always.success.allSkills" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.allSkills}</option>
+<option value="system.rollMods.always.success.attack" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.attack}</option>
+<option value="system.rollMods.always.success.defense" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.defense}</option>
+<option value="system.rollMods.always.success.dodge" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.dodge}</option>
+<option value="system.rollMods.always.success.block" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.block}</option>
+<option value="system.rollMods.always.success.riposte" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.riposte}</option>
+<option value="system.rollMods.always.success.counterstrike" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.counterstrike}</option>
+<option value="system.rollMods.always.success.stun" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.stun}</option>
+<option value="system.rollMods.always.success.fumble" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.fumble}</option>
+<option value="system.rollMods.always.success.stumble" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.stumble}</option>
+<option value="system.rollMods.always.success.shock" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.shock}</option>
+<option value="system.rollMods.always.success.spell" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.spell}</option>
+<option value="system.rollMods.always.success.invocation" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.invocation}</option>
+<option value="system.rollMods.always.success.psionic" >{SCARMARK.EffectShort.always.success}: {SCARMARK.EffectPicker.roll.psionic}</option>
+<option value="system.rollMods.always.success.attribute.str" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.str} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.sta" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.sta} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.dex" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.dex} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.agl" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.agl} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.wil" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.wil} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.per" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.per} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.pre" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.pre} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.int" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.int} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.attribute.spi" >{SCARMARK.EffectShort.always.success}: {SCARMARK.Attribute.spi} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.success.skill.Vitality" >{SCARMARK.EffectShort.always.success}: Vitality {SCARMARK.Test}</option>
+</optgroup>
+<optgroup label="{SCARMARK.EffectPicker.groupAlways.failure}">
+<option value="system.rollMods.always.failure.all" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.all}</option>
+<option value="system.rollMods.always.failure.allAttributes" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.allAttributes}</option>
+<option value="system.rollMods.always.failure.allSkills" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.allSkills}</option>
+<option value="system.rollMods.always.failure.attack" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.attack}</option>
+<option value="system.rollMods.always.failure.defense" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.defense}</option>
+<option value="system.rollMods.always.failure.dodge" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.dodge}</option>
+<option value="system.rollMods.always.failure.block" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.block}</option>
+<option value="system.rollMods.always.failure.riposte" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.riposte}</option>
+<option value="system.rollMods.always.failure.counterstrike" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.counterstrike}</option>
+<option value="system.rollMods.always.failure.stun" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.stun}</option>
+<option value="system.rollMods.always.failure.fumble" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.fumble}</option>
+<option value="system.rollMods.always.failure.stumble" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.stumble}</option>
+<option value="system.rollMods.always.failure.shock" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.shock}</option>
+<option value="system.rollMods.always.failure.spell" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.spell}</option>
+<option value="system.rollMods.always.failure.invocation" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.invocation}</option>
+<option value="system.rollMods.always.failure.psionic" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.EffectPicker.roll.psionic}</option>
+<option value="system.rollMods.always.failure.attribute.str" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.str} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.sta" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.sta} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.dex" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.dex} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.agl" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.agl} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.wil" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.wil} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.per" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.per} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.pre" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.pre} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.int" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.int} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.attribute.spi" >{SCARMARK.EffectShort.always.failure}: {SCARMARK.Attribute.spi} {SCARMARK.Test}</option>
+<option value="system.rollMods.always.failure.skill.Vitality" >{SCARMARK.EffectShort.always.failure}: Vitality {SCARMARK.Test}</option>
+</optgroup>
+</select>
+<select name="system.changes.1.type">
+<option value="add" >{SCARMARK.Effect.changeType.add}</option>
+<option value="multiply" selected>{SCARMARK.Effect.changeType.multiply}</option>
+<option value="upgrade" >{SCARMARK.Effect.changeType.upgrade}</option>
+<option value="downgrade" >{SCARMARK.Effect.changeType.downgrade}</option>
+<option value="override" >{SCARMARK.Effect.changeType.override}</option>
+</select>
+<input type="text" name="system.changes.1.value" value="1.5" />
+<input type="number" step="1" name="system.changes.1.priority" value="" placeholder="10" />
+<input type="hidden" name="system.changes.1.phase" value="initial" />
+<a class="effect-change-delete sm-icon sm-delete" data-action="deleteChange" data-index="1" role="button" tabindex="0" title="{SCARMARK.Effect.deleteChange}">
+<i class="fa-solid fa-trash">
+</i>
+</a>
+</div>
+<button type="button" class="effect-add-change sm-add" data-action="addChange">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Effect.addChange}</button>
+</fieldset>
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Effect.lasts}</legend>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Effect.duration}</span>
+<span class="effect-duration">
+<input type="number" min="0" step="1" name="duration.value" value="" placeholder="{SCARMARK.Effect.noLimit}" />
+<select name="duration.units">
+<option value="seconds" selected>{SCARMARK.Effect.unit.seconds}</option>
+<option value="minutes" >{SCARMARK.Effect.unit.minutes}</option>
+<option value="hours" >{SCARMARK.Effect.unit.hours}</option>
+<option value="days" >{SCARMARK.Effect.unit.days}</option>
+<option value="weeks" >{SCARMARK.Effect.unit.weeks}</option>
+<option value="rounds" >{SCARMARK.Effect.unit.rounds}</option>
+<option value="turns" >{SCARMARK.Effect.unit.turns}</option>
+</select>
+</span>
+</label>
+</div>
+<div class="parts-tag-row effect-tag-row">
+<span class="parts-tags-title">{SCARMARK.Effect.tags}</span>
+</div>
+<p class="effect-hint">{SCARMARK.Effect.tagsHint}</p>
+<label class="checkbox-label">
+<input type="checkbox" name="flags.scarmark.unique" checked /> {SCARMARK.Effect.unique}</label>
+</fieldset>
+</section>

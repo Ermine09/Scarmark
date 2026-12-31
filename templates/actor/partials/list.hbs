@@ -1,0 +1,20 @@
+{{!--
+  The shell of a list of rows on the Combat, Esoterics and Armor tabs: the same list as the sections of the Gear tab (css/actor/gear.css, the small forms of the adaptive view, the item tooltip). Called as a partial block:
+    {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--melee" rows=list}}
+      {{#*inline "head"}}<span class="col-name">...</span><span class="col-num">...</span>{{/inline}}
+      <li class="gear-entry" data-item-id="...">...</li> (the rows)
+    {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+  Parameters (hash): cls - the modifier class that has the columns of the list (--sm-cols in css/actor/gear.css); rows - the list the rows come from (an empty list shows the "none" row).
+  The cells: col-name (the name), col-qty, col-weight, col-wq and col-num (a number or a short text), col-notes, col-places (the places of a piece of armor), col-actions (the icons); strong marks a number that matters.
+--}}
+<div class="gear-section {{cls}}" data-layout-key="{{cls}}">
+  <div class="gear-section-header">
+    {{> head}}
+  </div>
+  <ol class="gear-list">
+    {{> @partial-block}}
+    {{#unless rows.length}}
+    <li class="gear-empty">{{localize 'SCARMARK.None'}}</li>
+    {{/unless}}
+  </ol>
+</div>

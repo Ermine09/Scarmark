@@ -1,0 +1,6 @@
+{{!-- The - quantity + stepper of a row of the shop window (sheets/shop-window.mjs). Context: basket, id, max, chosen of the row. --}}
+<span class="shop-stepper">
+  <a class="sm-step" data-action="qtyStep" data-basket="{{basket}}" data-id="{{id}}" data-step="-1" title="-1"><i class="fa-solid fa-minus"></i></a>
+  <input type="number" min="0" max="{{max}}" step="1" value="{{chosen}}" data-basket="{{basket}}" data-id="{{id}}" aria-label="{{localize 'SCARMARK.Shop.quantity'}}" />
+  <a class="sm-step" data-action="qtyStep" data-basket="{{basket}}" data-id="{{id}}" data-step="1" title="+1"><i class="fa-solid fa-plus"></i></a>
+</span>

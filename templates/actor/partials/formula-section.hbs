@@ -1,0 +1,36 @@
+{{!--
+  The blueprints and formulas section of the Gear tab: the formulas (item type formula) the character owns, which the workbench lists.
+  Parameters (hash): title - lang key of the section name; items - the formula items. Context: formulaInfo - by item id, {tier, text}.
+--}}
+<div class="gear-section gear-section--formula" data-layout-section="formulas">
+  <div class="gear-section-header">
+    <span class="col-name">{{localize title}}</span>
+    <span class="col-kind">{{localize 'SCARMARK.Workbench.colKind'}}</span>
+    <span class="col-notes">{{localize 'SCARMARK.Workbench.colIngredients'}}</span>
+    {{#if @root.isOwner}}
+    <a class="col-actions sm-add" data-action="addFormula">
+      <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+    </a>
+    {{else}}
+    <span class="col-actions"></span>
+    {{/if}}
+  </div>
+  <ol class="gear-list">
+    {{#each items as |item|}}
+    <li class="gear-entry" data-item-id="{{item.id}}" data-item-name="{{item.name}}">
+      <span class="col-name">
+        <img class="gear-icon" src="{{item.img}}" alt="" />
+        <span class="name-text">{{item.name}}</span>
+      </span>
+      <span class="col-kind">{{lookup (lookup @root.formulaInfo item.id) tier}}</span>
+      <span class="col-notes" title="{{lookup (lookup @root.formulaInfo item.id) text}}">{{lookup (lookup @root.formulaInfo item.id) text}}</span>
+      <span class="col-actions">
+        {{> "systems/scarmark/templates/actor/partials/row-edit-delete.hbs"}}
+      </span>
+    </li>
+    {{/each}}
+    {{#unless items.length}}
+    <li class="gear-empty">{{localize 'SCARMARK.None'}}</li>
+    {{/unless}}
+  </ol>
+</div>

@@ -1,0 +1,52 @@
+<div class="tab keeper{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="keeper">
+  <div class="shop-form">
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.keeper.haggle'}}</span><div class="shop-input"><input type="number" min="0" max="100" step="1" name="system.keeper.haggle" value="{{system.keeper.haggle}}" /></div></div>
+    <p class="effect-hint">{{localize 'SCARMARK.Shop.keeper.haggleHint'}}</p>
+    <div class="shop-field"><span class="shop-label">{{localize 'SCARMARK.Shop.barter.allow'}}</span><div class="shop-input"><input type="checkbox" name="system.barter" {{#if system.barter}}checked{{/if}} /></div></div>
+    <div class="shop-field shop-field-top"><span class="shop-label">{{localize 'SCARMARK.Shop.keeper.description'}}</span><div class="shop-input"><textarea name="system.keeper.description" rows="3">{{system.keeper.description}}</textarea></div></div>
+    <div class="shop-field shop-field-pair">
+      <span class="shop-label">{{localize 'SCARMARK.Shop.keeper.sellPercent'}}</span><div class="shop-input"><input type="number" min="0" step="1" name="system.sellPercent" value="{{system.sellPercent}}" /> %</div>
+      <span class="shop-label">{{localize 'SCARMARK.Shop.keeper.buyPercent'}}</span><div class="shop-input"><input type="number" min="0" step="1" name="system.buyPercent" value="{{system.buyPercent}}" /> %</div>
+    </div>
+  </div>
+
+  <h3>{{localize 'SCARMARK.Shop.keeper.byType'}} <a class="sm-add" data-action="addRow" data-list="typePercents"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a></h3>
+  <table class="shop-percents">
+    {{#each typeRows}}
+    <tr>
+      <td><select data-list="typePercents" data-index="{{index}}" data-field="type">{{#each types}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>{{/each}}</select></td>
+      <td><label>{{localize 'SCARMARK.Shop.keeper.sell'}} <input type="number" min="0" step="1" data-list="typePercents" data-index="{{index}}" data-field="sell" value="{{sell}}" /></label></td>
+      <td><label>{{localize 'SCARMARK.Shop.keeper.buy'}} <input type="number" min="0" step="1" data-list="typePercents" data-index="{{index}}" data-field="buy" value="{{buy}}" /></label></td>
+      <td><a class="sm-icon sm-delete" data-action="removeRow" data-list="typePercents" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+  </table>
+
+  <h3>{{localize 'SCARMARK.Shop.keeper.bySpecies'}} <a class="sm-add" data-action="addRow" data-list="speciesPercents"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a></h3>
+  <datalist id="shop-species">{{#each speciesChoices}}<option value="{{this}}"></option>{{/each}}</datalist>
+  <table class="shop-percents">
+    {{#each speciesRows}}
+    <tr>
+      <td><input type="text" list="shop-species" data-list="speciesPercents" data-index="{{index}}" data-field="species" value="{{species}}" /></td>
+      <td><label>{{localize 'SCARMARK.Shop.keeper.sell'}} <input type="number" min="0" step="1" data-list="speciesPercents" data-index="{{index}}" data-field="sell" value="{{sell}}" /></label></td>
+      <td><label>{{localize 'SCARMARK.Shop.keeper.buy'}} <input type="number" min="0" step="1" data-list="speciesPercents" data-index="{{index}}" data-field="buy" value="{{buy}}" /></label></td>
+      <td><a class="sm-icon sm-delete" data-action="removeRow" data-list="speciesPercents" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+  </table>
+
+  {{!-- The older percentages of single characters (stored by the converter of Item Piles merchants and by earlier worlds) are shown only while there are some. --}}
+  {{#if characterRows.length}}
+  <h3>{{localize 'SCARMARK.Shop.keeper.byCharacter'}} <a class="sm-add" data-action="addRow" data-list="characterPercents"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a></h3>
+  <table class="shop-percents">
+    {{#each characterRows}}
+    <tr>
+      <td><select data-list="characterPercents" data-index="{{index}}" data-field="uuid">{{#each characters}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}</select></td>
+      <td><label>{{localize 'SCARMARK.Shop.keeper.sell'}} <input type="number" min="0" step="1" data-list="characterPercents" data-index="{{index}}" data-field="sell" value="{{sell}}" /></label></td>
+      <td><label>{{localize 'SCARMARK.Shop.keeper.buy'}} <input type="number" min="0" step="1" data-list="characterPercents" data-index="{{index}}" data-field="buy" value="{{buy}}" /></label></td>
+      <td><a class="sm-icon sm-delete" data-action="removeRow" data-list="characterPercents" data-index="{{index}}"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+  </table>
+  {{/if}}
+</div>

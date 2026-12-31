@@ -1,0 +1,156 @@
+/* Blocks arranged by the player on the tabs of the actor sheets (sheets/section-layout.mjs). Loaded after lists.css. */
+
+/* Pairs outside the Gear tab keep every column: a fieldset may shrink to its half, and a list too wide for it scrolls sideways instead of covering its neighbour. */
+.scarmark .tab:not(.gear, .containers) .layout-row.sm-layout-pair .combat-section {
+  min-width: 0;
+}
+
+.scarmark .tab:not(.gear, .containers) .layout-row.sm-layout-pair .gear-section {
+  overflow-x: auto;
+}
+
+/* A list in one of two columns (sm-compact, set by sheets/section-layout.mjs): its rows share the tracks of the list (subgrid), each kind of list naming its own in --sm-compact-cols. A tab narrower than 640 px stacks the columns and keeps the full rows. */
+@container (min-width: 640px) {
+  .scarmark:not(.sm-fit-gear) .sm-compact.sm-compact:not(.sm-folded > *) {
+    display: grid;
+    grid-template-columns: var(--sm-compact-cols);
+    column-gap: var(--sm-gap-xs);
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact.sm-compact > *,
+  .scarmark:not(.sm-fit-gear) .sm-compact.sm-compact > ol > * {
+    grid-column: 1 / -1;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact.sm-compact :is(.gear-section-header, .gear-list, .gear-entry, .skills-category-header, .skills-list, .skill-entry) {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  /* Gear and Bagage: Quantity and Weight are headed by icons. */
+  .scarmark:not(.sm-fit-gear) .sm-compact:is(.gear-section, .container-contents):not(.gear-section--melee, .gear-section--missile) {
+    --sm-compact-cols: minmax(0, 1fr) 26px 34px max-content;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact:is(.gear-section, .container-contents):not(.gear-section--melee, .gear-section--missile) .gear-section-header > :is(.col-qty, .col-weight) {
+    font-size: 0;
+    text-align: center;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact:is(.gear-section, .container-contents):not(.gear-section--melee, .gear-section--missile) .gear-section-header > :is(.col-qty, .col-weight)::before {
+    content: "\23";
+    font: var(--fa-font-solid, 900 1em/1 "Font Awesome 6 Pro");
+    font-size: var(--sm-fs-sm);
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact:is(.gear-section, .container-contents):not(.gear-section--melee, .gear-section--missile) .gear-section-header > .col-weight::before {
+    content: "\f5cd";
+  }
+
+  /* Weapons: no Notes and no impact or range columns (the row tooltip has them). */
+  .scarmark:not(.sm-fit-gear) .sm-compact.gear-section--melee {
+    --sm-compact-cols: minmax(0, 1fr) repeat(5, 32px) max-content;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact.gear-section--missile {
+    --sm-compact-cols: minmax(0, 1fr) 64px 32px 32px max-content;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact:is(.gear-section--melee, .gear-section--missile) :is(.gear-section-header, .gear-entry) > :is(.col-notes, .fold-2) {
+    display: none;
+  }
+
+  /* Skills: no Notes, Add shows its plus only, so the names keep their room. */
+  .scarmark:not(.sm-fit-gear) .sm-compact.skills-category {
+    --sm-skill-indent: 0px;
+    --sm-compact-cols: minmax(0, 1fr) 30px 36px 30px max-content;
+    column-gap: var(--sm-gap-sm);
+    padding: 0 4px;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact.skills-category :is(.skills-category-header, .skill-entry) > .col-notes {
+    display: none;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact.skills-category .skills-category-header a.sm-add {
+    font-size: 0;
+    text-align: right;
+  }
+
+  .scarmark:not(.sm-fit-gear) .sm-compact.skills-category .skills-category-header a.sm-add i {
+    font-size: var(--sm-fs-row);
+  }
+}
+
+/* The last list of a box needs no room under it: the box has its own padding. */
+.scarmark .combat-section > .gear-section:last-child {
+  margin-bottom: 0;
+}
+
+
+.scarmark .sm-layout-reset {
+  position: sticky;
+  bottom: 4px;
+  z-index: 4;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  padding: 2px 8px;
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-bg);
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .sm-layout-reset[hidden] {
+  display: none;
+}
+
+/* Every arranged block keeps its own room below it. */
+.scarmark .tab:not(.gear, .containers) .layout-cols [data-layout-section] {
+  margin-bottom: 16px;
+}
+
+/* The skills of the Combat tab line up with the boxes and the wounds around them: no side room and no indent. */
+.scarmark .tab.combat .layout-cols .skills-category {
+  --sm-skill-indent: 0px;
+  padding: 0;
+}
+
+/* The place a dragged block would take. */
+.scarmark .tab:has(> .layout-cols) {
+  position: relative;
+}
+
+.scarmark .sm-drop-preview {
+  position: absolute;
+  box-sizing: border-box;
+  /* Over the sticky headers and the reset link. */
+  z-index: 5;
+  border: 2px dashed var(--sm-accent);
+  background: color-mix(in srgb, var(--sm-accent) 10%, transparent);
+  pointer-events: none;
+}
+
+/* A bag in a pair: its title stays on one line, the capacity (number / number) takes the room it needs and a long name is cut short. */
+@container (min-width: 640px) {
+  .scarmark .tab.containers .sm-layout-pair .container-head {
+    grid-template-columns: 26px minmax(0, 1fr) max-content max-content;
+  }
+
+  .scarmark .tab.containers .sm-layout-pair .container-head .container-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .scarmark .tab.containers .sm-layout-pair :is(.container-capacity, .col-weight) {
+    white-space: nowrap;
+  }
+
+  /* The weight of a bag inside a bag is a number / number too. */
+  .scarmark:not(.sm-fit-gear) .tab.containers .container-contents.sm-compact {
+    --sm-compact-cols: minmax(0, 1fr) 26px max-content max-content;
+  }
+}

@@ -1,0 +1,58 @@
+<div class="skill-body">
+
+  <header class="item-header skill-header">
+    {{> "systems/scarmark/templates/item/partials/portrait.hbs"}}
+    <div class="skill-header-main">
+      {{> "systems/scarmark/templates/item/partials/name-input.hbs"}}
+      <div class="skill-header-row">
+        <div class="field skill-category">
+          <label>{{localize 'SCARMARK.Skill.category'}}</label>
+          <select name="system.category">
+            <option value="skill" {{#if (eq system.category "skill")}}selected{{/if}}>{{localize 'SCARMARK.Skill.categorySkill'}}</option>
+            <option value="combat" {{#if (eq system.category "combat")}}selected{{/if}}>{{localize 'SCARMARK.Skill.categoryCombat'}}</option>
+            <option value="esoterics" {{#if (eq system.category "esoterics")}}selected{{/if}}>{{localize 'SCARMARK.Skill.categoryEsoterics'}}</option>
+          </select>
+        </div>
+        {{#if (eq system.category "esoterics")}}
+        <div class="field skill-category">
+          <label>{{localize 'SCARMARK.Skill.esotericKind'}}</label>
+          <select name="system.esotericKind">
+            <option value="" {{#if (eq system.esotericKind "")}}selected{{/if}}>&mdash;</option>
+            <option value="arcane" {{#if (eq system.esotericKind "arcane")}}selected{{/if}}>{{localize 'SCARMARK.Skill.kindArcane'}}</option>
+            <option value="religion" {{#if (eq system.esotericKind "religion")}}selected{{/if}}>{{localize 'SCARMARK.Skill.kindReligion'}}</option>
+          </select>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+  </header>
+
+  <div class="sm-item-form">
+
+    <fieldset class="sm-box sm-skill-level">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Section.skill'}}</legend>
+      <div class="{{#if (eq system.esotericKind "religion")}}sm-row-3{{else}}sm-row-2{{/if}}">
+        {{> "systems/scarmark/templates/item/partials/level-fields.hbs"}}
+        {{#if (eq system.esotericKind "religion")}}
+        <div class="field">
+          <label>{{localize 'SCARMARK.Skill.fpFull'}}</label>
+          <input type="number" step="1" name="system.faithPoints" value="{{system.faithPoints}}" />
+        </div>
+        {{/if}}
+      </div>
+    </fieldset>
+
+    {{> "systems/scarmark/templates/item/partials/skill-attributes.hbs"}}
+
+    {{> "systems/scarmark/templates/item/partials/sunsign-bonuses.hbs"}}
+
+    {{> "systems/scarmark/templates/item/partials/notes-field.hbs" cls="note" grow=true}}
+
+    {{!-- The description of a skill is hidden unless the macro toggle-hidden-description.js has it on, like a gear item's. --}}
+    {{#if showDescription}}
+    {{> "systems/scarmark/templates/item/partials/description-field.hbs" cls="skill-description"}}
+    {{/if}}
+
+  </div>
+
+</div>

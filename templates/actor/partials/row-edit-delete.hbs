@@ -1,0 +1,5 @@
+{{!-- The edit and delete buttons at the end of an item row (context: isOwner of the sheet). --}}
+<a class="gear-edit sm-icon" data-action="editGear" title="{{localize 'SCARMARK.Skill.edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+{{#if @root.isOwner}}
+<a class="gear-delete sm-icon sm-delete" data-action="deleteGear" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+{{/if}}

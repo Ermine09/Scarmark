@@ -1,0 +1,47 @@
+{{!-- The combat panel (sheets/combat-panel.mjs). Context: inCombat - false when the panel is only there for the bleeding line; bleeding - the names of the player's characters that bleed heavily; round (0 before the start), started, preparing (not started and nobody striking by surprise), isGM, compact; steps - the GM's turn and round buttons ({action, icon, label}); acting - who may act now or null; actingName - that name, shortened to one line (the full one is in the tooltip); entries - the fighters in turn order ({id, name, img, hidden, out, own, current}); own - a player's characters ({name, current, round}); severalOwn - whether to name them; bench - GM only, the tokens that could join ({id, name}). --}}
+<div class="sm-combat-body">
+  {{#if inCombat}}
+  <div class="sm-combat-top">
+    <div class="sm-combat-round">{{#if preparing}}{{localize "SCARMARK.CombatPanel.preparing"}}{{else}}{{localize "SCARMARK.CombatPanel.round" round=round}}{{/if}}</div>
+    <button type="button" class="sm-combat-size" data-action="size" aria-label="{{#if compact}}{{localize "SCARMARK.Time.expand"}}{{else}}{{localize "SCARMARK.Time.collapse"}}{{/if}}" data-tooltip="{{#if compact}}{{localize "SCARMARK.Time.expand"}}{{else}}{{localize "SCARMARK.Time.collapse"}}{{/if}}"><i class="fa-solid {{#if compact}}fa-chevron-down{{else}}fa-chevron-up{{/if}}" aria-hidden="true"></i></button>
+  </div>
+  {{#if acting}}
+  <div class="sm-combat-turn"><span>{{localize "SCARMARK.Combat.turnNow"}}</span><span data-tooltip="{{acting.name}}">{{actingName}}</span></div>
+  {{/if}}
+  {{#each own}}
+  <div class="sm-combat-own">
+    <span>{{#if current}}{{localize "SCARMARK.Combat.yourTurn"}} {{/if}}{{#if ../severalOwn}}{{name}} - {{/if}}{{#if round}}{{localize "SCARMARK.CombatPanel.yourRound" round=round}}{{/if}}</span>
+    {{#if current}}{{#if ../started}}<button type="button" data-action="nextTurn" aria-label="{{localize "SCARMARK.CombatPanel.endTurn"}}" data-tooltip="{{localize "SCARMARK.CombatPanel.endTurn"}}"><i class="fa-solid fa-forward-step" aria-hidden="true"></i></button>{{/if}}{{/if}}
+  </div>
+  {{/each}}
+  {{#unless compact}}
+  <ol class="sm-combat-list">
+    {{#each entries}}
+    <li class="{{#if current}}current{{/if}}{{#if out}} out{{/if}}{{#if hidden}} unseen{{/if}}" data-tooltip="{{name}}"><img src="{{img}}" alt="{{name}}"></li>
+    {{/each}}
+  </ol>
+  {{/unless}}
+  {{#if isGM}}
+  <div class="sm-combat-row">
+    {{#if started}}
+    {{#each steps}}<button type="button" data-action="{{action}}" aria-label="{{localize label}}" data-tooltip="{{localize label}}"><i class="fa-solid {{icon}}" aria-hidden="true"></i></button>{{/each}}
+    {{else}}
+    <button type="button" data-action="start">{{localize "SCARMARK.CombatPanel.start"}}</button>
+    <button type="button" data-action="surprise">{{localize "SCARMARK.Combat.surprise"}}</button>
+    {{/if}}
+  </div>
+  {{#unless compact}}
+  <div class="sm-combat-row sm-combat-manage">
+    <select name="add" aria-label="{{localize "SCARMARK.Combat.join"}}">
+      <option value="">{{localize "SCARMARK.Combat.join"}}</option>
+      {{#each bench}}<option value="{{id}}">{{name}}</option>{{/each}}
+    </select>
+    <button type="button" data-action="end">{{localize "SCARMARK.CombatPanel.end"}}</button>
+  </div>
+  {{/unless}}
+  {{/if}}
+  {{/if}}
+  {{#if bleeding.length}}
+  <div class="sm-combat-bleed">{{#each bleeding}}<div>{{localize "SCARMARK.Combat.youBleed" name=this}}</div>{{/each}}</div>
+  {{/if}}
+</div>

@@ -1,0 +1,573 @@
+<!-- part: header -->
+<header class="sheet-header">
+<img class="portrait" src="icons/portrait.svg" data-action="editImage" alt="" />
+<div class="header-main">
+<div class="header-name-row">
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+</div>
+<div class="header-subtitle-row">
+<div class="header-subtitle">
+<input type="text" name="system.species" value="" placeholder="{SCARMARK.Species}" />
+</div>
+</div>
+<div class="header-vitals">
+<div class="penalties">
+<label class="stat stat-fatigue">
+<span>{SCARMARK.Fatigue}</span>
+<input type="number" step="1" min="0" name="system.resources.fatigue" value="0" />
+</label>
+<span class="stat stat-tip" data-sm-header-tip="wounds">
+<span>{SCARMARK.WL}</span> 0</span>
+<span class="stat stat-tip" data-sm-header-tip="burden">
+<span>{SCARMARK.Burden}</span> 0</span>
+<label class="stat stat-fatigue">
+<span>{SCARMARK.Nerve.stress}</span>
+<input type="number" step="1" min="0" data-resource="stress" value="0" disabled title="{SCARMARK.Nerve.gmOnly}" />
+</label>
+</div>
+<div class="penalties">
+</div>
+</div>
+</div>
+<div class="header-stats">
+<div class="condition condition--ok">
+<span>{SCARMARK.ConditionLine}</span>
+<div class="bar-track">
+<div class="bar-fill" style="width: 100%">
+</div>
+</div>
+</div>
+<div class="move">
+<span>{SCARMARK.Move}</span>
+<span class="move-value">9</span>
+</div>
+</div>
+</header>
+<!-- part: profile -->
+<div class="tab profile" data-group="primary" data-tab="profile">
+<div class="traits-row">
+<div class="traits-column">
+<div class="traits-header">
+<h3>{SCARMARK.Trait.physical}</h3>
+</div>
+<ol class="traits-list">
+</ol>
+</div>
+<div class="traits-column">
+<div class="traits-header">
+<h3>{SCARMARK.Trait.psyche}</h3>
+</div>
+<ol class="traits-list">
+</ol>
+</div>
+</div>
+<hr class="section-divider" />
+<div class="special-abilities">
+<h3>{SCARMARK.SpecialAbilities}</h3>
+<prose-mirror name="system.specialAbilities" value="">
+</prose-mirror>
+</div>
+</div>
+<!-- part: skills -->
+<div class="tab skills" data-group="primary" data-tab="skills">
+<div class="attribute-grid">
+<div class="attribute-cards">
+<div class="attribute-row">
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.str}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.str.base" value="10" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="str" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.sta}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.sta.base" value="11" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="sta" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.dex}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.dex.base" value="12" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="dex" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.agl}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.agl.base" value="13" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="agl" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.wil}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.wil.base" value="14" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="wil" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+</div>
+<div class="attribute-row">
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.per}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.per.base" value="15" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="per" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.int}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.int.base" value="16" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="int" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+<div class="attribute-card">
+<label class="attribute-label">{SCARMARK.Attribute.spi}</label>
+<div class="attribute-effective">0</div>
+<div class="attribute-footer">
+<input class="attribute-base" type="number" name="system.attributes.spi.base" value="17" />
+<a class="attribute-roll" data-action="rollAttribute" data-attribute="spi" title="{SCARMARK.D100Test}">
+<i class="fa-solid fa-dice-d20">
+</i>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr class="section-divider" />
+<div class="skills-category" data-layout-key="SCARMARK.Skills.skill">
+<div class="skills-category-header">
+<span class="col-title">{SCARMARK.Skills.skill}</span>
+<span class="col-sb">{SCARMARK.Skills.sb}</span>
+<span class="col-ml">{SCARMARK.Skills.ml}</span>
+<span class="col-eml">{SCARMARK.Skills.eml}</span>
+<span class="col-notes">{SCARMARK.Skills.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="skills-list">
+</ol>
+</div>
+</div>
+<!-- part: esoterics -->
+<div class="tab esoterics" data-group="primary" data-tab="esoterics">
+<div class="esoteric-section" data-layout-key="sorcery">
+<div class="esoteric-section-title">
+<span>{SCARMARK.Esoterics.sorcery}</span>
+</div>
+<div class="skills-category" data-layout-key="SCARMARK.Combat.name">
+<div class="skills-category-header">
+<span class="col-title">{SCARMARK.Combat.name}</span>
+<span class="col-sb">{SCARMARK.Skills.sb}</span>
+<span class="col-ml">{SCARMARK.Skills.ml}</span>
+<span class="col-eml">{SCARMARK.Skills.eml}</span>
+<span class="col-notes">{SCARMARK.Skills.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="skills-list">
+</ol>
+</div>
+</div>
+<div class="esoteric-section" data-layout-key="faithAndInvocations">
+<div class="esoteric-section-title">
+<span>{SCARMARK.Esoterics.faithAndInvocations}</span>
+</div>
+<div class="skills-category" data-layout-key="SCARMARK.Skills.esoterics">
+<div class="skills-category-header">
+<span class="col-title">{SCARMARK.Skills.esoterics}</span>
+<span class="col-sb">{SCARMARK.Skills.sb}</span>
+<span class="col-ml">{SCARMARK.Skills.ml}</span>
+<span class="col-eml">{SCARMARK.Skills.eml}</span>
+<span class="col-notes">{SCARMARK.Skills.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="skills-list">
+</ol>
+</div>
+<div class="esoteric-section esoteric-sub" data-layout-key="SCARMARK.Esoterics.religiousInvocations">
+<div class="esoteric-section-title">
+<span>{SCARMARK.Esoterics.religiousInvocations}</span>
+</div>
+<div class="gear-section gear-section--invocation" data-layout-key="gear-section--invocation">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Combat.name}</span>
+<span class="col-num">{SCARMARK.Invocation.religion}</span>
+<span class="col-num">{SCARMARK.Esoterics.circle}</span>
+<span class="col-num">{SCARMARK.Skill.esl}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</div>
+</div>
+<div class="esoteric-section" data-layout-key="SCARMARK.Esoterics.psionicTalents">
+<div class="esoteric-section-title">
+<span>{SCARMARK.Esoterics.psionicTalents}</span>
+</div>
+<div class="gear-section gear-section--psionic" data-layout-key="gear-section--psionic">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Combat.name}</span>
+<span class="col-num">{SCARMARK.Skill.sb}</span>
+<span class="col-num">{SCARMARK.Skill.sl}</span>
+<span class="col-num">{SCARMARK.Skill.esl}</span>
+<span class="col-num">{SCARMARK.Combat.fatigue}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</div>
+</div>
+<!-- part: combat -->
+<div class="tab combat" data-group="primary" data-tab="combat">
+<fieldset class="combat-section">
+<legend class="sm-box-title">{SCARMARK.Combat.tests}</legend>
+<div class="combat-rolls-row">
+<a class="combat-roll" data-action="rollInjury">
+<i class="fa-solid fa-dice-d20">
+</i> {SCARMARK.Combat.injury}</a>
+<a class="combat-roll" data-action="rollShock">
+<i class="fa-solid fa-dice-d20">
+</i> {SCARMARK.Combat.shock}</a>
+<a class="combat-roll" data-action="rollStumble">
+<i class="fa-solid fa-dice-d20">
+</i> {SCARMARK.Combat.stumble}</a>
+<a class="combat-roll" data-action="rollFumble">
+<i class="fa-solid fa-dice-d20">
+</i> {SCARMARK.Combat.fumble}</a>
+<a class="combat-roll" data-action="rollDamage">
+<i class="fa-solid fa-dice-d20">
+</i> {SCARMARK.Combat.damage}</a>
+</div>
+</fieldset>
+<fieldset class="combat-section" data-layout-key="SCARMARK.Combat.meleeWeapons">
+<legend class="sm-box-title">{SCARMARK.Combat.meleeWeapons}</legend>
+<div class="gear-section gear-section--melee" data-layout-key="gear-section--melee">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Combat.name}</span>
+<span class="col-num">{SCARMARK.Combat.wq}</span>
+<span class="col-num">{SCARMARK.Combat.ad}</span>
+<span class="col-num">{SCARMARK.Combat.spec}</span>
+<span class="col-num fold-2">B</span>
+<span class="col-num fold-2">E</span>
+<span class="col-num fold-2">P</span>
+<span class="col-num fold-2">F</span>
+<span class="col-num">{SCARMARK.Combat.asl}</span>
+<span class="col-num">{SCARMARK.Combat.dsl}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</fieldset>
+<fieldset class="combat-section" data-layout-key="SCARMARK.Combat.missileWeapons">
+<legend class="sm-box-title">{SCARMARK.Combat.missileWeapons}</legend>
+<div class="gear-section gear-section--missile" data-layout-key="gear-section--missile">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Combat.name}</span>
+<span class="col-num">{SCARMARK.Combat.skill}</span>
+<span class="col-num">{SCARMARK.Combat.spec}</span>
+<span class="col-num fold-2">{SCARMARK.Missile.short}</span>
+<span class="col-num fold-2">{SCARMARK.Missile.medium}</span>
+<span class="col-num fold-2">{SCARMARK.Missile.long}</span>
+<span class="col-num fold-2">{SCARMARK.Missile.extreme}</span>
+<span class="col-num">{SCARMARK.Combat.asl}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</fieldset>
+<div class="gear-section gear-section--injury" data-layout-key="gear-section--injury">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Combat.injuries}</span>
+<span class="col-num">{SCARMARK.Injury.kind}</span>
+<span class="col-num">{SCARMARK.Combat.wl}</span>
+<span class="col-num" title="{SCARMARK.Injury.healDaysHint}">{SCARMARK.Injury.healDaysShort}</span>
+<span class="col-num" data-tooltip="{SCARMARK.Injury.heavyBleeding}" aria-label="{SCARMARK.Injury.heavyBleeding}">
+<i class="fa-solid fa-droplet">
+</i>
+</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="skills-category" data-layout-key="SCARMARK.Skills.combat">
+<div class="skills-category-header">
+<span class="col-title">{SCARMARK.Skills.combat}</span>
+<span class="col-sb">{SCARMARK.Skills.sb}</span>
+<span class="col-ml">{SCARMARK.Skills.ml}</span>
+<span class="col-eml">{SCARMARK.Skills.eml}</span>
+<span class="col-notes">{SCARMARK.Skills.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="skills-list">
+</ol>
+</div>
+</div>
+<!-- part: armor -->
+<div class="tab armor" data-group="primary" data-tab="armor">
+<fieldset class="combat-section armor-locations" data-layout-key="SCARMARK.ArmorTab.locations">
+<legend class="sm-box-title">{SCARMARK.ArmorTab.locations}</legend>
+<p class="armor-empty">{SCARMARK.None}</p>
+</fieldset>
+<fieldset class="combat-section" data-layout-key="SCARMARK.ArmorTab.list">
+<legend class="sm-box-title">{SCARMARK.ArmorTab.list}</legend>
+<div class="gear-section gear-section--armor-list" data-layout-key="gear-section--armor-list">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Combat.name}</span>
+<span class="col-num">B</span>
+<span class="col-num">E</span>
+<span class="col-num">P</span>
+<span class="col-num">F</span>
+<span class="col-num fold-3" title="{SCARMARK.ArmorTab.durabilityAverageHint}">{SCARMARK.Combat.wq}</span>
+<span class="col-num fold-2">{SCARMARK.Weight}</span>
+<span class="col-places">{SCARMARK.ArmorTab.places}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</fieldset>
+</div>
+<!-- part: gear -->
+<div class="tab gear" data-group="primary" data-tab="gear">
+<table class="gear-summary-table">
+<thead>
+<tr>
+<th>
+</th>
+<th>{SCARMARK.Gear.weapon}</th>
+<th>{SCARMARK.Gear.missile}</th>
+<th>{SCARMARK.Gear.armor}</th>
+<th>{SCARMARK.Gear.miscGear}</th>
+<th>{SCARMARK.Gear.total}</th>
+<th class="body-weight-cell">{SCARMARK.Gear.bodyWeight}</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="row-label">{SCARMARK.Gear.weight}</td>
+<td>1.5</td>
+<td>0.5</td>
+<td>8.1</td>
+<td>2.1</td>
+<td class="total-cell">0</td>
+<td class="body-weight-cell">
+<input type="number" step="0.5" min="0" name="system.weightOverride" value="" placeholder="" title="{SCARMARK.Gear.bodyWeightHint}" />
+</td>
+</tr>
+</tbody>
+</table>
+<div class="gear-on-person-header">
+<span class="on-person-label">{SCARMARK.Gear.onPerson}</span>
+<div class="gear-filter">
+<i class="fa-solid fa-magnifying-glass">
+</i>
+<input type="text" data-gear-filter placeholder="{SCARMARK.Gear.filterPlaceholder}" />
+<div class="gear-search-results" data-gear-results hidden>
+</div>
+</div>
+</div>
+<div class="gear-section gear-section--formula" data-layout-section="formulas">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryFormulas}</span>
+<span class="col-kind">{SCARMARK.Workbench.colKind}</span>
+<span class="col-notes">{SCARMARK.Workbench.colIngredients}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section" data-layout-section="containers" data-sm-new-cont data-sm-primary-cont>
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryContainers}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight">{SCARMARK.Weight}</span>
+<span class="col-capacity">{SCARMARK.Gear.capacity}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.Container.noStored}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--charges" data-layout-section="gear">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryGear}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--charges" data-layout-section="consumables">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryConsumables}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--weapon" data-layout-section="weapons">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryWeapons}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-wq fold-3">{SCARMARK.Gear.wq}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold" data-layout-section="missiles">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryMissiles}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--armor" data-layout-section="armor">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryArmor}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-aq fold-3">{SCARMARK.Gear.aq}</span>
+<span class="col-layer fold-3">{SCARMARK.Gear.layer}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+<div class="gear-section gear-section--fold gear-section--charges" data-layout-section="runes">
+<div class="gear-section-header">
+<span class="col-name">{SCARMARK.Gear.categoryRunes}</span>
+<span class="col-qty">{SCARMARK.Quantity}</span>
+<span class="col-weight fold-2">{SCARMARK.Weight}</span>
+<span class="col-notes">{SCARMARK.Trait.notes}</span>
+<span class="col-charges fold-3">{SCARMARK.Artifact.class}</span>
+<span class="col-actions">
+</span>
+</div>
+<ol class="gear-list">
+<li class="gear-empty">{SCARMARK.None}</li>
+</ol>
+</div>
+</div>
+<!-- part: containers -->
+<div class="tab containers" data-group="primary" data-tab="containers">
+<div class="gear-section-header container-tab-header">
+<span class="col-name">{SCARMARK.Gear.categoryContainers}</span>
+<span class="col-actions">
+</span>
+</div>
+<div class="gear-empty">{SCARMARK.Gear.notBuiltYet}</div>
+</div>
+<!-- part: effects -->
+<div class="tab effects" data-group="primary" data-tab="effects">
+<div class="effects-header">
+<span class="effects-title">{SCARMARK.Tabs.effects}</span>
+</div>
+<div class="effects-category" data-layout-key="passive">
+<h3>{SCARMARK.Effect.category.passive}</h3>
+<ol class="effects-list">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+<div class="effects-category" data-layout-key="temporary">
+<h3>{SCARMARK.Effect.category.temporary}</h3>
+<ol class="effects-list">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+<div class="effects-category" data-layout-key="inactive">
+<h3>{SCARMARK.Effect.category.inactive}</h3>
+<ol class="effects-list">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+</div>
+<!-- part: patrol -->
+<div class="tab patrol" data-group="primary" data-tab="patrol">
+</div>

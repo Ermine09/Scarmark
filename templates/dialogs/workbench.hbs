@@ -1,0 +1,159 @@
+{{!-- The workbench window (sheets/workbench.mjs), built from the parts of the Gear tab (gear-section, gear-entry, col-*). Craft tabs (count - the sets to make, maxCount; always shown, empty until a formula is picked): formulas - the formulas of the tab by kind ({label, rows: [{uuid, name, selected, lockNote}]}); help - the picked formula ({only, title, rows: [{text, lead, sources: [{id, type, name, gives}], covered}]}) or nothing; table - its workbench table ({ready, slots: [{text, tool, covered, items: [{id, name, amount}], options: [{id, name}]}], rolls, skills, modifier, lockNote, locked}). Own tab: bench ({id, idsText, name, img, tagsText, put, max, measured, tip}: stacks of the same properties are one line), addOptions (inventory items to add), extras ({index, text, quantity}), tools ({id, name}), toolOptions, libraryNames, skills, form. Both: elementBoxes ({key, label, checked}). --}}
+<div class="wb-body">
+
+  <nav class="sheet-tabs tabs wb-tabs" aria-label="{{localize 'SCARMARK.Workbench.menu'}}">
+    {{#each tabs}}
+    <a class="item{{#if active}} active{{/if}}" data-action="benchTab" data-tab="{{id}}">{{localize label}}</a>
+    {{/each}}
+    {{#if isOwn}}<i class="fa-solid fa-circle-info wb-howto" data-tooltip="{{localize 'SCARMARK.Workbench.howToOwn'}}" aria-label="{{localize 'SCARMARK.Workbench.howToOwn'}}"></i>{{else}}<i class="fa-solid fa-circle-info wb-howto" data-tooltip="{{localize 'SCARMARK.Workbench.howTo'}}" aria-label="{{localize 'SCARMARK.Workbench.howTo'}}"></i>{{/if}}
+  </nav>
+
+  {{#unless isOwn}}
+
+  {{#if formulas.length}}
+  <div class="wb-pick">
+  <label class="wb-pick-formula">{{localize 'SCARMARK.Workbench.formula'}}
+    <select name="formula">
+      <option value="">-</option>
+      {{#each formulas}}
+      <optgroup label="{{localize label}}">
+        {{#each rows}}<option value="{{uuid}}"{{#if selected}} selected{{/if}}>{{name}}{{#if lockNote}} ({{lockNote}}){{/if}}</option>{{/each}}
+      </optgroup>
+      {{/each}}
+    </select>
+  </label>
+  <span class="wb-count shop-stepper" title="{{localize 'SCARMARK.Workbench.count'}}">
+    <a class="sm-step" data-action="countStep" data-step="-1" title="-1"><i class="fa-solid fa-minus"></i></a>
+    <input type="number" name="craftCount" min="1" max="{{maxCount}}" step="1" value="{{count}}" aria-label="{{localize 'SCARMARK.Workbench.count'}}" />
+    <a class="sm-step" data-action="countStep" data-step="1" title="+1"><i class="fa-solid fa-plus"></i></a>
+  </span>
+  </div>
+  {{else}}
+  <p class="gear-empty">{{localize 'SCARMARK.Workbench.noFormulas'}}</p>
+  {{/if}}
+
+  <div class="gear-section wb-help">
+    <div class="gear-section-header">
+      <span class="col-name">{{localize 'SCARMARK.Workbench.needs'}}</span>
+      <span class="col-notes">{{localize 'SCARMARK.Workbench.youHave'}}</span>
+    </div>
+    <ol class="gear-list">
+      {{#each help.rows}}
+      <li class="gear-entry{{#unless covered}} wb-short{{/unless}}">
+        <span class="col-name" title="{{text}}">{{text}}</span>
+        <span class="col-notes" title="{{lead}}">{{lead}}{{#each sources}} <button type="button" data-action="breakItem" data-id="{{id}}" data-way="{{type}}" title="{{localize 'SCARMARK.Workbench.helpBreak'}}: {{gives}}"><i class="fa-solid fa-hammer"></i> {{name}}</button>{{/each}}</span>
+      </li>
+      {{else}}
+      <li class="gear-empty">{{localize 'SCARMARK.Workbench.pickFirst'}}</li>
+      {{/each}}
+      {{#if help.only}}<li class="gear-entry wb-short wb-only"><span class="col-name">{{help.only}}</span></li>{{/if}}
+    </ol>
+  </div>
+
+  <div class="gear-section wb-bench" data-bench-drop>
+    <div class="gear-section-header">
+      <span class="col-name">{{localize 'SCARMARK.Workbench.bench'}}</span>
+      <span class="col-notes"></span>
+    </div>
+    <ol class="gear-list">
+      {{#each table.slots}}
+      <li class="gear-entry wb-slot{{#unless covered}} wb-empty{{/unless}}">
+        <span class="col-name" title="{{text}}">{{#if tool}}<i class="fa-solid fa-screwdriver-wrench"></i> {{/if}}{{text}}</span>
+        <span class="col-notes">
+          {{#each items}}<span class="wb-chip sm-chip" title="{{amount}} {{name}}"><span class="wb-chip-text">{{amount}} {{name}}</span> <a class="sm-chip-remove" data-action="removeUnit" data-id="{{id}}" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-xmark"></i></a></span>{{/each}}
+          {{#if options.length}}<select data-add-item><option value="">+</option>{{#each options}}<option value="{{id}}">{{name}}</option>{{/each}}</select>{{/if}}
+        </span>
+      </li>
+      {{else}}
+      <li class="gear-empty">{{localize 'SCARMARK.Workbench.pickFirst'}}</li>
+      {{/each}}
+      <li class="gear-entry wb-slot{{#unless table.rolls}} wb-empty{{/unless}}">
+        <span class="col-name">{{localize 'SCARMARK.Workbench.skill'}}</span>
+        <span class="col-notes">
+          <select name="craftSkillId"{{#unless table.rolls}} disabled{{/unless}}>{{#each table.skills}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}</select>
+          <label class="sm-inline-field">{{localize 'SCARMARK.Workbench.modifier'}} <input type="number" name="craftModifier" value="{{table.modifier}}" step="1"{{#unless table.rolls}} disabled{{/unless}} /></label>
+          {{#if table.lockNote}}<span class="wb-lock">{{table.lockNote}}</span>{{/if}}
+        </span>
+      </li>
+    </ol>
+  </div>
+
+  {{else}}
+
+  <div class="gear-section wb-bench" data-bench-drop>
+    <div class="gear-section-header">
+      <span class="col-name">{{localize 'SCARMARK.Workbench.bench'}}</span>
+      <span class="col-qty">{{localize 'SCARMARK.Workbench.colUnits'}}</span>
+      <span class="col-notes">{{localize 'SCARMARK.Workbench.colTags'}}</span>
+      <span class="col-actions"></span>
+    </div>
+    <ol class="gear-list">
+      {{#each bench}}
+      <li class="gear-entry" title="{{tip}}">
+        <span class="col-name"><img class="gear-icon" src="{{img}}" alt="" /><span class="name-text">{{name}}</span></span>
+        <span class="col-qty"><input type="number" data-bench-units="{{id}}" value="{{put}}" min="{{#if measured}}0.001{{else}}1{{/if}}" max="{{max}}" step="{{#if measured}}0.01{{else}}1{{/if}}" /> / {{max}}{{#if measured}} kg{{/if}}</span>
+        <span class="col-notes">{{tagsText}}</span>
+        <span class="col-actions"><a class="gear-delete sm-icon sm-delete" data-action="removeItem" data-ids="{{idsText}}" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a></span>
+      </li>
+      {{else}}
+      <li class="gear-empty wb-drop-hint">{{localize 'SCARMARK.Workbench.dropHere'}}</li>
+      {{/each}}
+    </ol>
+    <ol class="gear-list wb-more">
+      {{#each extras}}
+      <li class="gear-entry">
+        <span class="col-name">{{text}}</span>
+        <span class="col-qty">{{quantity}}x</span>
+        <span class="col-notes"></span>
+        <span class="col-actions"><a class="gear-delete sm-icon sm-delete" data-action="removeExtra" data-index="{{index}}" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a></span>
+      </li>
+      {{/each}}
+      {{#each tools}}
+      <li class="gear-entry">
+        <span class="col-name"><i class="fa-solid fa-screwdriver-wrench"></i> {{name}}</span>
+        <span class="col-qty"></span>
+        <span class="col-notes">{{localize 'SCARMARK.Workbench.tool'}}</span>
+        <span class="col-actions"><a class="gear-delete sm-icon sm-delete" data-action="removeTool" data-id="{{id}}" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a></span>
+      </li>
+      {{/each}}
+    </ol>
+    <div class="wb-add-row">
+      {{#if addOptions.length}}<select data-add-item><option value="">+ {{localize 'SCARMARK.Workbench.addItem'}}</option>{{#each addOptions}}<option value="{{id}}">{{name}}</option>{{/each}}</select>{{/if}}
+      {{#if toolOptions.length}}<select data-add-tool><option value="">+ {{localize 'SCARMARK.Workbench.tool'}}</option>{{#each toolOptions}}<option value="{{id}}">{{name}}</option>{{/each}}</select>{{/if}}
+    </div>
+    <div class="wb-add-row">
+      <input type="text" name="extraText" placeholder="{{localize 'SCARMARK.Workbench.extraPlaceholder'}}" />
+      <input type="number" name="extraQuantity" value="1" min="1" step="1" />
+      <button type="button" data-action="addExtra"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</button>
+    </div>
+  </div>
+
+  {{/unless}}
+
+  <div class="wb-elements">
+    <span class="wb-elements-label">{{localize 'SCARMARK.Workbench.elements'}} <i class="fa-solid fa-circle-info" data-tooltip="{{localize 'SCARMARK.Workbench.elementsHint'}}" aria-label="{{localize 'SCARMARK.Workbench.elementsHint'}}"></i></span>
+    {{#each elementBoxes}}
+    <label class="checkbox-label"><input type="checkbox" data-element="{{key}}"{{#if checked}} checked{{/if}} /> {{localize label}}</label>
+    {{/each}}
+    {{#unless isOwn}}
+    <button type="button" class="wb-craft" data-action="craft"{{#unless table.ready}} disabled{{/unless}}><i class="fa-solid fa-hammer"></i> {{localize 'SCARMARK.Workbench.craft'}}</button>
+    {{/unless}}
+  </div>
+
+  {{#if isOwn}}
+  <div class="wb-request">
+    <label class="wb-name-field">{{localize 'SCARMARK.Workbench.itemName'}} <input type="text" name="itemName" list="wb-library-names" value="{{form.itemName}}" placeholder="{{localize 'SCARMARK.Workbench.itemNamePlaceholder'}}" /></label>
+    <datalist id="wb-library-names">{{#each libraryNames}}<option value="{{this}}"></option>{{/each}}</datalist>
+    <textarea name="message" rows="3" placeholder="{{localize 'SCARMARK.Workbench.messagePlaceholder'}}">{{form.message}}</textarea>
+    <div class="wb-request-row">
+      <label class="checkbox-label"><input type="checkbox" name="roll" {{#if form.roll}}checked{{/if}} /> {{localize 'SCARMARK.Workbench.rollIt'}}</label>
+      <select name="skillId">
+        {{#each skills}}<option value="{{id}}"{{#if selected}} selected{{/if}}>{{name}}</option>{{/each}}
+      </select>
+      <label class="sm-inline-field">{{localize 'SCARMARK.Workbench.modifier'}} <input type="number" name="modifier" value="{{form.modifier}}" step="1" /></label>
+      <button type="button" data-action="send"><i class="fa-solid fa-paper-plane"></i> {{localize 'SCARMARK.Workbench.send'}}</button>
+    </div>
+  </div>
+  {{/if}}
+
+</div>

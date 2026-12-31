@@ -1,0 +1,252 @@
+/* The board of a challenge question (helpers/challenge-dialogs.mjs showBoard): tiles in titled groups, a click answers. The buttons of the dialog are hidden: the tiles are the buttons. */
+.sm-board-dialog .form-footer {
+  display: none;
+}
+
+.sm-board-dialog .sm-board {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-md, 8px);
+}
+
+.sm-board-dialog .sm-board-group h4 {
+  margin: 0 0 4px;
+  }
+
+.sm-board-dialog .sm-board-cells {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+  gap: 6px;
+}
+
+.sm-board-dialog .sm-board-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 4.2em;
+  padding: 6px;
+  width: auto;
+  background: var(--sm-surface, rgba(0, 0, 0, 0.05));
+  border: 1px solid var(--sm-border, #888);
+  border-radius: var(--sm-radius, 4px);
+  color: var(--sm-text, inherit);
+  cursor: pointer;
+  line-height: 1.2;
+}
+
+.sm-board-dialog .sm-board-cell:hover {
+  background: color-mix(in srgb, var(--sm-accent, #8a2a2a) 18%, transparent);
+  border-color: var(--sm-accent, #8a2a2a);
+}
+
+.sm-board-dialog .sm-board-dice {
+  font-size: 2em;
+  line-height: 1;
+}
+
+.sm-board-dialog .sm-board-main {
+  font-weight: bold;
+  text-align: center;
+}
+
+.sm-board-dialog .sm-board-note {
+  color: var(--sm-accent, #8a2a2a);
+  font-weight: bold;
+}
+
+/* The betting question (helpers/challenge-dialogs.mjs showStakes), dressed like the boxes of the item sheet: a framed box for each thing to stake on (css/base/sheet.css "Fieldset boxes"), muted small notes, surface fields, an accent rule above the totals. */
+/* The button that leaves the game (a question's last choice, "Přestat hrát" of the stakes) stands at the far left of the row, apart from the others, so that it is not pressed by habit. The order of the buttons in the page, and so the keyboard, stays as it is. */
+.sm-challenge-dialog button[data-action="leave"],
+.sm-challenge-dialog button[data-action="quit"] {
+  order: -1;
+  margin-right: var(--sm-gap-lg, 12px);
+}
+
+/* Every dialog of a challenge (invitation, questions, board, stakes) shares this look, so a game does not change style from one question to the next. */
+.sm-challenge-dialog .window-content {
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--sm-bg);
+  color: var(--sm-text);
+  font-family: var(--sm-font-body);
+}
+
+.sm-stakes-dialog .sm-stakes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sm-gap-lg, 12px);
+}
+
+.sm-stakes-dialog .sm-stake {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px 8px 6px;
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  text-align: center;
+}
+
+
+.sm-stakes-dialog .sm-stake-note {
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-xs, 0.8em);
+  line-height: 1.15;
+}
+
+.sm-stakes-dialog .sm-stake-ask,
+.sm-stakes-dialog .sm-stake-win {
+  font-size: var(--sm-fs-sm, 0.85em);
+  font-weight: 700;
+}
+
+.sm-stakes-dialog .sm-stake-win {
+  margin-top: auto;
+  padding-top: 2px;
+  border-top: 1px solid var(--sm-border-subtle);
+  color: var(--sm-text-muted);
+}
+
+.sm-stakes-dialog .sm-stake-win output {
+  color: var(--sm-gold);
+  font-weight: 700;
+}
+
+.sm-stakes-dialog .sm-stake-totals {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sm-gap-lg, 12px);
+  margin-top: 2px;
+  padding-top: 3px;
+  border-top: var(--sm-rule-accent);
+  font-weight: 700;
+}
+
+.sm-stakes-dialog .sm-stake-totals output {
+  color: var(--sm-gold);
+}
+
+.sm-stakes-dialog .sm-stake-purse,
+.sm-stakes-dialog .sm-stake-bet {
+  margin: 0;
+  font-size: var(--sm-fs-sm, 0.85em);
+  color: var(--sm-text-muted);
+}
+
+/* The coins: a column for each kind, its name above and the counter below (+ on top, the number, - under it). Also the bet of the game in the challenger's opponents dialog (helpers/challenges.mjs chooseOpponents): a head and a number box for each coin. */
+.scarmark .sm-coin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px 4px;
+  align-items: center;
+  justify-items: center;
+}
+
+.scarmark .sm-coin-grid input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--sm-pad-field, 3px 6px);
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  text-align: center;
+}
+
+.scarmark .sm-coin-head {
+  font-size: var(--sm-fs-xs, 0.8em);
+  font-weight: 700;
+  color: var(--sm-text-muted);
+}
+
+.sm-stakes-dialog .sm-coin-ctl {
+  display: flex;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+}
+
+.sm-stakes-dialog .sm-coin-ctl output {
+  flex: 1;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  text-align: center;
+  font-weight: 700;
+}
+
+.sm-stakes-dialog .sm-coin-ctl button {
+  flex: 0 0 1.6em;
+  width: 1.6em;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text);
+}
+
+.sm-stakes-dialog .sm-coin-ctl button[data-coin="1"] {
+  order: 2;
+}
+
+.sm-stakes-dialog .sm-coin-ctl button:hover:not(:disabled) {
+  background: var(--sm-surface-hover);
+}
+
+.sm-stakes-dialog .sm-coin-ctl button:disabled {
+  opacity: 0.4;
+}
+
+/* The staked items as small chips, the add button. */
+.sm-stakes-dialog .sm-stake-items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sm-stakes-dialog .sm-chip {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 6px;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  font-size: var(--sm-fs-xs, 0.8em);
+}
+
+.sm-stakes-dialog .sm-chip a {
+  cursor: pointer;
+  color: var(--sm-danger);
+}
+
+.sm-stakes-dialog .sm-stake-add {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 1px 0;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text);
+  font-size: var(--sm-fs-xs, 0.8em);
+}
+
+.sm-stakes-dialog .sm-stake-add:hover {
+  background: var(--sm-surface-hover);
+}
+
+/* hidden must win over the display of the grid and the button; the attribute in the selector does it. */
+.sm-stakes-dialog :is(.sm-coin-grid, .sm-stake-ask, .sm-stake-add)[hidden] {
+  display: none;
+}

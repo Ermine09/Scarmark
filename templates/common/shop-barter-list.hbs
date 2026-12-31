@@ -1,0 +1,17 @@
+{{!-- One list of the barter tab of the shop window. Parameters (hash): title - lang key of the heading; rows - the goods; emptyKey - lang key shown when there are none. --}}
+<section>
+<h3 class="shop-barter-title">{{localize title}}</h3>
+<ul class="gear-list shop-list shop-barter-list">
+  {{#each rows}}
+  <li class="gear-entry shop-row" data-row="{{key}}">
+    <img class="gear-icon" src="{{img}}" alt="" />
+    <span class="col-name name-text shop-name" data-sm-tip="{{tip}}">{{name}}</span>
+    <span class="col-qty shop-stock" title="{{localize stockTitle}}">{{stock}}</span>
+    <span class="shop-price">{{priceText}}</span>
+    {{> "systems/scarmark/templates/common/shop-stepper.hbs"}}
+  </li>
+  {{else}}
+  <li class="shop-empty">{{localize emptyKey}}</li>
+  {{/each}}
+</ul>
+</section>

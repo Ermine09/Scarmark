@@ -1,0 +1,315 @@
+/* The small forms of the parts of an actor sheet. The sheet watches its window (sheets/adaptive-view.mjs): when a part stops fitting it puts that part's class on its root, and takes it off when there is room again; the setting "Sheet view" can put them all on (mobile) or none (computer). A sheet without any of the classes is the computer's and none of this applies. The classes:
+     sm-fit-header         the stats under the name
+     sm-fit-tab-icons      the icons of the tabs instead of their names (a tab without an icon keeps its name)
+     sm-fit-tabs           a menu button instead of the tabs (only when the icons do not fit in one row either)
+     sm-fit-traits         the physical traits above the psyche ones
+     sm-fit-skills-notes   skill lists without the Notes; sm-fit-skills-cols also without the numbers (the name and the ESL)
+     sm-fit-fold-1         every list of rows (gear, containers, weapons, missiles, wounds, invocations, psionic talents, armor) without the Notes (the armor list without Kryje)
+     sm-fit-fold-2         and without the second group (the impact columns B E P F of the weapons, the reaches of the missiles, the weight of the armor and the gear)
+     sm-fit-fold-3         and without the third (the durability of the armor, the class and the layer of the gear), with the tooltip on hover
+     sm-fit-armor          the figure only; the table of the tapped location under it
+   This file loads after the css of the tabs and wins by order (the selectors repeat theirs with the class in front). */
+
+/* ---------- The header: the portrait small, the stats under the name ---------- */
+.scarmark.sm-fit-header .sheet-header {
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.scarmark.sm-fit-header .sheet-header .portrait {
+  width: 64px;
+  height: 64px;
+}
+
+.scarmark.sm-fit-header .sheet-header > .header-stats {
+  grid-column: 1 / -1;
+  grid-row: 5;
+  min-width: 0;
+}
+
+.scarmark.sm-fit-header .header-main .name-input {
+  font-size: 1.5rem;
+}
+
+.scarmark.sm-fit-header .header-vitals {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-self: center;
+}
+
+
+
+.scarmark.sm-fit-header .header-stats,
+.scarmark.sm-fit-header .header-stats > * {
+  text-align: center;
+  justify-content: center;
+}
+
+/* The nature and the gender stand on a line of their own under the portrait, the name and the species: the block of the name gives its rows to the grid of the header. */
+.scarmark.sm-fit-header .header-main {
+  display: contents;
+}
+
+.scarmark.sm-fit-header .sheet-header .portrait {
+  grid-row: 1 / span 2;
+}
+
+.scarmark.sm-fit-header .header-name-row {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.scarmark.sm-fit-header .header-subtitle-row {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.scarmark.sm-fit-header .header-nature {
+  grid-column: 1 / -1;
+  grid-row: 3;
+}
+
+.scarmark.sm-fit-header .header-nature select {
+  flex: 1 1 0;
+  max-width: none;
+}
+
+/* ---------- The tabs: icons instead of the names, then a menu ---------- */
+.scarmark.sm-fit-tab-icons:not(.sm-fit-tabs) nav.tabs [data-action="tab"] > i {
+  display: inline-block;
+  font-size: 1.1em;
+}
+
+.scarmark.sm-fit-tab-icons:not(.sm-fit-tabs) nav.tabs [data-action="tab"]:has(> i) > span {
+  display: none;
+}
+
+.scarmark.sm-fit-tab-icons:not(.sm-fit-tabs) nav.tabs [data-action="tab"]:has(> i) {
+  padding: 4px 8px;
+  text-align: center;
+}
+
+
+/* While the tabs are measured: one row that does not shrink them, so the width they need is the width they take. */
+.scarmark nav.tabs.sm-measuring {
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+.scarmark nav.tabs.sm-measuring > * {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.scarmark.sm-fit-tabs nav.tabs {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+}
+
+.scarmark.sm-fit-tabs nav.tabs .tab-menu-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  width: auto;
+  margin: 0 0 4px;
+  padding: 6px 12px;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text-strong);
+  font-family: var(--sm-font-heading);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scarmark.sm-fit-tabs nav.tabs .tab-menu-toggle:hover {
+  background: var(--sm-surface-hover);
+}
+
+/* Whatever the tabs are (links or buttons, in the navigation or in a wrapper) they are hidden until the menu is open; !important, so no rule of the core or of an old Firefox's way of putting flex items on a line brings them back. */
+.scarmark.sm-fit-tabs nav.tabs > :not(.tab-menu-toggle) {
+  display: none !important;
+}
+
+.scarmark.sm-fit-tabs nav.tabs.open > :not(.tab-menu-toggle) {
+  display: block !important;
+}
+
+.scarmark.sm-fit-tabs nav.tabs.open [data-action="tab"],
+.scarmark.sm-fit-tabs nav.tabs.open > a {
+  display: block;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--sm-border-subtle);
+  background: var(--sm-surface);
+}
+
+.scarmark.sm-fit-tabs nav.tabs.open [data-action="tab"].active,
+.scarmark.sm-fit-tabs nav.tabs.open > a.active {
+  border-left: 3px solid var(--sm-accent);
+}
+
+/* ---------- Profile: the physical traits above the psyche ones ---------- */
+.scarmark.sm-fit-traits .traits-row {
+  flex-direction: column;
+}
+
+/* ---------- Skills, Combat, Esoterics: without the Notes, then the name and the ESL ---------- */
+.scarmark.sm-fit-skills-notes .skills-category-header,
+.scarmark.sm-fit-skills-notes .skill-entry {
+  grid-template-columns: minmax(0, 1fr) 44px 44px 44px calc(56px + var(--sm-skill-indent));
+}
+
+.scarmark:is(.sm-fit-skills-notes, .sm-fit-skills-cols) :is(.skills-category-header, .skill-entry) .col-notes {
+  display: none;
+}
+
+.scarmark.sm-fit-skills-cols .skills-category {
+  --sm-skill-indent: 8px;
+}
+
+.scarmark.sm-fit-skills-cols .skills-category-header,
+.scarmark.sm-fit-skills-cols .skill-entry {
+  grid-template-columns: minmax(0, 1fr) 48px max-content;
+}
+
+.scarmark.sm-fit-skills-cols :is(.skills-category-header, .skill-entry) :is(.col-sb, .col-ml) {
+  display: none;
+}
+
+.scarmark.sm-fit-skills-cols .skills-category-header .col-eml,
+.scarmark.sm-fit-skills-cols .skill-entry .col-eml {
+  text-align: center;
+}
+
+/* ---------- Armor: the figure, the table of the tapped location under it, the list of the armor under that ---------- */
+.scarmark.sm-fit-armor .armor-doll {
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  gap: 8px;
+}
+
+.scarmark.sm-fit-armor .armor-column {
+  display: contents;
+}
+
+.scarmark.sm-fit-armor .armor-box {
+  display: none;
+  order: 2;
+}
+
+.scarmark.sm-fit-armor .armor-box.is-picked {
+  display: block;
+}
+
+.scarmark.sm-fit-armor .armor-figure {
+  order: 1;
+  contain: none;
+  width: min(170px, 60%);
+  margin: 0 auto;
+  align-self: center;
+}
+
+.scarmark.sm-fit-armor .armor-figure canvas {
+  width: 100%;
+  height: auto;
+}
+
+.scarmark.sm-fit-armor .armor-lines,
+.scarmark.sm-fit-armor .armor-aspects {
+  display: none;
+}
+
+.scarmark.sm-fit-armor .armor-others {
+  column-count: 1;
+}
+
+/* ---------- Every list of rows (gear, containers, weapons, wounds, ...): first the Notes go, then the numbers too; a row is the name and its icons, the tooltip shows the rest ---------- */
+/* A folded column keeps its cell in the row (so the others keep their tracks); its track is 0 wide (--sm-w2, --sm-w3 in css/actor/gear.css) and its text is not shown. The Notes and the places have the track that takes what is left. */
+.scarmark:is(.sm-fit-fold-1, .sm-fit-gear) .gear-section :is(.col-notes, .col-places),
+.scarmark:is(.sm-fit-fold-2, .sm-fit-gear) .gear-section .fold-2,
+.scarmark:is(.sm-fit-fold-3, .sm-fit-gear) .gear-section .fold-3 {
+  visibility: hidden;
+  overflow: hidden;
+  padding: 0;
+  white-space: nowrap; /* in a 0 wide track, wrapping text would break at every letter and make the row tall */
+}
+
+.scarmark:is(.sm-fit-fold-2, .sm-fit-gear) {
+  --sm-w2: 0px;
+}
+
+.scarmark:is(.sm-fit-fold-3, .sm-fit-gear) {
+  --sm-w3: 0px;
+}
+
+.scarmark.sm-fit-gear :is(.gear-section, .container-contents) {
+  --sm-cols: minmax(0, 1fr) max-content;
+}
+
+/* Two tracks, the name and the icons: every other cell of a row or a header leaves it, whatever its column (the Notes, the kind of a formula, a column added later). A cell that only hid would take the track of the icons and push them onto a second line. */
+.scarmark.sm-fit-gear :is(.gear-section, .container-contents) :is(.gear-entry, .gear-section-header) > :not(.col-name, .col-actions) {
+  display: none;
+}
+
+.scarmark.sm-fit-gear .container-head {
+  grid-template-columns: 26px minmax(0, 1fr) max-content;
+}
+
+.scarmark.sm-fit-gear .container-head > .container-capacity {
+  display: none;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table,
+.scarmark.sm-fit-gear .gear-summary-table tbody,
+.scarmark.sm-fit-gear .gear-summary-table tr {
+  display: block;
+  width: 100%;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table thead {
+  display: none;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table td {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sm-gap-md);
+  border: none;
+  border-bottom: 1px solid var(--sm-border-subtle);
+  padding: 3px 10px;
+  text-align: left;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table td[data-label]::before {
+  content: attr(data-label);
+  color: var(--sm-text-muted);
+  font-weight: 700;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table td.row-label {
+  display: block;
+  background: var(--sm-surface);
+}
+
+.scarmark.sm-fit-gear .gear-summary-table td.row-label::before {
+  content: none;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table .body-weight-cell {
+  border-left: none;
+  padding-left: 10px;
+}
+
+.scarmark.sm-fit-gear .gear-summary-table .body-weight-cell input {
+  width: 6em;
+}
+
+/* ---------- Effects: the name and the icons, the tooltip shows the rest ---------- */
+.scarmark.sm-fit-effects .effect-entry .effect-source {
+  display: none;
+}

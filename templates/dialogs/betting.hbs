@@ -1,0 +1,25 @@
+{{!-- Betting dialog (helpers/challenge-dialogs.mjs showStakes, context from helpers/betting-view.mjs bettingContext). Styled by css/dialogs/challenge-board.css. The counts, item chips, winnings and totals are filled in and kept up to date by showStakes. --}}
+<p>{{prompt}}</p>
+{{#if purse}}<p class="sm-stake-purse">{{localize "SCARMARK.Challenge.stakePurse"}}: {{purse}}</p>{{/if}}
+{{#if ante}}<p class="sm-stake-bet">{{localize "SCARMARK.Challenge.betOfGame"}}: <strong>{{ante}}</strong></p>{{/if}}
+{{#if itemsMode}}<p class="sm-stake-bet">{{localize "SCARMARK.Challenge.betPickOne"}}</p>{{/if}}
+<div class="sm-stakes" style="grid-template-columns:repeat({{columns}},minmax(0,1fr))">
+  {{#each stakes}}
+  <div class="sm-stake">
+    <strong class="sm-stake-title sm-group-title">{{title}}</strong>
+    {{#if note}}<small class="sm-stake-note">{{note}}</small>{{/if}}
+    <div class="sm-stake-ask">{{localize "SCARMARK.Challenge.stakeAsk"}}</div>
+    <div class="sm-coin-grid">
+      {{#each ../coinKinds}}<span class="sm-coin-head">{{label}}</span>{{/each}}
+      {{#each ../coinKinds}}<span class="sm-coin-ctl"><button type="button" data-coin="-1" data-tile="{{../index}}" data-kind="{{@index}}">-</button><output data-count="{{../index}}-{{@index}}">0</output><button type="button" data-coin="1" data-tile="{{../index}}" data-kind="{{@index}}">+</button></span>{{/each}}
+    </div>
+    <div class="sm-stake-items" data-items="{{index}}"></div>
+    <button type="button" class="sm-stake-add" data-add-item="{{index}}">+ {{localize "SCARMARK.Challenge.stakeAddItem"}}</button>
+    {{#unless ../pot}}<div class="sm-stake-win">{{localize "SCARMARK.Challenge.stakeWin"}}: <output data-win="{{index}}">0</output></div>{{/unless}}
+  </div>
+  {{/each}}
+</div>
+<div class="sm-stake-totals">
+  <span>{{localize "SCARMARK.Challenge.stakeTotal"}}: <output data-total>0</output></span>
+  {{#unless pot}}<span>{{localize "SCARMARK.Challenge.stakeProfit"}}: <output data-profit>0</output></span>{{/unless}}
+</div>

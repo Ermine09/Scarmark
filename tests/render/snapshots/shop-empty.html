@@ -1,0 +1,235 @@
+<!-- part: header -->
+<header class="sheet-header">
+<img class="portrait" src="icons/portrait.svg" data-action="editImage" alt="" />
+<div class="header-main">
+<div class="header-name-row">
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+</div>
+<div class="header-subtitle-row">
+<div class="header-subtitle">
+<input type="text" name="system.keeper.greeting" value="" placeholder="{SCARMARK.Shop.keeper.greeting}" />
+</div>
+</div>
+</div>
+<div class="header-stats">
+<div class="shop-header-stats">
+<div class="shop-hours" title="{SCARMARK.Shop.hours.hint}">
+<span class="shop-hours-label">{SCARMARK.Shop.hours.label}</span>
+<input type="time" name="system.hours.from" value="0" aria-label="{SCARMARK.Shop.hours.from}" />
+<span>-</span>
+<input type="time" name="system.hours.to" value="0" aria-label="{SCARMARK.Shop.hours.to}" />
+</div>
+<div class="shop-hours-state ">{SCARMARK.Shop.closed}</div>
+<button type="button" class="container-take" data-action="openShop">
+<i class="fa-solid fa-store">
+</i> {SCARMARK.Shop.openButton}</button>
+</div>
+</div>
+</header>
+<!-- part: goods -->
+<div class="tab goods" data-group="primary" data-tab="goods">
+<table class="shop-goods">
+<thead>
+<tr>
+<th>
+</th>
+<th>{SCARMARK.Shop.name}</th>
+<th>{SCARMARK.Quantity}</th>
+<th>{SCARMARK.Value}</th>
+<th title="{SCARMARK.Shop.mark.hiddenHint}">{SCARMARK.Shop.mark.hidden}</th>
+<th title="{SCARMARK.Shop.mark.infiniteHint}">{SCARMARK.Shop.mark.infinite}</th>
+<th title="{SCARMARK.Shop.mark.priceHint}">{SCARMARK.Shop.mark.price}</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="8" class="effect-hint">{SCARMARK.Shop.noGoods}</td>
+</tr>
+<tr class="shop-add-row">
+<td colspan="8">
+<a class="shop-add sm-add" data-action="addGood">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Shop.addGood}</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- part: sells -->
+<div class="tab sells" data-group="primary" data-tab="sells">
+<div class="shop-form">
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.names}</span>
+<div class="shop-input">
+<input type="text" data-rule="sells" data-part="names" value="" />
+<a data-action="pickName" title="{SCARMARK.Shop.pickName}">
+<i class="fa-solid fa-magnifying-glass">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.tags}</span>
+<div class="shop-input">
+<input type="text" data-rule="sells" data-part="tags" value="" />
+<a data-action="pickTag" title="{SCARMARK.Shop.pickTag}">
+<i class="fa-solid fa-tags">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.types}</span>
+<div class="shop-input shop-types">
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="gear" /> {SCARMARK.Shop.itemType.gear}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="potion" /> {SCARMARK.Shop.itemType.potion}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="weapon" /> {SCARMARK.Shop.itemType.weapon}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="missile" /> {SCARMARK.Shop.itemType.missile}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="armor" /> {SCARMARK.Shop.itemType.armor}</label>
+<label>
+<input type="checkbox" data-rule="sells" data-part="types" value="container" /> {SCARMARK.Shop.itemType.container}</label>
+</div>
+</div>
+<div class="shop-field shop-field-pair">
+<span class="shop-label">{SCARMARK.Shop.rule.minPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="sells" data-part="minPrice" value="" />
+</div>
+<span class="shop-label">{SCARMARK.Shop.rule.maxPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="sells" data-part="maxPrice" value="" />
+</div>
+</div>
+</div>
+<h3>{SCARMARK.Shop.found} (0)</h3>
+<p class="effect-hint">{SCARMARK.Shop.foundNeedsRule}</p>
+</div>
+<!-- part: buys -->
+<div class="tab buys" data-group="primary" data-tab="buys">
+<label class="shop-all">
+<input type="checkbox" name="system.buys.all" /> {SCARMARK.Shop.rule.all}</label>
+<div class="shop-form">
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.names}</span>
+<div class="shop-input">
+<input type="text" data-rule="buys" data-part="names" value="" />
+<a data-action="pickName" title="{SCARMARK.Shop.pickName}">
+<i class="fa-solid fa-magnifying-glass">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.tags}</span>
+<div class="shop-input">
+<input type="text" data-rule="buys" data-part="tags" value="" />
+<a data-action="pickTag" title="{SCARMARK.Shop.pickTag}">
+<i class="fa-solid fa-tags">
+</i>
+</a>
+</div>
+</div>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.rule.types}</span>
+<div class="shop-input shop-types">
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="gear" /> {SCARMARK.Shop.itemType.gear}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="potion" /> {SCARMARK.Shop.itemType.potion}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="weapon" /> {SCARMARK.Shop.itemType.weapon}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="missile" /> {SCARMARK.Shop.itemType.missile}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="armor" /> {SCARMARK.Shop.itemType.armor}</label>
+<label>
+<input type="checkbox" data-rule="buys" data-part="types" value="container" /> {SCARMARK.Shop.itemType.container}</label>
+</div>
+</div>
+<div class="shop-field shop-field-pair">
+<span class="shop-label">{SCARMARK.Shop.rule.minPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="buys" data-part="minPrice" value="" />
+</div>
+<span class="shop-label">{SCARMARK.Shop.rule.maxPrice}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" data-rule="buys" data-part="maxPrice" value="" />
+</div>
+</div>
+</div>
+</div>
+<!-- part: keeper -->
+<div class="tab keeper" data-group="primary" data-tab="keeper">
+<div class="shop-form">
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.keeper.haggle}</span>
+<div class="shop-input">
+<input type="number" min="0" max="100" step="1" name="system.keeper.haggle" value="0" />
+</div>
+</div>
+<p class="effect-hint">{SCARMARK.Shop.keeper.haggleHint}</p>
+<div class="shop-field">
+<span class="shop-label">{SCARMARK.Shop.barter.allow}</span>
+<div class="shop-input">
+<input type="checkbox" name="system.barter" />
+</div>
+</div>
+<div class="shop-field shop-field-top">
+<span class="shop-label">{SCARMARK.Shop.keeper.description}</span>
+<div class="shop-input">
+<textarea name="system.keeper.description" rows="3">
+</textarea>
+</div>
+</div>
+<div class="shop-field shop-field-pair">
+<span class="shop-label">{SCARMARK.Shop.keeper.sellPercent}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" name="system.sellPercent" value="100" /> %</div>
+<span class="shop-label">{SCARMARK.Shop.keeper.buyPercent}</span>
+<div class="shop-input">
+<input type="number" min="0" step="1" name="system.buyPercent" value="50" /> %</div>
+</div>
+</div>
+<h3>{SCARMARK.Shop.keeper.byType} <a class="sm-add" data-action="addRow" data-list="typePercents">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<table class="shop-percents">
+</table>
+<h3>{SCARMARK.Shop.keeper.bySpecies} <a class="sm-add" data-action="addRow" data-list="speciesPercents">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<datalist id="shop-species">
+</datalist>
+<table class="shop-percents">
+</table>
+</div>
+<!-- part: services -->
+<div class="tab services" data-group="primary" data-tab="services">
+<h3>{SCARMARK.Shop.services} <a class="sm-add" data-action="addRow" data-list="services">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<table class="shop-services">
+<thead>
+<tr>
+<th>{SCARMARK.Shop.name}</th>
+<th>{SCARMARK.Shop.serviceDescription}</th>
+<th>{SCARMARK.Value}</th>
+<th>{SCARMARK.Quantity}</th>
+<th>
+</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+</table>
+</div>

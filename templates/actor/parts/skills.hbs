@@ -1,0 +1,11 @@
+<div class="tab skills{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="skills">
+
+  {{> "systems/scarmark/templates/actor/partials/attribute-rows.hbs"}}
+
+  <hr class="section-divider" />
+
+  {{#each skillCategories as |cat|}}
+  {{> "systems/scarmark/templates/actor/partials/skill-category.hbs" cat=cat}}
+  {{/each}}
+
+</div>

@@ -1,0 +1,337 @@
+/* Gear, Weapon, Armor, Armor Location, Missile, Container and Injury item sheets. */
+
+/* Field recipe shared by the Missile range grid and the item forms. */
+.scarmark .missile-range-grid input,
+.scarmark .sm-item-form :is(input:not([type="checkbox"]), select, textarea) {
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: var(--sm-pad-field);
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* A value the sheet works out (the Base of a skill, the severity of an injury): in the place of a field, without a box. */
+.scarmark .sm-item-form .derived-value {
+  display: block;
+  padding: var(--sm-pad-field);
+  font-size: var(--sm-fs-row);
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Container ---------- */
+.scarmark .field.in-container {
+  max-width: 260px;
+  margin-bottom: 12px;
+}
+
+/* The In Container select gets the Details field recipe from item/common.css. */
+
+/* ---------- Armor ---------- */
+/* The .armor-section and .sm-box frame is shared with the Combat sections: see "Fieldset boxes" in base/sheet.css. */
+/* Also the boxes of the effect sheet (item/effect-sheet.css). */
+/* Armor Properties: basic fields, protection, and the covered locations as rows. */
+.scarmark .sm-item-form {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 4px 0;
+}
+
+.scarmark .sm-item-form .field {
+  min-width: 0;
+  text-align: center;
+}
+
+.scarmark .sm-item-form .field > label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* Recipe: see the shared field rule at the top of this file; these are the extras. Checkboxes are excluded: they keep the 16px box from base/controls.css. */
+.scarmark .sm-item-form :is(input:not([type="checkbox"]), select, textarea) {
+  min-width: 0;
+  border-radius: var(--sm-radius);
+}
+
+/* The first row of every storable item: always one row, never wrapped (a container: Quantity | Weight | Value | Capacity). */
+.scarmark .item-basics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.scarmark .item-basics.has-container {
+  grid-template-columns: 1.35fr repeat(3, minmax(0, 1fr));
+}
+
+/* A container has Capacity as well as the In container select: five fields in the row. */
+.scarmark .item-basics.has-container:has(.max-capacity) {
+  grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
+}
+
+.scarmark .sm-item-form .field {
+  margin: 0;
+}
+
+.scarmark .sm-item-form .field.in-container {
+  max-width: none;
+}
+
+.scarmark .sm-row-3,
+.scarmark .sm-row-2 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scarmark .sm-row-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Four fields in a line (the injury sheet); a checkbox among them sits on the line of the fields. */
+.scarmark .sm-row-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.scarmark .sm-row-4 > .checkbox-label {
+  min-height: 28px;
+}
+
+/* The injury sheet: the narrow Wound Level and the wide date in the first line (the date takes the last two columns, the heal fields have a line of their own), the same columns in the line of the place. */
+.scarmark .injury-body .sm-row-4 {
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1fr);
+}
+
+.scarmark .injury-body .injury-made {
+  grid-column: span 2;
+}
+
+/* Aspect of a missile with the piercing checkbox beside it: the checkbox sits on the line of the roll-down. */
+.scarmark .sm-row-2.missile-aspect-row {
+  align-items: end;
+}
+
+.scarmark .missile-aspect-row > .checkbox-label {
+  justify-content: flex-start;
+  min-height: 28px;
+}
+
+/* Checkbox rows with a number (Usage, Magic): content-sized items with the same blank space between them and around them. */
+.scarmark .sm-row-spread {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+/* Label | number pair (the Magic box of a missile): content-sized columns. */
+.scarmark .sm-row-2.sm-row-auto {
+  grid-template-columns: 1fr auto;
+}
+
+/* Rows of checkboxes (Usage, Magic, Shield | Broken): centred in their columns, like the field labels above them. */
+.scarmark .sm-row-2:has(> .checkbox-label),
+.scarmark .sm-row-2.sm-row-auto {
+  align-items: center;
+}
+
+.scarmark .sm-row-2 > .checkbox-label {
+  justify-content: center;
+}
+
+/* Boxes: rows inside keep an even rhythm. */
+.scarmark .sm-box > :not(legend) + :not(legend) {
+  margin-top: 12px;
+}
+
+.scarmark .sm-item-form .sm-inline-field input {
+  width: 48px;
+  flex: none;
+}
+
+/* The Usage box is one row: Trap | Consumable | Toxicity | Usable | Uses left. */
+.scarmark .sm-item-form .sm-usage .sm-row-spread {
+  flex-wrap: nowrap;
+}
+
+/* Class is always one digit. */
+.scarmark .sm-item-form .sm-magic .sm-inline-field input {
+  width: 40px;
+}
+
+/* A toggle shown as an icon (Consumable, Usable); its name shows on hover. */
+.scarmark .sm-item-form label.sm-icon-toggle {
+  font-size: 1.15rem;
+}
+
+.scarmark .sm-item-form .field.note input[type="text"] {
+  text-align: left;
+}
+
+/* The Note of an item is a box that grows with its text: one line when it is empty or short, as many lines as it needs when not. */
+.scarmark .sm-item-form .field.note textarea,
+.scarmark .sm-armor-notes textarea {
+  field-sizing: content;
+  min-height: 0;
+  resize: none;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.scarmark .sm-item-form input:disabled {
+  cursor: not-allowed;
+}
+
+.scarmark .sm-item-form :is(.armor-section, .sm-box) {
+  min-width: 0;
+  margin: 0;
+}
+
+.scarmark .sm-protection-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--sm-gap-md);
+}
+
+.scarmark .sm-armor-add-row {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-lg);
+}
+
+.scarmark .sm-armor-add-row select {
+  flex: 1;
+  text-align: left;
+}
+
+.scarmark .sm-armor-add-row button {
+  width: auto;
+  white-space: nowrap;
+  cursor: pointer;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text);
+  padding: var(--sm-pad-field);
+}
+
+.scarmark .sm-armor-add-row button:hover {
+  background: var(--sm-surface-hover);
+}
+
+/* The Locations box: the mannequin (when the wearer has locations on it) beside the roll-down and the covered locations. */
+.scarmark .sm-armor-coverage {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+/* The figure takes 2/5 of the box and the covered locations 3/5; the picture keeps its own proportions (it is as high as its width makes it). */
+.scarmark .sm-armor-figure {
+  position: relative;
+  flex: 2 1 0;
+  min-width: 0;
+}
+
+.scarmark .sm-armor-figure-hint {
+  margin: 4px 0 0;
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-xs);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.scarmark .sm-armor-coverage-list {
+  flex: 3 1 0;
+  min-width: 0;
+}
+
+/* The covered locations: one rounded card per location, name on the left, a quiet trash icon on the right. */
+.scarmark .sm-armor-locations {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-sm);
+}
+
+.scarmark .sm-armor-locations:has(.sm-armor-location-row),
+.scarmark .sm-armor-locations:has(.sm-armor-empty) {
+  margin-top: 12px;
+}
+
+.scarmark .sm-armor-location-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--sm-gap-lg);
+  align-items: center;
+  padding: 4px 6px 4px 12px;
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-border-subtle);
+  border-left: 3px solid var(--sm-accent);
+  border-radius: var(--sm-radius);
+}
+
+.scarmark .sm-armor-location-row:hover {
+  border-color: var(--sm-border);
+  border-left-color: var(--sm-gold);
+}
+
+/* The row of the part pointed at on the mannequin. */
+.scarmark .sm-armor-location-row.is-marked {
+  border-color: var(--sm-border);
+  border-left-color: var(--sm-info);
+}
+
+.scarmark .sm-armor-location-name {
+  font-weight: 700;
+}
+
+.scarmark .sm-armor-remove {
+  width: 28px;
+  height: 24px;
+}
+
+.scarmark .sm-armor-empty {
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+  font-style: italic;
+  text-align: center;
+  padding: 8px 2px;
+}
+
+/* ---------- Armor Location ---------- */
+.scarmark .injury-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--sm-gap-md);
+}
+
+/* ---------- Missile range/impact grid ---------- */
+.scarmark .missile-range-grid {
+  display: grid;
+  grid-template-columns: auto repeat(4, 1fr);
+  gap: var(--sm-gap-sm) var(--sm-gap-md);
+  align-items: center;
+  margin: 4px 0 12px 0;
+}
+
+.scarmark .missile-range-grid .grid-head {
+  text-align: center;
+}
+
+.scarmark .missile-range-grid .grid-label {
+  padding-right: 8px;
+  text-align: right;
+}
+
+
+.scarmark .injury-checks { align-items: center; }

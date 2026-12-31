@@ -1,0 +1,42 @@
+{{!-- Portrait, name, optional subtitle and, on a character, its nature and gender (an NPC: its gender only): the left part of every actor sheet header (context: document, subtitleField, personalities, genders). --}}
+<img class="portrait" src="{{document.img}}" data-action="editImage" alt="{{document.name}}" />
+
+<div class="header-main">
+  <div class="header-name-row">
+    <input class="name-input" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'SCARMARK.NamePlaceholder'}}" />
+    {{#if forms.canAdd}}<button type="button" class="header-form-add" data-action="addForm" title="{{localize 'SCARMARK.Forms.add'}}" aria-label="{{localize 'SCARMARK.Forms.add'}}"><i class="fa-solid fa-masks-theater"></i></button>{{/if}}
+  </div>
+  <div class="header-subtitle-row">
+  {{#if patrolCheckbox}}
+  <label class="checkbox-label header-patrol" title="{{patrolSwitch.hint}}">
+    <input type="checkbox" data-patrol-switch {{#if patrolSwitch.on}}checked{{/if}} />
+    {{localize 'SCARMARK.Patrol.canPatrol'}}
+  </label>
+  {{/if}}
+  {{#if subtitleField}}
+  <div class="header-subtitle">
+    <input type="text" name="{{subtitleField.name}}" value="{{subtitleField.value}}" placeholder="{{localize subtitleField.label}}" />
+  </div>
+  {{/if}}
+  {{#if forms.targets.length}}
+  {{!-- Forms, right after the subtitle (the species): a button with the name of every sheet of the character (the one that holds it is marked) and, for the GM, a mark to remove the form (context: forms). --}}
+  <div class="header-forms">
+    {{#each forms.targets}}
+    <span class="header-form">
+      <button type="button" data-action="changeForm" data-to="{{id}}" {{#if active}}class="is-active" disabled aria-current="true"{{/if}}>{{name}}</button>
+      {{#if removable}}<a class="sm-chip-remove" data-action="removeForm" data-to="{{id}}" title="{{localize 'SCARMARK.Forms.remove'}}" aria-label="{{localize 'SCARMARK.Forms.remove'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+    </span>
+    {{/each}}
+  </div>
+  {{/if}}
+  </div>
+  {{#if genders}}{{#unless showBirthInfo}}
+  {{!-- Nature and gender read as one phrase ("pragmatický kluk jak buk"): two roll-downs side by side under the race, without titles; the blank choice names what is chosen. --}}
+  <div class="header-nature">
+    {{> "systems/scarmark/templates/actor/partials/nature-selects.hbs"}}
+  </div>
+  {{/unless}}{{/if}}
+  {{#if vitals}}
+  {{> "systems/scarmark/templates/actor/partials/header-vitals.hbs"}}
+  {{/if}}
+</div>

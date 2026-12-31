@@ -1,0 +1,331 @@
+/* The workbench window (templates/dialogs/workbench.hbs). The button rules are for the content only: the buttons of the window header (close, toggle controls) are icon buttons whose font must stay Font Awesome. The sections are the sections of the Gear tab (actor/gear.css: gear-section, gear-entry, col-*), so only what is new is here: the column grids, the drop area, the buttons and fields. The window is a .scarmark root, so the --sm-* tokens apply. */
+.scarmark.workbench {
+  background: var(--sm-bg);
+  font-family: var(--sm-font-body);
+  color: var(--sm-text);
+}
+
+.workbench .wb-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-lg);
+}
+
+.workbench .wb-body > p {
+  margin: 0;
+}
+
+.workbench .gear-section {
+  margin-bottom: 0;
+}
+
+/* The header of a section does not stick to the top while the window scrolls (it does on the Gear tab): here it would float over the rows of the window. */
+.workbench .gear-section-header {
+  position: static;
+}
+
+/* Column grids: the order of the columns is the one of the Gear tab (name, units, notes, icons). */
+.workbench .wb-bench {
+  --sm-cols: minmax(0, 1.2fr) 96px minmax(0, 1.5fr) max-content;
+}
+
+/* The bench takes items dragged from the inventory. */
+.workbench .wb-bench {
+  padding: 0 var(--sm-gap-md) var(--sm-gap-sm);
+  border: 1px dashed var(--sm-border);
+  border-radius: var(--sm-radius);
+}
+
+.workbench .wb-bench.over {
+  border-color: var(--sm-accent);
+  background: color-mix(in srgb, var(--sm-accent) 8%, transparent);
+}
+
+.workbench .wb-bench .gear-section-header {
+  background: transparent;
+}
+
+.workbench .wb-bench .col-qty {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-xs);
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+}
+
+.workbench .wb-bench .col-qty input {
+  width: 3.6em;
+}
+
+.workbench :is(input[type="number"], input[type="text"], select, textarea) {
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text);
+  font-family: inherit;
+  font-size: var(--sm-fs-row);
+}
+
+.workbench .window-content button {
+  width: auto;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  color: var(--sm-text);
+  font-family: inherit;
+  font-size: var(--sm-fs-sm);
+  padding: 2px 10px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.workbench .window-content button:hover:not(:disabled) {
+  background: var(--sm-surface-hover);
+}
+
+.workbench .window-content button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The request ("something else"): the text, the extra things (a row to add one) and the roll with the send button, one block under the other. */
+.workbench .wb-request {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-md);
+}
+
+.workbench .wb-request textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  resize: vertical;
+}
+
+.workbench .wb-request-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm-gap-md);
+}
+
+
+.workbench .wb-request-row input[type="text"] {
+  flex: 1 1 12em;
+  min-width: 0;
+}
+
+.workbench .wb-request-row input[type="number"] {
+  width: 4em;
+}
+
+.workbench .wb-request-row select {
+  flex: 0 1 14em;
+  min-width: 0;
+}
+
+/* only the button that sends goes to the right */
+.workbench .wb-request > .wb-request-row button:last-child {
+  margin-left: auto;
+}
+
+/* The roll-down of the formulas, the help for the picked one (one line per ingredient: the lines never wrap, a long one is cut and shows in full on hover) and the slots of the bench. */
+.workbench .wb-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+}
+
+.workbench .wb-pick .wb-pick-formula {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  min-width: 0;
+}
+
+.workbench .wb-pick select {
+  flex: 1;
+  min-width: 0;
+}
+
+.workbench .wb-pick .wb-count input {
+  width: 48px;
+  text-align: center;
+}
+
+.workbench .wb-help,
+.workbench .wb-bench:not(:has(.col-qty)) {
+  --sm-cols: minmax(0, 1fr) minmax(0, 2.6fr);
+}
+
+.workbench .wb-help .col-name,
+.workbench .wb-help .col-notes {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.workbench .wb-help .wb-short .col-name {
+  color: var(--sm-accent);
+}
+
+/* The line that says how many sets the inventory covers is a sentence: it takes the whole width and wraps instead of being cut off by the narrow first column. */
+.workbench .wb-help .wb-only {
+  display: block;
+}
+
+.workbench .wb-help .wb-only .col-name {
+  display: block;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.workbench .wb-help .col-notes button {
+  max-width: 16em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+/* An ingredient or tool still to be put on the bench is greyed out until something serves it. */
+.workbench .wb-slot .col-name {
+  white-space: nowrap;
+}
+
+.workbench .wb-slot.wb-empty .col-name {
+  opacity: 0.45;
+}
+
+.workbench .wb-slot .col-notes {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.workbench .wb-slot .col-notes select {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 14em;
+}
+
+.workbench .wb-slot .sm-inline-field {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--sm-gap-xs);
+  white-space: nowrap;
+}
+
+.workbench .wb-slot .sm-inline-field input[type="number"] {
+  width: 4em;
+}
+
+.workbench .wb-slot.wb-empty select:disabled,
+.workbench .wb-slot.wb-empty input:disabled {
+  opacity: 0.5;
+}
+
+/* The rows under the bench of the own-way tab (the extra things in words, the tools) and the rows that add them. */
+.workbench .wb-more {
+  margin-top: 0;
+}
+
+.workbench .wb-add-row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  padding-top: var(--sm-gap-sm);
+}
+
+.workbench .wb-add-row input[type="text"] {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.workbench .wb-add-row input[type="number"] {
+  width: 4em;
+}
+
+.workbench .wb-add-row select {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.workbench .wb-chip {
+  flex: 0 1 auto;
+  min-width: 0;
+  }
+
+.workbench .wb-chip-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.workbench .wb-lock {
+  color: var(--sm-accent);
+  font-size: var(--sm-fs-sm);
+}
+
+/* The Craft button stands on the line of the elements, at its right end (alone on the next line when the window is too narrow for both). */
+.workbench .wb-elements .wb-craft {
+  margin-left: auto;
+}
+
+.workbench .wb-elements {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm-gap-lg);
+}
+
+.workbench .wb-elements-label {
+  font-weight: bold;
+}
+
+/* The tabs of the window (alchemy, craft, own way): the look of the tabs of the sheets, a little roomier above the first section. */
+.workbench .wb-tabs {
+  display: flex;
+  gap: var(--sm-gap-md);
+  margin-bottom: var(--sm-gap-md);
+}
+
+.workbench .wb-tabs .item {
+  cursor: pointer;
+}
+
+.workbench .wb-name-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-xs, 2px);
+}
+
+/* The hints of the window sit in an (i) icon, read on hover; the one that tells how to use the window stands at the right end of the tabs. */
+.workbench .wb-elements-label i,
+.workbench .wb-howto {
+  cursor: help;
+  opacity: 0.7;
+}
+
+.workbench .wb-tabs .wb-howto {
+  align-self: center;
+  margin-left: auto;
+}
+
+/* "Modifikátor" and its number never split over two lines. */
+.workbench .sm-inline-field {
+  white-space: nowrap;
+}
+
+/* The window keeps its size: what does not fit scrolls inside it. */
+.workbench .window-content {
+  overflow-y: auto;
+}

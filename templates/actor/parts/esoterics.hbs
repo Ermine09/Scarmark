@@ -1,0 +1,74 @@
+{{#*inline "esotericActions"}}
+          <a class="gear-post" data-action="postEsoteric" title="{{localize 'SCARMARK.Esoterics.toChat'}}"><i class="fa-solid fa-comment"></i></a>
+          {{> "systems/scarmark/templates/actor/partials/row-edit-delete.hbs"}}
+{{/inline}}
+
+<div class="tab esoterics{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="esoterics">
+
+  {{#if sorcery}}
+  <div class="esoteric-section" data-layout-key="sorcery">
+    <div class="esoteric-section-title">
+      <span>{{localize 'SCARMARK.Esoterics.sorcery'}}</span>
+    </div>
+    {{> "systems/scarmark/templates/actor/partials/skill-category.hbs" cat=sorcery}}
+  </div>
+  {{/if}}
+
+  <div class="esoteric-section" data-layout-key="faithAndInvocations">
+    <div class="esoteric-section-title">
+      <span>{{localize 'SCARMARK.Esoterics.faithAndInvocations'}}</span>
+    </div>
+    {{#if faith}}
+    {{> "systems/scarmark/templates/actor/partials/skill-category.hbs" cat=faith}}
+    {{/if}}
+
+    {{#> "systems/scarmark/templates/actor/partials/esoteric-section.hbs" title="SCARMARK.Esoterics.religiousInvocations" add="addInvocation" sub=true}}
+      {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--invocation" rows=invocations}}
+        {{#*inline "head"}}
+          <span class="col-name">{{localize 'SCARMARK.Combat.name'}}</span>
+          <span class="col-num">{{localize 'SCARMARK.Invocation.religion'}}</span>
+          <span class="col-num">{{localize 'SCARMARK.Esoterics.circle'}}</span>
+          <span class="col-num">{{localize 'SCARMARK.Skill.esl'}}</span>
+          <span class="col-notes">{{localize 'SCARMARK.Trait.notes'}}</span>
+          <span class="col-actions"></span>
+        {{/inline}}
+        {{#each invocations as |inv|}}
+        <li class="gear-entry" data-item-id="{{inv.id}}">
+          <span class="col-name"><span class="name-text"><a data-action="invokeInvocation" title="{{localize 'SCARMARK.Invocation.invoke'}}">{{inv.name}}</a></span></span>
+          <span class="col-num">{{inv.religion}}</span>
+          <span class="col-num"><input type="number" class="esoteric-field" data-skill-field="circle" value="{{inv.circle}}" min="{{@root.limits.esotericMin}}" max="{{@root.limits.invocationCircleMax}}" step="1" aria-label="{{localize 'SCARMARK.FieldOf' field=(localize 'SCARMARK.Esoterics.circle') name=inv.name}}"></span>
+          <span class="col-num strong">{{inv.esl}}</span>
+          <span class="col-notes" title="{{inv.notes}}">{{inv.notes}}</span>
+          <span class="col-actions">{{> esotericActions}}</span>
+        </li>
+        {{/each}}
+      {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+    {{/"systems/scarmark/templates/actor/partials/esoteric-section.hbs"}}
+  </div>
+
+  {{#> "systems/scarmark/templates/actor/partials/esoteric-section.hbs" title="SCARMARK.Esoterics.psionicTalents" add="addPsionic"}}
+    {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--psionic" rows=psionics}}
+      {{#*inline "head"}}
+        <span class="col-name">{{localize 'SCARMARK.Combat.name'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Skill.sb'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Skill.sl'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Skill.esl'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.fatigue'}}</span>
+        <span class="col-notes">{{localize 'SCARMARK.Trait.notes'}}</span>
+        <span class="col-actions"></span>
+      {{/inline}}
+      {{#each psionics as |p|}}
+      <li class="gear-entry" data-item-id="{{p.id}}">
+        <span class="col-name"><span class="name-text"><a data-action="usePsionic" title="{{localize 'SCARMARK.Esoterics.use'}}">{{p.name}}</a></span></span>
+        <span class="col-num">{{p.sb}}</span>
+        <span class="col-num"><input type="number" class="esoteric-field" data-skill-field="level" value="{{p.level}}" min="0" step="1" aria-label="{{localize 'SCARMARK.FieldOf' field=(localize 'SCARMARK.Skill.sl') name=p.name}}"></span>
+        <span class="col-num strong">{{p.esl}}</span>
+        <span class="col-num">{{p.fatigue}}</span>
+        <span class="col-notes" title="{{p.notes}}">{{p.notes}}</span>
+        <span class="col-actions">{{> esotericActions}}</span>
+      </li>
+      {{/each}}
+    {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+  {{/"systems/scarmark/templates/actor/partials/esoteric-section.hbs"}}
+
+</div>

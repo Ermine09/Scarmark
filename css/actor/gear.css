@@ -1,0 +1,726 @@
+/* Actor sheet Gear tab and Containers. */
+
+/* ---------- Gear tab (inventory) ---------- */
+.scarmark .gear-summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 14px;
+}
+
+.scarmark .gear-summary-table th,
+.scarmark .gear-summary-table td {
+  border: var(--sm-line);
+  padding: 6px 10px;
+  text-align: center;
+}
+
+.scarmark .gear-summary-table th {
+  background: var(--sm-surface);
+  font-family: var(--sm-font-heading);
+  font-weight: 700;
+}
+
+.scarmark .gear-summary-table .row-label {
+  font-weight: 700;
+  text-align: left;
+  background: var(--sm-surface);
+}
+
+.scarmark .gear-summary-table .total-cell {
+  font-weight: 700;
+}
+
+.scarmark .gear-filter {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-accent);
+  border-radius: var(--sm-radius);
+  padding: 2px 10px;
+  margin-left: auto;
+  width: 22em;
+}
+
+.scarmark .gear-filter i {
+  color: var(--sm-text-muted);
+}
+
+.scarmark .gear-filter input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  color: var(--sm-text);
+}
+
+/* A result: the picture on the left, the name above the type and the containers on the right. */
+.scarmark .gear-search-results {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: 20;
+  width: 34em;
+  max-width: 85vw;
+  max-height: 340px;
+  overflow-y: auto;
+  margin-top: 4px;
+  background: var(--sm-bg);
+  border: 1px solid var(--sm-accent);
+  border-radius: var(--sm-radius);
+  box-shadow: var(--sm-shadow-popup);
+}
+
+.scarmark .gear-search-results[hidden] {
+  display: none;
+}
+
+.scarmark .gear-search-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border-bottom: var(--sm-line);
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scarmark .gear-search-result:last-child {
+  border-bottom: none;
+}
+
+.scarmark .gear-search-result:hover,
+.scarmark .gear-search-result:focus {
+  background: var(--sm-surface);
+  outline: none;
+}
+
+.scarmark .gear-search-result img {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  border: none;
+}
+
+.scarmark .gear-search-result .text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.scarmark .gear-search-result .name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .gear-search-result .where {
+  font-size: 0.85em;
+  color: var(--sm-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .gear-search-none {
+  margin: 0;
+  padding: 10px 12px;
+  color: var(--sm-text-muted);
+}
+
+/* The row the search took you to. */
+.scarmark .search-hit {
+  outline: 2px solid var(--sm-accent);
+  outline-offset: -2px;
+}
+
+.scarmark .gear-on-person-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sm-gap-lg, 16px);
+  border-bottom: var(--sm-rule-accent);
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.scarmark .on-person-label {
+  font-family: var(--sm-font-heading);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.scarmark .gear-section {
+  margin-bottom: 18px;
+}
+
+/* Column template shared by every inventory row (header and entries). Weapon
+   rows add a WQ and a Class column, Armor rows AQ and Layer, Gear & Runes a
+   Class column; all of them sit before Notes (see the column order below). */
+.scarmark .gear-section,
+.scarmark .container-contents {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-col-weight) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--charges {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-col-weight) var(--sm-col-flag) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-section--weapon {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-col-weight) var(--sm-col-flag) var(--sm-col-flag) minmax(0, 1fr) max-content;
+}
+
+/* Armor: the DUR column holds "current /original" (an input and the original value) on one line, so it is wider than the one-number flag columns. */
+.scarmark .gear-section--armor {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-col-weight) 82px var(--sm-col-flag) minmax(0, 1fr) max-content;
+}
+
+/* Blueprints and formulas: the name, the kind and the ingredients. */
+.scarmark .gear-section--formula {
+  --sm-cols: var(--sm-col-item) 130px minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-entry .col-aq {
+  white-space: nowrap;
+}
+
+.scarmark .gear-section-header,
+.scarmark .gear-entry {
+  display: grid;
+  grid-template-columns: var(--sm-cols);
+  align-items: center;
+  gap: var(--sm-gap-xs);
+}
+
+.scarmark .gear-section-header > *,
+.scarmark .gear-entry > * {
+  min-width: 0;
+}
+
+/* The template lists Class (charges) after Notes; the grid shows it before. */
+.scarmark .gear-section .col-name {
+  order: 0;
+}
+
+.scarmark .gear-section .col-qty {
+  order: 1;
+}
+
+.scarmark .gear-section .col-weight {
+  order: 2;
+}
+
+.scarmark .gear-section .col-wq,
+.scarmark .gear-section .col-aq,
+.scarmark .gear-section .col-num,
+.scarmark .gear-section .col-capacity {
+  order: 3;
+}
+
+.scarmark .gear-section .col-layer {
+  order: 4;
+}
+
+.scarmark .gear-section .col-charges {
+  order: 5;
+}
+
+.scarmark .gear-section .col-notes,
+.scarmark .gear-section .col-places {
+  order: 6;
+}
+
+.scarmark .gear-section .col-actions {
+  order: 7;
+}
+
+.scarmark .gear-section-header .col-wq,
+.scarmark .gear-section-header .col-aq,
+.scarmark .gear-section-header .col-layer,
+.scarmark .gear-section-header .col-charges,
+.scarmark .gear-section-header .col-qty,
+.scarmark .gear-section-header .col-weight,
+.scarmark .gear-section-header .col-capacity,
+.scarmark .gear-section-header .col-num,
+.scarmark .stored-header .col-actions {
+  font-weight: 700;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  text-align: center;
+}
+
+.scarmark .gear-section-header .col-notes,
+.scarmark .gear-section-header .col-kind,
+.scarmark .gear-section-header .col-places {
+  font-weight: 700;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .gear-entry .col-num,
+.scarmark .gear-entry .col-wq,
+.scarmark .gear-entry .col-aq,
+.scarmark .gear-entry .col-layer,
+.scarmark .gear-entry .col-charges,
+.scarmark .gear-entry .col-qty,
+.scarmark .gear-entry .col-weight {
+  text-align: center;
+  color: var(--sm-text-muted);
+}
+
+/* The kind of a formula (Druh) is a secondary column like the notes: small and muted in the rows too. */
+.scarmark .gear-entry .col-kind {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+}
+
+/* The numbers line up down every section: the same column widths (--sm-col-*), centered, digits of one width. Only the name and the notes are left-aligned. */
+.scarmark .gear-section :is(.gear-section-header, .gear-entry) > :is(.col-qty, .col-weight, .col-wq, .col-num, .col-aq, .col-layer, .col-charges, .col-capacity) {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every other row is a shade darker and the row under the pointer lights up, so the eye can follow a row across. */
+.scarmark .gear-list > .gear-entry:nth-child(even) {
+  background: color-mix(in srgb, var(--sm-surface) 40%, transparent);
+}
+
+.scarmark .gear-list > .gear-entry:hover {
+  background: color-mix(in srgb, var(--sm-accent) 12%, transparent);
+}
+
+/* The header of a section stays at the top while its rows scroll under it; it shows how many items the section has and their weight. */
+.scarmark .gear-section-header {
+  border-bottom: var(--sm-rule-accent);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--sm-bg);
+}
+
+.scarmark .gear-section-header .col-name {
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.scarmark .gear-section .gear-section-header .col-name {
+  overflow: hidden;
+}
+
+.scarmark .gear-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scarmark .gear-entry {
+  padding: 4px 0;
+  /* --sm-surface as row separator, like skills.css and equipment.css (other lists use --sm-border-subtle). Intentional. */
+  border-bottom: 1px solid var(--sm-surface);
+}
+
+.scarmark .gear-entry .col-name {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  font-weight: 700;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* The name text is the flex item that shortens with an ellipsis (text-overflow does nothing on the flex container). */
+.scarmark .gear-entry .col-name > .name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .gear-icon {
+  width: 20px;
+  height: 20px;
+  border: none;
+  flex: 0 0 auto;
+}
+
+/* The notes take all the room up to the icons of their own row (the icon column is as wide as those icons) and wrap only there. */
+.scarmark .gear-entry .col-notes,
+.scarmark .gear-entry .col-places {
+  overflow: hidden;
+  position: relative;
+  z-index: 0;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.scarmark .gear-section-header .col-actions,
+.scarmark .gear-entry .col-actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  white-space: nowrap;
+}
+
+.scarmark .gear-entry .gear-carry,
+/* A piece in use (worn armor, a ready weapon) has an ordinary row; its wear / equip icon is the same icon in red, and a click puts the piece away. */
+.scarmark .gear-entry .gear-wear--on,
+.scarmark .gear-entry .gear-equip--on {
+  color: var(--sm-accent);
+}
+
+.scarmark .gear-entry.not-carried {
+  opacity: 0.5;
+}
+
+.scarmark .gear-entry.not-carried .gear-carry {
+  color: var(--sm-info);
+}
+
+.scarmark .gear-empty {
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+  font-style: italic;
+  padding: 4px 0;
+}
+
+/* The Stored tab of a container (templates/item/container/stored.hbs): Item | Qty | Weight | Unpack, header and rows on the same grid. */
+.scarmark .stored-header,
+.scarmark .stored-list {
+  --sm-cols: minmax(0, 1fr) 76px 72px 64px;
+}
+
+.scarmark .stored-header .col-actions {
+  text-align: right;
+}
+
+.scarmark .stored-list .col-name > .name-text {
+  cursor: pointer;
+}
+
+.scarmark .container-capacity.over,
+.scarmark .sm-over-capacity {
+  color: var(--sm-warn);
+}
+
+/* A container inside a container on the Gear tab (Containers section): one step in for each level (--sm-depth), with a dash in front of the name and a thin guide line for each level. */
+.scarmark .gear-entry.gear-nested .col-name {
+  padding-left: calc(var(--sm-depth, 1) * 16px);
+  background: repeating-linear-gradient(to right, var(--sm-border-subtle) 0 1px, transparent 1px 16px) 6px 0 / calc(var(--sm-depth, 1) * 16px - 6px) 100% no-repeat;
+}
+
+.scarmark .gear-entry.gear-nested .col-name::before {
+  content: "-";
+  color: var(--sm-text-muted);
+}
+
+/* A container inside a container on the Containers tab, and what is in it: one more step in for each level (--sm-depth). */
+.scarmark .container-contents .nested-box .col-name {
+  padding-left: calc(var(--sm-depth, 1) * 14px);
+  background: repeating-linear-gradient(to right, var(--sm-border-subtle) 0 1px, transparent 1px 14px) 5px 0 / calc(var(--sm-depth, 1) * 14px - 5px) 100% no-repeat;
+}
+
+.scarmark .container-contents .nested-item .col-name {
+  padding-left: calc(var(--sm-depth, 1) * 14px + 18px);
+  background: repeating-linear-gradient(to right, var(--sm-border-subtle) 0 1px, transparent 1px 14px) 5px 0 / calc(var(--sm-depth, 1) * 14px + 13px) 100% no-repeat;
+}
+
+/* The category headings of what a container holds; those of a nested container are stepped in with its items. */
+.scarmark .container-contents .gear-category {
+  padding: 3px 4px 1px;
+  font-size: var(--sm-fs-xs);
+  font-weight: 700;
+  color: var(--sm-accent);
+  border-bottom: 1px solid var(--sm-border-faint);
+}
+
+.scarmark .container-contents .nested-category {
+  padding-left: calc(var(--sm-depth, 1) * 14px + 18px);
+}
+
+.scarmark .container-block {
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  margin-bottom: 10px;
+}
+
+.scarmark .container-block.not-carried {
+  opacity: 0.55;
+}
+
+.scarmark .container-head {
+  display: grid;
+  /* The weight and the icons have a column of their own width, so the weights of all the containers stand in one column whatever icons a container has. */
+  grid-template-columns: 26px minmax(0, 1fr) var(--sm-col-capacity, 130px) calc(5 * 20px + 4 * var(--sm-gap-sm));
+  align-items: center;
+  gap: var(--sm-gap-xs);
+  padding: 6px 8px;
+  background: var(--sm-surface);
+  border-bottom: var(--sm-line);
+}
+
+.scarmark .container-head > * {
+  min-width: 0;
+}
+
+.scarmark .container-head .gear-icon {
+  width: auto;
+}
+
+.scarmark .container-head .container-name {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .container-head .container-name {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* A folded container (a click on its name, sheets/container-fold.mjs) shows its head only; the arrow before the name turns. */
+.scarmark .container-head .container-name::before {
+  content: "\25BE";
+  display: inline-block;
+  width: 1em;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .container-block.sm-folded .container-head .container-name::before {
+  content: "\25B8";
+}
+
+.scarmark .container-block.sm-folded .container-contents {
+  display: none;
+}
+
+.scarmark .container-head .container-capacity {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  text-align: center;
+}
+
+/* The weight of a pouch in a container stands in the middle of its column too. */
+.scarmark .container-contents .nested-box .col-weight {
+  text-align: center;
+}
+
+.scarmark .container-head .container-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  white-space: nowrap;
+}
+
+/* Action icons: one muted colour, delete in the accent colour. */
+.scarmark .container-head .container-actions a,
+.scarmark .containers .col-actions a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 20px;
+  cursor: pointer;
+}
+
+.scarmark .container-contents {
+  padding: 4px 8px;
+}
+
+/* The Containers tab header is also a .gear-section-header: this rule must stay after it
+   (same specificity) to turn its grid into a flex row with its own margin. */
+.scarmark .container-tab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+/* ---------- Gear tab: containers section (data-sm-new-cont) ---------- */
+/* Historical names: "new-cont" marks the Containers section (templates/actor/partials/container-section.hbs) that replaced the old container rows of the item list; "primary-cont" marks the one section that is shown. The template sets both on the one section. */
+/* Capacity sits between Weight and Notes. */
+.scarmark .gear-section[data-sm-new-cont] {
+  --sm-cols: var(--sm-col-item) var(--sm-col-qty) var(--sm-col-weight) var(--sm-col-capacity) minmax(0, 1fr) max-content;
+}
+
+.scarmark .gear-entry .col-capacity {
+  text-align: center;
+}
+
+.scarmark .gear-section .col-capacity {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Armor Durability: the average over the locations (not typed here: the Armor tab has the durability of each location), the original follows it. */
+.scarmark .gear-entry .col-aq .dur-original {
+  margin-left: 2px;
+}
+
+/* The Take icon in front of the name of an item on the sheet of a container actor: a muted row icon, not near the Delete icon. */
+.scarmark .take-item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  margin-right: 0.4em;
+  cursor: pointer;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .take-item:hover {
+  color: var(--sm-text);
+}
+
+/* A header cell that sorts its list on a click (sheets/table-sort.mjs wireTableSort; also the skill categories). */
+.scarmark .gear-section-header .sm-sortable,
+.scarmark .skills-category-header .sm-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Indentation: a category (the section header, or a category heading inside a container) stands at the left edge and its items are stepped in under it. */
+.scarmark .gear-section .gear-list > .gear-entry:not(.gear-nested) .col-name,
+.scarmark .container-contents > .gear-entry:not(.nested-item):not(.nested-box) .col-name {
+  padding-left: var(--sm-indent-item, 14px);
+}
+
+/* A little air before the Notes column (after Class, Layer or Capacity); the header cell moves with the rows so the two stay aligned. */
+.scarmark .gear-section .col-notes {
+  padding-left: var(--sm-gap-lg, 12px);
+}
+
+/* Items of a nested container sit one step deeper than their category heading. */
+.scarmark .container-contents .nested-item .col-name {
+  padding-left: calc(var(--sm-depth, 1) * 14px + 32px);
+  background-size: calc(var(--sm-depth, 1) * 14px + 27px) 100%;
+}
+
+/* The weight of the character themselves: the last column of the summary table, with the default of the token size as the placeholder; a little air and a line before it, since it is not part of the total. */
+.scarmark .gear-summary-table .body-weight-cell {
+  border-left: var(--sm-line);
+  padding-left: 12px;
+}
+
+.scarmark .gear-summary-table .body-weight-cell input {
+  width: 5em;
+  text-align: center;
+}
+
+/* A category of the Gear tab folds on a click on the arrow in its header and moves by its name (sheets/section-layout.mjs): a folded one shows its header only; the arrow turns like the one of a container block. */
+.scarmark .layout-fold {
+  cursor: pointer;
+  user-select: none;
+  color: var(--sm-text-muted);
+}
+
+/* The name of a category is its handle: grab it to move the category. */
+.scarmark .sm-layout-handle {
+  cursor: grab;
+  user-select: none;
+}
+
+.scarmark .sm-layout-handle:active {
+  cursor: grabbing;
+}
+
+.scarmark .layout-fold::before {
+  content: "\25BE";
+  display: inline-block;
+  width: 1em;
+}
+
+.scarmark .sm-layout-folded > :is(.gear-section-header, legend, .skills-category-header, .esoteric-section-title, h3) .layout-fold::before {
+  content: "\25B8";
+}
+
+/* The id that is never there lifts this above every layout rule that sets display (css/actor/layout.css). */
+.scarmark .sm-layout-folded > :not(.gear-section-header, legend, .skills-category-header, .esoteric-section-title, h3, .gear-list, .skills-list):not(#sm-none) {
+  display: none;
+}
+
+/* The rows of a folded list take no height and are not seen, but still size the columns, so the headings stay where they were. */
+.scarmark .sm-layout-folded > :is(.gear-list, .skills-list) {
+  visibility: hidden;
+  height: 0;
+  min-height: 0;
+  overflow: clip;
+  margin-block: 0;
+  padding-block: 0;
+}
+
+/* Rows (sheets/section-layout.mjs): a category stands over the whole width, or two stand side by side as a pair. Only a pair has the compact rows: the name (it takes what is left), the quantity, the weight and the icons; a formula the name, the kind and the icons. Every other cell leaves the row (as in css/base/mobile.css sm-fit-gear: a cell that only hid would still take a track and push the icons out of the row). The icons have one width in every row (at least 142 px, the widest set of icons), so the header and the rows keep their columns in line. The weight still folds with a narrow window (--sm-w2). The narrowest window keeps its own name-and-icons rows. A tab narrower than 640 px (the next comment) does not make pairs at all. */
+/* The block of the bands is the container the pairs ask about: two categories stand side by side only where each half has room for its compact row (name, quantity, weight, icons: about 320 px); a narrower tab stacks them as two bands of the whole width, with the ordinary rows. */
+.scarmark .layout-cols {
+  container-type: inline-size;
+}
+
+.scarmark .layout-row.sm-layout-pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-lg);
+}
+
+.scarmark .layout-row.sm-layout-pair > .layout-stack {
+  min-width: 0;
+}
+
+/* A stack is a column of categories (B tall on the left, A over C on the right). */
+.scarmark .layout-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-lg);
+  min-width: 0;
+}
+
+@container (min-width: 640px) {
+.scarmark .layout-row.sm-layout-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+.scarmark:not(.sm-fit-gear) .tab:is(.gear, .containers) .layout-row.sm-layout-pair :is(.gear-section, .container-contents) {
+    --sm-cols: minmax(0, 1fr) var(--sm-col-qty) var(--sm-w2, var(--sm-col-weight)) minmax(max-content, 122px);
+  }
+
+  /* No edit pen in a pair (the widest set is then use, consume, equip or wear, store, carry and delete: six icons, hence 122 px). */
+.scarmark .tab:is(.gear, .containers) .layout-row.sm-layout-pair .gear-entry .gear-edit {
+    display: none;
+  }
+
+.scarmark:not(.sm-fit-gear) .tab:is(.gear, .containers) .layout-row.sm-layout-pair .gear-section--formula {
+    --sm-cols: minmax(0, 1fr) max-content minmax(max-content, 122px);
+  }
+
+.scarmark:not(.sm-fit-gear) .tab:is(.gear, .containers) .layout-row.sm-layout-pair :is(.gear-section, .container-contents) :is(.gear-entry, .gear-section-header) > :not(.col-name, .col-qty, .col-weight, .col-kind, .col-actions) {
+    display: none;
+  }
+
+  /* A pair of skill categories drops the notes, so the names keep their room. */
+.scarmark .layout-row.sm-layout-pair :is(.skills-category-header, .skill-entry) {
+    grid-template-columns: minmax(0, 1fr) 44px 44px 44px calc(56px + var(--sm-skill-indent));
+  }
+
+.scarmark .layout-row.sm-layout-pair :is(.skills-category-header, .skill-entry) > .col-notes {
+    display: none;
+  }
+}

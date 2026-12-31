@@ -1,0 +1,9 @@
+{{!-- The Effects tab of a potion (sheets/item-potion-sheet.mjs): the lines of each target it can be used on under its title (the Add link at the right end of the title line; the column names once, above the first list), then the effects that belong to no target (the toxicity). --}}
+<div class="tab effects potion-effects{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="effects">
+  {{#each potionGroups}}
+  {{> "systems/scarmark/templates/item/partials/effects-table.hbs" heading=false tableTitle=label effects=lines tableClass="potion-lines" tableOn=ticked tableTarget=key addAction="createPotionLine" columns=@first}}
+  {{/each}}
+  {{#if otherEffects.length}}
+  {{> "systems/scarmark/templates/item/partials/effects-table.hbs" heading="SCARMARK.Potion.otherEffects" effects=otherEffects tableClass="potion-lines" tableTarget=false noAdd=true deleteOnly=true noEmpty=true columns=(eq potionGroups.length 0)}}
+  {{/if}}
+</div>

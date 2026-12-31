@@ -1,0 +1,32 @@
+{{!-- The goods: the real items of the shop (drop items on the sheet to stock it). The marks are the shop's own and are kept as a flag of the item (helpers/shop-gm.mjs shopItemOf). --}}
+<div class="tab goods{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="goods">
+  <table class="shop-goods">
+    <thead><tr>
+      <th></th><th>{{localize 'SCARMARK.Shop.name'}}</th><th>{{localize 'SCARMARK.Quantity'}}</th><th>{{localize 'SCARMARK.Value'}}</th>
+      <th title="{{localize 'SCARMARK.Shop.mark.hiddenHint'}}">{{localize 'SCARMARK.Shop.mark.hidden'}}</th>
+      <th title="{{localize 'SCARMARK.Shop.mark.infiniteHint'}}">{{localize 'SCARMARK.Shop.mark.infinite'}}</th>
+      <th title="{{localize 'SCARMARK.Shop.mark.priceHint'}}">{{localize 'SCARMARK.Shop.mark.price'}}</th>
+      <th></th>
+    </tr></thead>
+    <tbody>
+      {{#each goods}}
+      <tr data-item-id="{{id}}">
+        <td><img src="{{img}}" width="24" height="24" alt="" /></td>
+        <td>{{name}}</td>
+        <td class="shop-qty"><a class="sm-step" data-action="goodMinus" title="-1"><i class="fa-solid fa-minus"></i></a> <span>{{quantity}}</span> <a class="sm-step" data-action="goodPlus" title="+1"><i class="fa-solid fa-plus"></i></a></td>
+        <td>{{value}}</td>
+        <td><input type="checkbox" data-mark="hidden" {{#if hidden}}checked{{/if}} /></td>
+        <td><input type="checkbox" data-mark="infinite" {{#if infinite}}checked{{/if}} /></td>
+        <td><input type="number" min="0" step="1" data-mark="price" value="{{price}}" /></td>
+        <td class="gear-actions">
+          <a class="sm-icon" data-action="editGear" title="{{localize 'SCARMARK.Skill.edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+          <a class="sm-icon sm-delete" data-action="deleteGear" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+        </td>
+      </tr>
+      {{else}}
+      <tr><td colspan="8" class="effect-hint">{{localize 'SCARMARK.Shop.noGoods'}}</td></tr>
+      {{/each}}
+      <tr class="shop-add-row"><td colspan="8"><a class="shop-add sm-add" data-action="addGood"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Shop.addGood'}}</a></td></tr>
+    </tbody>
+  </table>
+</div>

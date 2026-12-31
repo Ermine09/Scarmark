@@ -1,0 +1,781 @@
+<!-- part: header -->
+<header class="sheet-header item-header">
+<img class="portrait" src="icons/item.svg" data-action="editImage" alt="Item &lt;name&gt;" />
+<input class="name-input" type="text" name="name" value="Item &lt;name&gt;" placeholder="{SCARMARK.NamePlaceholder}" />
+</header>
+<!-- part: details -->
+<div class="tab details active" data-group="primary" data-tab="details">
+<div class="sm-item-form">
+<fieldset class="sm-box item-general">
+<legend class="sm-box-title">{SCARMARK.Section.general}</legend>
+<div class="item-basics has-container">
+<div class="field in-container">
+<label>{SCARMARK.Container.inContainer}</label>
+<select name="system.container">
+<option value="" >{SCARMARK.Container.onPerson}</option>
+<option value="box" >Backpack</option>
+</select>
+</div>
+<div class="field quantity">
+<label>{SCARMARK.Quantity}</label>
+<input type="number" step="1" name="system.quantity" value="2" />
+</div>
+<div class="field weight">
+<label>{SCARMARK.WeightKg}</label>
+<input type="number" step="any" name="system.weight" value="1" />
+</div>
+<div class="field value">
+<label>{SCARMARK.Value}</label>
+<input type="number" step="any" name="system.value" value="1" />
+</div>
+</div>
+</fieldset>
+<fieldset class="sm-box sm-usage">
+<legend class="sm-box-title">{SCARMARK.Section.usage}</legend>
+<div class="sm-row-spread">
+<label class="checkbox-label sm-icon-toggle" data-tooltip="{SCARMARK.TrapActor.isTrap}" aria-label="{SCARMARK.TrapActor.isTrap}">
+<input type="checkbox" name="system.isTrap" checked />
+<i class="fa-solid fa-burst" aria-hidden="true">
+</i>
+</label>
+<label class="checkbox-label sm-icon-toggle" data-tooltip="{SCARMARK.Gear.consumable}" aria-label="{SCARMARK.Gear.consumable}">
+<input type="checkbox" name="system.consumable" checked />
+<i class="fa-solid fa-flask" aria-hidden="true">
+</i>
+</label>
+<label class="sm-inline-field"> {SCARMARK.Gear.toxicity} <input type="number" step="1" min="0" name="system.toxicity" value="1" />
+</label>
+<label class="checkbox-label sm-icon-toggle" data-tooltip="{SCARMARK.Gear.usable}" aria-label="{SCARMARK.Gear.usable}">
+<input type="checkbox" name="system.usable" checked />
+<i class="fa-solid fa-hand" aria-hidden="true">
+</i>
+</label>
+<label class="sm-inline-field"> {SCARMARK.Gear.uses} <input type="text" inputmode="numeric" name="system.uses" value="0" />
+</label>
+</div>
+</fieldset>
+<fieldset class="sm-box sm-magic">
+<legend class="sm-box-title">{SCARMARK.Section.magic}</legend>
+<div class="sm-row-spread">
+<label class="checkbox-label">
+<input type="checkbox" name="system.artifact.active" checked /> {SCARMARK.Artifact.label} </label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.rune" checked /> {SCARMARK.Gear.rune} </label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.artifact.attuned" checked /> {SCARMARK.Artifact.attuned} </label>
+<label class="sm-inline-field"> {SCARMARK.Artifact.class} <input type="number" name="system.artifact.class" value="2" step="1" min="1" max="5" />
+</label>
+</div>
+</fieldset>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">&lt;b&gt;text&lt;/b&gt;</textarea>
+</div>
+</div>
+</div>
+<!-- part: effects -->
+<div class="tab effects active" data-group="primary" data-tab="effects">
+<div class="effects-flat">
+<div class="effects-header">
+<span class="col-name">{SCARMARK.Effect.effect}</span>
+<span class="col-duration">{SCARMARK.Effect.duration}</span>
+<span class="col-changes">{SCARMARK.Effect.changes}</span>
+<a class="sm-add" data-action="createEffect">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add} </a>
+</div>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+</div>
+<!-- part: actions -->
+<div class="tab actions active" data-group="primary" data-tab="actions">
+<div class="actions-panel" data-actions-path="system.actions">
+<div class="actions-header">
+<span class="col-action">{SCARMARK.Action.colActions}</span>
+<span class="col-what">{SCARMARK.Action.colWhat}</span>
+<a class="sm-add" data-action="createAction">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add} </a>
+</div>
+<ol class="actions-list">
+<li class="action-empty">{SCARMARK.Action.none}</li>
+</ol>
+</div>
+</div>
+<!-- part: parts -->
+<div class="tab parts actions-panel parts-panel active" data-group="primary" data-tab="parts">
+<div class="parts-tags">
+<p class="effect-hint">{SCARMARK.Parts.tagsHint}</p>
+<div class="parts-tag-row">
+<span class="parts-tags-title">{SCARMARK.Parts.tags}</span>
+</div>
+</div>
+<p class="effect-hint">{SCARMARK.Parts.hint}</p>
+<div class="actions-header">
+<span class="col-action">{SCARMARK.Parts.colName}</span>
+<span class="col-what">{SCARMARK.Parts.colWay}</span>
+</div>
+<ol class="actions-list parts-list">
+<li class="action-empty">{SCARMARK.Parts.none}</li>
+</ol>
+<div class="parts-destroy">
+<button type="button" data-action="destroyWith" data-type="" disabled title="{SCARMARK.Parts.onlyOnCharacter}">
+<i class="fa-solid fa-trash">
+</i> SCARMARK.Parts.destroy</button>
+</div>
+</div>
+<!-- part: trap -->
+<div class="tab trap active" data-group="primary" data-tab="trap">
+<section class="trap-form">
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Trap.settingsLegend} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.TrapActor.tabHint}" aria-label="{SCARMARK.TrapActor.tabHint}">
+</i>
+</legend>
+<div class="trap-kind">
+<label class="checkbox-label">
+<input type="radio" name="system.trap.kind" value="trap" checked /> SCARMARK.Trap.kind.trap <i class="fa-solid fa-circle-info patrol-info" data-tooltip="SCARMARK.Trap.kindHint.trap" aria-label="SCARMARK.Trap.kindHint.trap">
+</i>
+</label>
+<label class="checkbox-label">
+<input type="radio" name="system.trap.kind" value="rigged" /> SCARMARK.Trap.kind.rigged <i class="fa-solid fa-circle-info patrol-info" data-tooltip="SCARMARK.Trap.kindHint.rigged" aria-label="SCARMARK.Trap.kindHint.rigged">
+</i>
+</label>
+</div>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Region.whenLabel}</span>
+<select name="system.trap.behaviors.main.when">
+<option value="crossed" selected>SCARMARK.Region.crossed</option>
+<option value="stopped" >SCARMARK.Region.stopped</option>
+<option value="passedThrough" >SCARMARK.Region.passedThrough</option>
+<option value="steppedOff" >SCARMARK.Region.steppedOff</option>
+<option value="inspected" >SCARMARK.Trap.inspected</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Region.whoLabel}</span>
+<select name="system.trap.behaviors.main.who">
+<option value="everyone" >SCARMARK.Region.who.everyone</option>
+<option value="players" >SCARMARK.Region.who.players</option>
+<option value="npcs" >SCARMARK.Region.who.npcs</option>
+<option value="humanoids" >SCARMARK.Region.who.humanoids</option>
+<option value="creatures" >SCARMARK.Region.who.creatures</option>
+<option value="animals" >SCARMARK.Region.who.animals</option>
+<option value="beasts" >SCARMARK.Region.who.beasts</option>
+</select>
+</label>
+</div>
+<p class="effect-hint">SCARMARK.Region.crossedHint</p>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Trap.afterLabel}</span>
+<select name="system.trap.after">
+<option value="stays" selected>SCARMARK.Trap.after.stays</option>
+<option value="unarmed" >SCARMARK.Trap.after.unarmed</option>
+<option value="spent" >SCARMARK.Trap.after.spent</option>
+</select>
+</label>
+</div>
+<label class="checkbox-label">
+<input type="checkbox" name="system.trap.unarmed" checked /> {SCARMARK.Trap.unarmed} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.unarmedHint}" aria-label="{SCARMARK.Trap.unarmedHint}">
+</i>
+</label>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Trap.shapeLabel}</span>
+<select name="system.trap.shape">
+<option value="circle" selected>SCARMARK.Trap.shape.circle</option>
+<option value="square" >SCARMARK.Trap.shape.square</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.sizeLabel}</span>
+<input type="number" name="system.trap.size" value="2" min="1" max="20" step="1" />
+</label>
+</div>
+<label class="checkbox-label">
+<input type="checkbox" name="system.trap.passable" checked /> {SCARMARK.Trap.passable} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.passableHint}" aria-label="{SCARMARK.Trap.passableHint}">
+</i>
+</label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.trap.behaviors.main.pause" /> {SCARMARK.Region.pause}</label>
+</fieldset>
+<details class="trap-flow" data-fold="flow">
+<summary>{SCARMARK.TrapActor.flowTitle}</summary>
+<p class="effect-hint">{SCARMARK.TrapActor.onFailure}</p>
+</details>
+<fieldset class="effect-box trap-step" data-step="spot">
+<legend class="sm-box-title">SCARMARK.Trap.step.spot</legend>
+<div class="effect-pair trap-test">
+<label>
+<span>{SCARMARK.Trap.difficulty} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.difficultyHint}" aria-label="{SCARMARK.Trap.difficultyHint}">
+</i>
+</span>
+<select name="system.trap.spotTier">
+<option value="0" >0 - SCARMARK.Trap.tierName.0 (80 %)</option>
+<option value="1" selected>1 - SCARMARK.Trap.tierName.1 (60 %)</option>
+<option value="2" >2 - SCARMARK.Trap.tierName.2 (45 %)</option>
+<option value="3" >3 - SCARMARK.Trap.tierName.3 (30 %)</option>
+<option value="4" >4 - SCARMARK.Trap.tierName.4 (15 %)</option>
+<option value="5" >5 - SCARMARK.Trap.tierName.5 (5 %)</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.test}</span>
+<select name="system.trap.behaviors.main.notice.test">
+<option value="" selected>SCARMARK.TrapActor.noTest</option>
+<optgroup label="SCARMARK.Action.testAttributes">
+<option value="attribute:str" >SCARMARK.Attribute.str</option>
+<option value="attribute:sta" >SCARMARK.Attribute.sta</option>
+<option value="attribute:dex" >SCARMARK.Attribute.dex</option>
+<option value="attribute:agl" >SCARMARK.Attribute.agl</option>
+<option value="attribute:wil" >SCARMARK.Attribute.wil</option>
+<option value="attribute:per" >SCARMARK.Attribute.per</option>
+<option value="attribute:pre" >SCARMARK.Attribute.pre</option>
+<option value="attribute:int" >SCARMARK.Attribute.int</option>
+<option value="attribute:spi" >SCARMARK.Attribute.spi</option>
+</optgroup>
+<optgroup label="SCARMARK.Action.testSkills">
+<option value="skill:7th-son" >7th Son</option>
+<option value="skill:alarwa-ugla" >Alarwa Ugla</option>
+<option value="skill:alchemy" >Alchemy</option>
+<option value="skill:animal-handling" >Animal Handling</option>
+<option value="skill:arcane-combat" >Arcane Combat</option>
+<option value="skill:arcane-alteration" >Arcane: Alteration</option>
+<option value="skill:arcane-elements" >Arcane: Elements</option>
+<option value="skill:arcane-entropy" >Arcane: Entropy</option>
+<option value="skill:arcane-influence" >Arcane: Influence</option>
+<option value="skill:arcane-perception" >Arcane: Perception</option>
+<option value="skill:arcane-vitality" >Arcane: Vitality</option>
+<option value="skill:arcane-warding" >Arcane: Warding</option>
+<option value="skill:close-combat" >Close Combat</option>
+<option value="skill:dodge" >Dodge</option>
+<option value="skill:erminfried" >Erminfried</option>
+<option value="skill:freethinking" >Freethinking</option>
+<option value="skill:friedstein" >Friedstein</option>
+<option value="skill:handicraft" >Handicraft</option>
+<option value="skill:heresy" >Heresy</option>
+<option value="skill:initiative" >Initiative</option>
+<option value="skill:karnoth" >Karnoth</option>
+<option value="skill:language-other" >Language - Other</option>
+<option value="skill:literacy" >Literacy</option>
+<option value="skill:lockpicking" >Lockpicking</option>
+<option value="skill:paganism-ashkara" >Paganism: Ashkara</option>
+<option value="skill:paganism-khrom" >Paganism: Khrom</option>
+<option value="skill:pantheon-chadsseon" >Pantheon: Chadsseon</option>
+<option value="skill:pantheon-gulden" >Pantheon: Gulden</option>
+<option value="skill:pantheon-hella" >Pantheon: Hella</option>
+<option value="skill:pantheon-hierophant" >Pantheon: Hierophant</option>
+<option value="skill:pantheon-iris" >Pantheon: Iris</option>
+<option value="skill:pantheon-manzeus" >Pantheon: Manzeus</option>
+<option value="skill:pantheon-tavax" >Pantheon: Tavax</option>
+<option value="skill:physician" >Physician</option>
+<option value="skill:pickpocketing" >Pickpocketing</option>
+<option value="skill:ranged-combat" >Ranged Combat</option>
+<option value="skill:rhetoric" >Rhetoric</option>
+<option value="skill:riding" >Riding</option>
+<option value="skill:stealth" >Stealth</option>
+<option value="skill:swindle" >Swindle</option>
+<option value="skill:unarmed-combat" >Unarmed Combat</option>
+<option value="skill:vitality" >Vitality</option>
+</optgroup>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.modifier}</span>
+<input type="number" name="system.trap.behaviors.main.notice.difficulty" value="0" min="-100" max="100" step="1" />
+</label>
+</div>
+<details class="trap-result" data-fold="spotCs" data-actions-path="system.trap.behaviors.main.actions" data-result="spotCs">
+<summary data-tooltip="SCARMARK.Trap.then.end, SCARMARK.Trap.learns">
+<span class="trap-result-label">SCARMARK.Trap.result.cs</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.end, SCARMARK.Trap.learns</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.spotCs.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" selected>SCARMARK.Trap.then.end</option>
+<option value="caught" >SCARMARK.Trap.then.caught</option>
+<option value="avoid" >SCARMARK.Trap.then.avoid</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.spotCs.learn" checked /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="spotCs" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="spotCs" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="spotMs" data-actions-path="system.trap.behaviors.main.actions" data-result="spotMs">
+<summary data-tooltip="SCARMARK.Trap.then.avoid">
+<span class="trap-result-label">SCARMARK.Trap.result.ms</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.avoid</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.spotMs.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" >SCARMARK.Trap.then.caught</option>
+<option value="avoid" selected>SCARMARK.Trap.then.avoid</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.spotMs.learn" /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="spotMs" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="spotMs" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="spotMf" data-actions-path="system.trap.behaviors.main.actions" data-result="spotMf">
+<summary data-tooltip="SCARMARK.Trap.then.caught, SCARMARK.Trap.learns">
+<span class="trap-result-label">SCARMARK.Trap.result.mf</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.caught, SCARMARK.Trap.learns</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.spotMf.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" selected>SCARMARK.Trap.then.caught</option>
+<option value="avoid" >SCARMARK.Trap.then.avoid</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.spotMf.learn" checked /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="spotMf" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="spotMf" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="spotCf" data-actions-path="system.trap.behaviors.main.actions" data-result="spotCf">
+<summary data-tooltip="SCARMARK.Trap.then.caught">
+<span class="trap-result-label">SCARMARK.Trap.result.cf</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.caught</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.spotCf.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" selected>SCARMARK.Trap.then.caught</option>
+<option value="avoid" >SCARMARK.Trap.then.avoid</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.spotCf.learn" /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="spotCf" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="spotCf" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+</fieldset>
+<fieldset class="effect-box trap-step" data-step="avoid">
+<legend class="sm-box-title">SCARMARK.Trap.step.avoid</legend>
+<div class="effect-pair trap-test">
+<label>
+<span>{SCARMARK.Trap.difficulty} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.difficultyHint}" aria-label="{SCARMARK.Trap.difficultyHint}">
+</i>
+</span>
+<select name="system.trap.tier">
+<option value="0" >0 - SCARMARK.Trap.tierName.0 (80 %)</option>
+<option value="1" selected>1 - SCARMARK.Trap.tierName.1 (60 %)</option>
+<option value="2" >2 - SCARMARK.Trap.tierName.2 (45 %)</option>
+<option value="3" >3 - SCARMARK.Trap.tierName.3 (30 %)</option>
+<option value="4" >4 - SCARMARK.Trap.tierName.4 (15 %)</option>
+<option value="5" >5 - SCARMARK.Trap.tierName.5 (5 %)</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.test}</span>
+<select name="system.trap.avoidTest">
+<option value="" >SCARMARK.Trap.avoidTestDefault</option>
+<optgroup label="SCARMARK.Action.testAttributes">
+<option value="attribute:str" >SCARMARK.Attribute.str</option>
+<option value="attribute:sta" >SCARMARK.Attribute.sta</option>
+<option value="attribute:dex" >SCARMARK.Attribute.dex</option>
+<option value="attribute:agl" >SCARMARK.Attribute.agl</option>
+<option value="attribute:wil" >SCARMARK.Attribute.wil</option>
+<option value="attribute:per" >SCARMARK.Attribute.per</option>
+<option value="attribute:pre" >SCARMARK.Attribute.pre</option>
+<option value="attribute:int" >SCARMARK.Attribute.int</option>
+<option value="attribute:spi" >SCARMARK.Attribute.spi</option>
+</optgroup>
+<optgroup label="SCARMARK.Action.testSkills">
+<option value="skill:7th-son" >7th Son</option>
+<option value="skill:alarwa-ugla" >Alarwa Ugla</option>
+<option value="skill:alchemy" >Alchemy</option>
+<option value="skill:animal-handling" >Animal Handling</option>
+<option value="skill:arcane-combat" >Arcane Combat</option>
+<option value="skill:arcane-alteration" >Arcane: Alteration</option>
+<option value="skill:arcane-elements" >Arcane: Elements</option>
+<option value="skill:arcane-entropy" >Arcane: Entropy</option>
+<option value="skill:arcane-influence" >Arcane: Influence</option>
+<option value="skill:arcane-perception" >Arcane: Perception</option>
+<option value="skill:arcane-vitality" >Arcane: Vitality</option>
+<option value="skill:arcane-warding" >Arcane: Warding</option>
+<option value="skill:close-combat" >Close Combat</option>
+<option value="skill:dodge" >Dodge</option>
+<option value="skill:erminfried" >Erminfried</option>
+<option value="skill:freethinking" >Freethinking</option>
+<option value="skill:friedstein" >Friedstein</option>
+<option value="skill:handicraft" >Handicraft</option>
+<option value="skill:heresy" >Heresy</option>
+<option value="skill:initiative" >Initiative</option>
+<option value="skill:karnoth" >Karnoth</option>
+<option value="skill:language-other" >Language - Other</option>
+<option value="skill:literacy" >Literacy</option>
+<option value="skill:lockpicking" >Lockpicking</option>
+<option value="skill:paganism-ashkara" >Paganism: Ashkara</option>
+<option value="skill:paganism-khrom" >Paganism: Khrom</option>
+<option value="skill:pantheon-chadsseon" >Pantheon: Chadsseon</option>
+<option value="skill:pantheon-gulden" >Pantheon: Gulden</option>
+<option value="skill:pantheon-hella" >Pantheon: Hella</option>
+<option value="skill:pantheon-hierophant" >Pantheon: Hierophant</option>
+<option value="skill:pantheon-iris" >Pantheon: Iris</option>
+<option value="skill:pantheon-manzeus" >Pantheon: Manzeus</option>
+<option value="skill:pantheon-tavax" >Pantheon: Tavax</option>
+<option value="skill:physician" >Physician</option>
+<option value="skill:pickpocketing" >Pickpocketing</option>
+<option value="skill:ranged-combat" >Ranged Combat</option>
+<option value="skill:rhetoric" >Rhetoric</option>
+<option value="skill:riding" >Riding</option>
+<option value="skill:stealth" >Stealth</option>
+<option value="skill:swindle" >Swindle</option>
+<option value="skill:unarmed-combat" >Unarmed Combat</option>
+<option value="skill:vitality" >Vitality</option>
+</optgroup>
+<option value="&lt;b&gt;text&lt;/b&gt;" selected>&lt;b&gt;text&lt;/b&gt;</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.modifier}</span>
+<input type="number" name="system.trap.avoidModifier" value="1" min="-100" max="100" step="1" />
+</label>
+</div>
+<details class="trap-result" data-fold="avoidCs" data-actions-path="system.trap.behaviors.main.actions" data-result="avoidCs">
+<summary data-tooltip="SCARMARK.Trap.then.end, SCARMARK.Trap.learns">
+<span class="trap-result-label">SCARMARK.Trap.result.cs</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.end, SCARMARK.Trap.learns</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.avoidCs.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" selected>SCARMARK.Trap.then.end</option>
+<option value="caught" >SCARMARK.Trap.then.caught</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.avoidCs.learn" checked /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="avoidCs" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="avoidCs" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="avoidMs" data-actions-path="system.trap.behaviors.main.actions" data-result="avoidMs">
+<summary data-tooltip="SCARMARK.Trap.then.end, SCARMARK.Trap.learns">
+<span class="trap-result-label">SCARMARK.Trap.result.ms</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.end, SCARMARK.Trap.learns</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.avoidMs.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" selected>SCARMARK.Trap.then.end</option>
+<option value="caught" >SCARMARK.Trap.then.caught</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.avoidMs.learn" checked /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="avoidMs" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="avoidMs" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="avoidMf" data-actions-path="system.trap.behaviors.main.actions" data-result="avoidMf">
+<summary data-tooltip="SCARMARK.Trap.then.caught, SCARMARK.Trap.learns">
+<span class="trap-result-label">SCARMARK.Trap.result.mf</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.caught, SCARMARK.Trap.learns</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.avoidMf.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" selected>SCARMARK.Trap.then.caught</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.avoidMf.learn" checked /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="avoidMf" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="avoidMf" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="avoidCf" data-actions-path="system.trap.behaviors.main.actions" data-result="avoidCf">
+<summary data-tooltip="SCARMARK.Trap.then.caught">
+<span class="trap-result-label">SCARMARK.Trap.result.cf</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.caught</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.avoidCf.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" selected>SCARMARK.Trap.then.caught</option>
+<option value="disarm" >SCARMARK.Trap.then.disarm</option>
+</select>
+<label class="checkbox-label" data-tooltip="{SCARMARK.Trap.learnsHint}">
+<input type="checkbox" name="system.trap.behaviors.main.results.avoidCf.learn" /> {SCARMARK.Trap.learns}</label>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="avoidCf" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="avoidCf" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+</fieldset>
+<fieldset class="effect-box trap-step" data-step="disarm">
+<legend class="sm-box-title">SCARMARK.Trap.step.disarm</legend>
+<div class="effect-pair trap-test">
+<label>
+<span>{SCARMARK.Trap.difficulty} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.difficultyHint}" aria-label="{SCARMARK.Trap.difficultyHint}">
+</i>
+</span>
+<select name="system.trap.disarmTier">
+<option value="0" >0 - SCARMARK.Trap.noRoll</option>
+<option value="1" selected>1 - SCARMARK.Trap.tierName.1 (60 %)</option>
+<option value="2" >2 - SCARMARK.Trap.tierName.2 (45 %)</option>
+<option value="3" >3 - SCARMARK.Trap.tierName.3 (30 %)</option>
+<option value="4" >4 - SCARMARK.Trap.tierName.4 (15 %)</option>
+<option value="5" >5 - SCARMARK.Trap.tierName.5 (5 %)</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.test}</span>
+<select name="system.trap.disarmTest">
+<option value="" >SCARMARK.Trap.disarmTestDefault</option>
+<optgroup label="SCARMARK.Action.testAttributes">
+<option value="attribute:str" >SCARMARK.Attribute.str</option>
+<option value="attribute:sta" >SCARMARK.Attribute.sta</option>
+<option value="attribute:dex" >SCARMARK.Attribute.dex</option>
+<option value="attribute:agl" >SCARMARK.Attribute.agl</option>
+<option value="attribute:wil" >SCARMARK.Attribute.wil</option>
+<option value="attribute:per" >SCARMARK.Attribute.per</option>
+<option value="attribute:pre" >SCARMARK.Attribute.pre</option>
+<option value="attribute:int" >SCARMARK.Attribute.int</option>
+<option value="attribute:spi" >SCARMARK.Attribute.spi</option>
+</optgroup>
+<optgroup label="SCARMARK.Action.testSkills">
+<option value="skill:7th-son" >7th Son</option>
+<option value="skill:alarwa-ugla" >Alarwa Ugla</option>
+<option value="skill:alchemy" >Alchemy</option>
+<option value="skill:animal-handling" >Animal Handling</option>
+<option value="skill:arcane-combat" >Arcane Combat</option>
+<option value="skill:arcane-alteration" >Arcane: Alteration</option>
+<option value="skill:arcane-elements" >Arcane: Elements</option>
+<option value="skill:arcane-entropy" >Arcane: Entropy</option>
+<option value="skill:arcane-influence" >Arcane: Influence</option>
+<option value="skill:arcane-perception" >Arcane: Perception</option>
+<option value="skill:arcane-vitality" >Arcane: Vitality</option>
+<option value="skill:arcane-warding" >Arcane: Warding</option>
+<option value="skill:close-combat" >Close Combat</option>
+<option value="skill:dodge" >Dodge</option>
+<option value="skill:erminfried" >Erminfried</option>
+<option value="skill:freethinking" >Freethinking</option>
+<option value="skill:friedstein" >Friedstein</option>
+<option value="skill:handicraft" >Handicraft</option>
+<option value="skill:heresy" >Heresy</option>
+<option value="skill:initiative" >Initiative</option>
+<option value="skill:karnoth" >Karnoth</option>
+<option value="skill:language-other" >Language - Other</option>
+<option value="skill:literacy" >Literacy</option>
+<option value="skill:lockpicking" >Lockpicking</option>
+<option value="skill:paganism-ashkara" >Paganism: Ashkara</option>
+<option value="skill:paganism-khrom" >Paganism: Khrom</option>
+<option value="skill:pantheon-chadsseon" >Pantheon: Chadsseon</option>
+<option value="skill:pantheon-gulden" >Pantheon: Gulden</option>
+<option value="skill:pantheon-hella" >Pantheon: Hella</option>
+<option value="skill:pantheon-hierophant" >Pantheon: Hierophant</option>
+<option value="skill:pantheon-iris" >Pantheon: Iris</option>
+<option value="skill:pantheon-manzeus" >Pantheon: Manzeus</option>
+<option value="skill:pantheon-tavax" >Pantheon: Tavax</option>
+<option value="skill:physician" >Physician</option>
+<option value="skill:pickpocketing" >Pickpocketing</option>
+<option value="skill:ranged-combat" >Ranged Combat</option>
+<option value="skill:rhetoric" >Rhetoric</option>
+<option value="skill:riding" >Riding</option>
+<option value="skill:stealth" >Stealth</option>
+<option value="skill:swindle" >Swindle</option>
+<option value="skill:unarmed-combat" >Unarmed Combat</option>
+<option value="skill:vitality" >Vitality</option>
+</optgroup>
+<option value="&lt;b&gt;text&lt;/b&gt;" selected>&lt;b&gt;text&lt;/b&gt;</option>
+</select>
+</label>
+<label>
+<span>{SCARMARK.Trap.modifier}</span>
+<input type="number" name="system.trap.disarmModifier" value="1" min="-100" max="100" step="1" />
+</label>
+</div>
+<details class="trap-result" data-fold="disarmCs" data-actions-path="system.trap.behaviors.main.actions" data-result="disarmCs">
+<summary data-tooltip="SCARMARK.Trap.then.disarmed">
+<span class="trap-result-label">SCARMARK.Trap.result.cs</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.disarmed</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.disarmCs.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" >SCARMARK.Trap.then.caught</option>
+<option value="disarmed" selected>SCARMARK.Trap.then.disarmed</option>
+</select>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="disarmCs" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="disarmCs" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="disarmMs" data-actions-path="system.trap.behaviors.main.actions" data-result="disarmMs">
+<summary data-tooltip="SCARMARK.Trap.then.disarmed">
+<span class="trap-result-label">SCARMARK.Trap.result.ms</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.disarmed</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.disarmMs.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" >SCARMARK.Trap.then.caught</option>
+<option value="disarmed" selected>SCARMARK.Trap.then.disarmed</option>
+</select>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="disarmMs" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="disarmMs" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="disarmMf" data-actions-path="system.trap.behaviors.main.actions" data-result="disarmMf">
+<summary data-tooltip="SCARMARK.Trap.then.caught">
+<span class="trap-result-label">SCARMARK.Trap.result.mf</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.caught</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.disarmMf.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" selected>SCARMARK.Trap.then.caught</option>
+<option value="disarmed" >SCARMARK.Trap.then.disarmed</option>
+</select>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="disarmMf" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="disarmMf" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+<details class="trap-result" data-fold="disarmCf" data-actions-path="system.trap.behaviors.main.actions" data-result="disarmCf">
+<summary data-tooltip="SCARMARK.Trap.then.caught">
+<span class="trap-result-label">SCARMARK.Trap.result.cf</span>
+<span class="trap-result-summary">SCARMARK.Trap.then.caught</span>
+</summary>
+<div class="trap-result-line">
+<select name="system.trap.behaviors.main.results.disarmCf.then" aria-label="{SCARMARK.Trap.thenLabel}">
+<option value="end" >SCARMARK.Trap.then.end</option>
+<option value="caught" selected>SCARMARK.Trap.then.caught</option>
+<option value="disarmed" >SCARMARK.Trap.then.disarmed</option>
+</select>
+</div>
+<div class="trap-result-line">
+<input type="text" data-result-message="disarmCf" value="" placeholder="{SCARMARK.Trap.messagePlaceholder}" />
+<select class="trap-result-add" data-add-result="disarmCf" aria-label="{SCARMARK.Trap.add}">
+<option value="">{SCARMARK.Trap.add}</option>
+<option value="injury">{SCARMARK.Trap.addInjury}</option>
+<option value="effect">{SCARMARK.Trap.addEffect}</option>
+<option value="table">{SCARMARK.Trap.addTable}</option>
+<option value="macro">{SCARMARK.Trap.addMacro}</option>
+</select>
+</div>
+<ul class="trap-result-actions">
+</ul>
+</details>
+</fieldset>
+</section>
+</div>

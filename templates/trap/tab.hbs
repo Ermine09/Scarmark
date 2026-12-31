@@ -1,0 +1,4 @@
+{{!-- The Trap tab of a document that can be rigged (sheets/trap-form.mjs TrapTabMixin): a gear item with Trap ticked (the settings the trap actor gets when the item is put on the map) and a rigged container actor (the GM only; the form says itself what is left out). Context: trap (view/trap-view.mjs buildTrapForm). --}}
+<div class="tab trap{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="trap">
+  {{> "systems/scarmark/templates/trap/trap-form.hbs" trap=trap tabHint=true}}
+</div>

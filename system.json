@@ -1,0 +1,338 @@
+{
+  "id": "scarmark",
+  "title": "Scarmark",
+  "description": "Vlastní TTRPG systém pro Foundry VTT. Nízko-magický, mechanicky štíhlý, roleplay-first.",
+  "version": "1.6.4",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.371"
+  },
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "authors": [
+    {
+      "name": "Daniel"
+    }
+  ],
+  "media": [
+    {
+      "type": "setup",
+      "url": "systems/scarmark/artwork/scene art/scarmark_landing page.png"
+    },
+    {
+      "type": "cover",
+      "url": "systems/scarmark/artwork/scene art/scarmark_landing page.png"
+    }
+  ],
+  "esmodules": [
+    "module/scarmark.mjs"
+  ],
+  "styles": [
+    "css/base/tokens.css",
+    "css/base/sheet.css",
+    "css/base/controls.css",
+    "css/base/tooltips.css",
+    "css/actor/header.css",
+    "css/actor/attributes.css",
+    "css/actor/skills.css",
+    "css/actor/gear.css",
+    "css/actor/lists.css",
+    "css/actor/layout.css",
+    "css/actor/container-sheet.css",
+    "css/actor/combat.css",
+    "css/actor/armor.css",
+    "css/actor/esoterics.css",
+    "css/actor/effects.css",
+    "css/actor/journal.css",
+    "css/item/common.css",
+    "css/item/skill-trait.css",
+    "css/item/effects-flat.css",
+    "css/item/actions.css",
+    "css/item/equipment.css",
+    "css/item/formula.css",
+    "css/item/effect-sheet.css",
+    "css/item/trap-form.css",
+    "css/foundry/region-behavior.css",
+    "css/chat/cards.css",
+    "css/dialogs/dialogs.css",
+    "css/dialogs/workbench.css",
+    "css/dialogs/patrol-list.css",
+    "css/dialogs/challenge-board.css",
+    "css/dialogs/shop.css",
+    "css/base/mobile.css",
+    "css/foundry/time-panel.css",
+    "css/foundry/combat-panel.css",
+    "css/foundry/calendar.css",
+    "css/foundry/world-news.css",
+    "css/foundry/compendium-sidebar.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "cs",
+      "name": "Čeština",
+      "path": "lang/cs.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "creature": {},
+      "npc": {},
+      "animal": {},
+      "container": {},
+      "shop": {},
+      "trap": {}
+    },
+    "RegionBehavior": {
+      "step": {},
+      "trap": {}
+    },
+    "Item": {
+      "trait": {},
+      "gear": {},
+      "potion": {},
+      "skill": {},
+      "weapon": {},
+      "missile": {},
+      "armorLocation": {},
+      "armor": {},
+      "container": {},
+      "injury": {},
+      "invocation": {},
+      "spell": {},
+      "psionic": {},
+      "action": {},
+      "region": {},
+      "formula": {}
+    }
+  },
+  "packs": [
+    {
+      "name": "actions",
+      "label": "Skutky",
+      "system": "scarmark",
+      "path": "packs/actions",
+      "type": "Item"
+    },
+    {
+      "name": "weapons",
+      "label": "Zbraně",
+      "system": "scarmark",
+      "path": "packs/weapons",
+      "type": "Item"
+    },
+    {
+      "name": "armor",
+      "label": "Zbroj a brnění",
+      "system": "scarmark",
+      "path": "packs/armor",
+      "type": "Item"
+    },
+    {
+      "name": "armor-locations",
+      "label": "Místa na zbroji",
+      "system": "scarmark",
+      "path": "packs/armor-locations",
+      "type": "Item"
+    },
+    {
+      "name": "character-effects",
+      "label": "Vlivy na postavy",
+      "system": "scarmark",
+      "path": "packs/character-effects",
+      "type": "ActiveEffect"
+    },
+    {
+      "name": "weapon-effects",
+      "label": "Vlivy zbraní",
+      "system": "scarmark",
+      "path": "packs/weapon-effects",
+      "type": "ActiveEffect"
+    },
+    {
+      "name": "armor-effects",
+      "label": "Vlivy zbroje",
+      "system": "scarmark",
+      "path": "packs/armor-effects",
+      "type": "ActiveEffect"
+    },
+    {
+      "name": "effects",
+      "label": "Vlivy rozmanité",
+      "system": "scarmark",
+      "path": "packs/effects",
+      "type": "ActiveEffect"
+    },
+    {
+      "name": "alcohol-hangover",
+      "label": "Opilost a kocovina",
+      "system": "scarmark",
+      "path": "packs/alcohol-hangover",
+      "type": "ActiveEffect"
+    },
+    {
+      "name": "potion-sickness",
+      "label": "Neduh z lektvarů",
+      "system": "scarmark",
+      "path": "packs/potion-sickness",
+      "type": "ActiveEffect"
+    },
+    {
+      "name": "macros",
+      "label": "Kejkle (makra)",
+      "system": "scarmark",
+      "path": "packs/macros",
+      "type": "Macro"
+    },
+    {
+      "name": "tables",
+      "label": "Losové tabule",
+      "system": "scarmark",
+      "path": "packs/tables",
+      "type": "RollTable"
+    },
+    {
+      "name": "invocations",
+      "label": "Zázraky",
+      "system": "scarmark",
+      "path": "packs/invocations",
+      "type": "Item"
+    },
+    {
+      "name": "race-sheets",
+      "label": "Vzorové karty postav (Rasy)",
+      "system": "scarmark",
+      "path": "packs/race-sheets",
+      "type": "Actor"
+    },
+    {
+      "name": "currencies",
+      "label": "Mince a platidla",
+      "system": "scarmark",
+      "path": "packs/currencies",
+      "type": "Item"
+    },
+    {
+      "name": "valuables",
+      "label": "Drahocennosti",
+      "system": "scarmark",
+      "path": "packs/valuables",
+      "type": "Item"
+    },
+    {
+      "name": "alchemy",
+      "label": "Alchymie",
+      "system": "scarmark",
+      "path": "packs/alchemy",
+      "type": "Item"
+    },
+    {
+      "name": "otravy",
+      "label": "Otravy",
+      "system": "scarmark",
+      "path": "packs/otravy",
+      "type": "Item"
+    },
+    {
+      "name": "choroby",
+      "label": "Choroby",
+      "system": "scarmark",
+      "path": "packs/choroby",
+      "type": "Item"
+    },
+    {
+      "name": "gear",
+      "label": "Výbava",
+      "system": "scarmark",
+      "path": "packs/gear",
+      "type": "Item"
+    },
+    {
+      "name": "food",
+      "label": "Mok a krmě",
+      "system": "scarmark",
+      "path": "packs/food",
+      "type": "Item"
+    },
+    {
+      "name": "bags",
+      "label": "Zavazadla a pouzdra",
+      "system": "scarmark",
+      "path": "packs/bags",
+      "type": "Item"
+    },
+    {
+      "name": "traps",
+      "label": "Pasti",
+      "system": "scarmark",
+      "path": "packs/traps",
+      "type": "Item"
+    },
+    {
+      "name": "parts",
+      "label": "Součásti a suroviny",
+      "system": "scarmark",
+      "path": "packs/parts",
+      "type": "Item"
+    },
+    {
+      "name": "formulas",
+      "label": "Předpisy a nárysy",
+      "system": "scarmark",
+      "path": "packs/formulas",
+      "type": "Item"
+    },
+    {
+      "name": "tools",
+      "label": "Nářadí a nástroje",
+      "system": "scarmark",
+      "path": "packs/tools",
+      "type": "Item"
+    },
+    {
+      "name": "hocus-pocus",
+      "label": "Čáry máry",
+      "system": "scarmark",
+      "path": "packs/hocus-pocus",
+      "type": "Item"
+    },
+    {
+      "name": "fish",
+      "label": "Ryby",
+      "system": "scarmark",
+      "path": "packs/fish",
+      "type": "Item"
+    },
+    {
+      "name": "services",
+      "label": "Služby a řemesla",
+      "system": "scarmark",
+      "path": "packs/services",
+      "type": "Item"
+    },
+    {
+      "name": "journal",
+      "label": "Zápisy",
+      "system": "scarmark",
+      "path": "packs/journal",
+      "type": "JournalEntry"
+    },
+    {
+      "name": "scenes",
+      "label": "Dějiště",
+      "system": "scarmark",
+      "path": "packs/scenes",
+      "type": "Scene"
+    }
+  ],
+  "url": "https://github.com/Ermine09/Scarmark",
+  "manifest": "https://raw.githubusercontent.com/Ermine09/Scarmark/czech-version/system.json",
+  "download": "https://github.com/Ermine09/Scarmark/archive/refs/heads/czech-version.zip"
+}

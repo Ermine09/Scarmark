@@ -1,0 +1,44 @@
+{{!-- The Actions panel: the Add link on the right, then a header (Actions | What | Add), then one row per action with its name and what it does (what sets it off is the tooltip of the row) (like the Effects tab), in the order of the chains: an action that waits for a test comes under it, indented by row.depth; data-index is the index of the action in the stored list (row.index): the name opens the window that edits the action, the switch and the red bin sit on the right. A row drags out as a copy of its action, and an Action from the compendium or the Items directory dropped on the panel adds its action. Parameter: panel - the view model from prepareActionsPanel (sheets/actions/action-panel.mjs). Not tied to item sheets: the data path comes from panel.path. --}}
+<div class="actions-panel" data-actions-path="{{panel.path}}">
+  <div class="actions-header">
+    <span class="col-action">{{localize 'SCARMARK.Action.colActions'}}</span>
+    <span class="col-what">{{localize 'SCARMARK.Action.colWhat'}}</span>
+    {{#if panel.canSync}}
+    <span class="header-links">
+      <a class="update-actions sm-icon" data-action="updateFromLibrary" title="{{localize 'SCARMARK.Sync.button'}}"><i class="fa-solid fa-rotate"></i></a>
+      {{#if @root.isOwner}}
+      <a class="sm-add" data-action="createAction">
+        <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+      </a>
+      {{/if}}
+    </span>
+    {{else}}
+    {{#if @root.isOwner}}
+    <a class="sm-add" data-action="createAction">
+      <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+    </a>
+    {{/if}}
+    {{/if}}
+  </div>
+  <ol class="actions-list">
+    {{#each panel.rows as |row index|}}
+    <li class="action-entry{{#if row.disabled}} action-off{{/if}}{{#if row.depth}} action-chained{{/if}}" data-index="{{row.index}}" title="{{localize 'SCARMARK.Action.colWhen'}}: {{row.whenLabel}}"{{#if row.depth}} style="--sm-depth: {{row.depth}}"{{/if}}>
+      <a class="action-label" data-action="editAction">{{row.label}}</a>
+      <span class="action-what">{{row.whatLabel}}</span>
+      <span class="col-tools">
+        <a class="action-toggle" data-action="toggleAction" title="{{localize 'SCARMARK.Action.toggle'}}"><i class="fa-solid {{#if row.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i></a>
+        {{#if ../panel.canSync}}
+        <a class="action-load" data-action="loadAction" title="{{localize 'SCARMARK.Compendium.loadFrom'}}"><i class="fa-solid fa-file-import"></i></a>
+        <a class="action-save" data-action="saveAction" title="{{localize 'SCARMARK.Compendium.saveTo'}}"><i class="fa-solid fa-floppy-disk"></i></a>
+        {{/if}}
+        {{#if @root.isOwner}}
+        <a class="action-delete sm-icon sm-delete" data-action="deleteAction" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+        {{/if}}
+      </span>
+    </li>
+    {{/each}}
+    {{#unless panel.rows.length}}
+    <li class="action-empty">{{localize 'SCARMARK.Action.none'}}</li>
+    {{/unless}}
+  </ol>
+</div>

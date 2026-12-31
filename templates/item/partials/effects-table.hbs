@@ -1,0 +1,58 @@
+{{!-- The effects of an item: header with the Add link and the list. Parameters (all optional): heading - lang key of a title above the table, or tableTitle - the title as text; effects - the list (the item's effects by default); tableClass - more classes of the box; tableOn - false dims the box (is-disabled); tableTarget - its data-target; addAction - an Add link of its own (data-kind tableTarget) instead of the usual header links, at the right end of the title line; columns - false leaves out the row of column names (a list under another one that has it); noAdd - no link at all; deleteOnly - only the delete tool on a row; noEmpty - no "none" line for an empty list. --}}
+<div class="effects-flat{{#if tableClass}} {{tableClass}}{{/if}}{{#if (eq tableOn false)}} is-disabled{{/if}}"{{#if tableTarget}} data-target="{{tableTarget}}"{{/if}}>
+  {{#if heading}}
+  <h3>{{localize heading}}</h3>
+  {{else if tableTitle}}
+  <h3 class="effects-title-line">
+    <span>{{tableTitle}}</span>
+    {{#if addAction}}{{#if @root.isOwner}}<a class="sm-add" data-action="{{addAction}}" data-kind="{{tableTarget}}"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a>{{/if}}{{/if}}
+  </h3>
+  {{/if}}
+  {{#unless (eq columns false)}}
+  <div class="effects-header">
+    <span class="col-name">{{localize 'SCARMARK.Effect.effect'}}</span>
+    <span class="col-duration">{{localize 'SCARMARK.Effect.duration'}}</span>
+    <span class="col-changes">{{localize 'SCARMARK.Effect.changes'}}</span>
+    {{#if addAction}}
+    <span></span>
+    {{else if noAdd}}
+    <span></span>
+    {{else}}
+    {{> "systems/scarmark/templates/common/effect-header-links.hbs"}}
+    {{/if}}
+  </div>
+  {{/unless}}
+  <ol class="effects-list flat">
+    {{#each effects as |effect|}}
+    <li class="effect-entry{{#if effect.disabled}} is-disabled{{/if}}" data-effect-id="{{effect.id}}">
+      <span class="col-name">
+        <img class="effect-icon" src="{{effect.img}}" alt="" />
+        <a class="effect-name" data-action="editEffect">{{effect.name}}</a>
+      </span>
+      <span class="col-duration">{{effectDuration effect}}</span>
+      <span class="col-changes">
+        {{lookup @root.effectChanges effect.id}}
+      </span>
+      <span class="col-tools">
+        {{#unless ../deleteOnly}}
+        <a class="effect-toggle" data-action="toggleEffect" title="{{localize 'SCARMARK.Effect.toggle'}}">
+          <i class="fa-solid {{#if effect.disabled}}fa-toggle-off{{else}}fa-toggle-on{{/if}}"></i>
+        </a>
+        {{#if @root.isGM}}
+        <a class="effect-load" data-action="loadEffect" title="{{localize 'SCARMARK.Compendium.loadFrom'}}"><i class="fa-solid fa-file-import"></i></a>
+        <a class="effect-save" data-action="saveEffect" title="{{localize 'SCARMARK.Compendium.saveTo'}}"><i class="fa-solid fa-floppy-disk"></i></a>
+        {{/if}}
+        {{/unless}}
+        {{#if @root.isOwner}}
+        <a class="effect-delete sm-icon sm-delete" data-action="deleteEffect" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+        {{/if}}
+      </span>
+    </li>
+    {{/each}}
+    {{#unless noEmpty}}
+    {{#unless effects.length}}
+    <li class="effect-empty">{{localize 'SCARMARK.Effect.none'}}</li>
+    {{/unless}}
+    {{/unless}}
+  </ol>
+</div>

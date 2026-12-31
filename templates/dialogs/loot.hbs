@@ -1,0 +1,22 @@
+{{!-- The loot window (sheets/loot-window.mjs). Context: targets - the characters of the user ({uuid, name, selected}); rows - the items found so far ({id, name, img, quantityLabel, contentsLabel}); scanning - the first search is still going; busy - an item is being taken; takingLabel and seconds - what is being taken and the seconds left; empty - nothing more to take. --}}
+<div class="loot-body">
+  <label class="loot-target">
+    <span>{{localize "SCARMARK.Loot.into"}}</span>
+    <select name="target" {{#if busy}}disabled{{/if}}>
+      {{#each targets}}<option value="{{uuid}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+    </select>
+  </label>
+  {{#if scanning}}<p class="loot-searching"><i class="fa-solid fa-magnifying-glass"></i> {{localize "SCARMARK.Loot.searching"}}</p>{{/if}}
+  <ul class="loot-list">
+    {{#each rows}}
+    <li class="loot-row">
+      <img src="{{img}}" width="24" height="24" alt="" />
+      <span class="loot-name">{{name}}{{#if quantityLabel}} {{quantityLabel}}{{/if}}</span>
+      {{#if contentsLabel}}<em class="loot-contents">{{contentsLabel}}</em>{{/if}}
+      <button type="button" data-action="take" data-id="{{id}}" {{#if ../busy}}disabled{{/if}}>{{localize "SCARMARK.Loot.take"}}</button>
+    </li>
+    {{/each}}
+  </ul>
+  {{#if busy}}<p class="loot-taking"><i class="fa-solid fa-hand"></i> {{takingLabel}} <span data-loot-countdown>{{seconds}}</span> s</p>{{/if}}
+  {{#if empty}}<p class="loot-empty">{{localize "SCARMARK.Loot.empty"}}</p>{{/if}}
+</div>

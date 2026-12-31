@@ -1,0 +1,17 @@
+{{!-- The two lines under the species (context: the actor sheet). Fatigue is typed right here (the stored value, without the effects on it); Wound Level and Burden show their tooltip (helpers/item-tooltip.mjs: the injuries, the load). Stress, Spirit Capacity and Faith Points are not fields of the Actor form (the Skills and Esoterics tabs hold the named ones), so they are written by data-resource / data-skill-field listeners (sheets/actor-listeners.mjs). --}}
+<div class="header-vitals">
+  <div class="penalties">
+    <label class="stat stat-fatigue"><span>{{localize 'SCARMARK.Fatigue'}}</span> <input type="number" step="1" min="0" name="system.resources.fatigue" value="{{combat.fatigueSource}}" /></label>
+    <span class="stat stat-tip" data-sm-header-tip="wounds"><span>{{localize 'SCARMARK.WL'}}</span> {{system.wl}}</span>
+    <span class="stat stat-tip" data-sm-header-tip="burden"><span>{{localize 'SCARMARK.Burden'}}</span> {{system.burden}}</span>
+    <label class="stat stat-fatigue"><span>{{localize 'SCARMARK.Nerve.stress'}}</span> <input type="number" step="1" min="0" data-resource="stress" value="{{nerve.stressSource}}"{{#unless isGM}} disabled title="{{localize 'SCARMARK.Nerve.gmOnly'}}"{{/unless}} /></label>
+  </div>
+  <div class="penalties">
+    {{#if esotericsStats.spirit}}
+    <label class="stat stat-fatigue"><span>{{localize 'SCARMARK.Esoterics.spiritCapacity'}}</span> <input type="number" step="1" min="0" data-resource="spiritCapacity" value="{{esotericsStats.spiritCapacity}}" /><span class="stat-max">/ {{esotericsStats.spirit}}</span></label>
+    {{/if}}
+    {{#each esotericsStats.religions as |rel|}}
+    <label class="stat stat-fatigue" data-skill-id="{{rel.id}}"><span>{{localize 'SCARMARK.Esoterics.faithPoints'}}{{#if ../esotericsStats.manyReligions}} &middot; {{rel.name}}{{/if}}</span> <input type="number" step="1" min="0" data-skill-field="faithPoints" value="{{rel.fp}}" title="{{rel.name}}" /></label>
+    {{/each}}
+  </div>
+</div>

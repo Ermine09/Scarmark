@@ -1,0 +1,13 @@
+{{!-- A roll-down of the Actions panel. Parameters: field - { name, options } (never a blank option: the chosen one is marked) or, when field.grouped, { name, blankSelected, groups: [{ label, options }] }; cls - the class of the select. --}}
+<select class="{{cls}}" name="{{field.name}}">
+  {{#if field.grouped}}
+  {{#if field.empty}}<option value="" selected>{{localize 'SCARMARK.Action.nothingToPick'}}</option>{{/if}}
+  {{#each field.groups}}
+  <optgroup label="{{label}}">
+    {{#each options}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+  </optgroup>
+  {{/each}}
+  {{else}}
+  {{#each field.options}}<option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>{{/each}}
+  {{/if}}
+</select>

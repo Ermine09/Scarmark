@@ -1,0 +1,145 @@
+<!-- part: header -->
+<header class="sheet-header item-header">
+<img class="portrait" src="icons/item.svg" data-action="editImage" alt="Item &lt;name&gt;" />
+<input class="name-input" type="text" name="name" value="Item &lt;name&gt;" placeholder="{SCARMARK.NamePlaceholder}" />
+</header>
+<!-- part: details -->
+<div class="tab details active" data-group="primary" data-tab="details">
+<div class="sm-item-form">
+<fieldset class="sm-box item-general">
+<legend class="sm-box-title">{SCARMARK.Section.general}</legend>
+<div class="item-basics has-container">
+<div class="field in-container">
+<label>{SCARMARK.Container.inContainer}</label>
+<select name="system.container">
+<option value="" >{SCARMARK.Container.onPerson}</option>
+<option value="box" >Backpack</option>
+</select>
+</div>
+<div class="field quantity">
+<label>{SCARMARK.Quantity}</label>
+<input type="number" step="1" name="system.quantity" value="2" />
+</div>
+<div class="field weight">
+<label>{SCARMARK.WeightKg}</label>
+<input type="number" step="any" name="system.weight" value="1" />
+</div>
+<div class="field value">
+<label>{SCARMARK.Value}</label>
+<input type="number" step="any" name="system.value" value="1" />
+</div>
+</div>
+</fieldset>
+<fieldset class="sm-box sm-usage">
+<legend class="sm-box-title">{SCARMARK.Potion.what}</legend>
+<div class="sm-row-spread">
+<label class="sm-inline-field"> {SCARMARK.Potion.kindLabel} <select name="system.kind">
+<option value="potion" >SCARMARK.Potion.kind.potion</option>
+<option value="poison" selected>SCARMARK.Potion.kind.poison</option>
+<option value="narcotic" >SCARMARK.Potion.kind.narcotic</option>
+<option value="drink" >SCARMARK.Potion.kind.drink</option>
+<option value="pyrotechnic" >SCARMARK.Potion.kind.pyrotechnic</option>
+</select>
+</label>
+<label class="sm-inline-field"> {SCARMARK.Gear.toxicity} <input type="number" step="1" min="0" name="system.toxicity" value="1" />
+</label>
+</div>
+</fieldset>
+<fieldset class="sm-box sm-potion-targets">
+<legend class="sm-box-title">{SCARMARK.Potion.usedOn}</legend>
+<div class="sm-row-spread">
+<label class="checkbox-label">
+<input type="checkbox" name="system.targets.creature" checked /> SCARMARK.Potion.target.creature</label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.targets.weapon" checked /> SCARMARK.Potion.target.weapon</label>
+<label class="checkbox-label is-disabled">
+<input type="checkbox" name="system.targets.armor" disabled /> SCARMARK.Potion.target.armor</label>
+<label class="checkbox-label is-disabled">
+<input type="checkbox" name="system.targets.wound" disabled /> SCARMARK.Potion.target.wound</label>
+</div>
+<label class="sm-stack-field">
+<span class="sm-stack-label">{SCARMARK.Potion.personNote}</span>
+<input type="text" name="system.personNote" value="&lt;b&gt;text&lt;/b&gt;" />
+</label>
+<div class="sm-stack-field">
+<span class="sm-stack-label">{SCARMARK.Potion.woundCauses}</span>
+<div class="parts-tag-row">
+<select class="potion-cause-picker" aria-label="{SCARMARK.Potion.addCause}">
+<option value="">{SCARMARK.Potion.addCause}</option>
+<option value="blunt">SCARMARK.InjuryCause.blunt</option>
+<option value="edged">SCARMARK.InjuryCause.edged</option>
+<option value="piercing">SCARMARK.InjuryCause.piercing</option>
+<option value="fire">SCARMARK.InjuryCause.fire</option>
+<option value="poison">SCARMARK.InjuryCause.poison</option>
+<option value="disease">SCARMARK.InjuryCause.disease</option>
+</select>
+</div>
+<p class="effect-hint">{SCARMARK.Potion.woundCausesHint}</p>
+</div>
+<div class="sm-row-spread">
+<label class="sm-inline-field"> {SCARMARK.Potion.woundMinLevel} <input type="number" step="1" min="1" max="6" name="system.woundMinLevel" value="2" />
+</label>
+<label class="sm-inline-field"> {SCARMARK.Potion.woundMaxLevel} <input type="number" step="1" min="1" max="6" name="system.woundMaxLevel" value="7" />
+</label>
+</div>
+</fieldset>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">&lt;b&gt;text&lt;/b&gt;</textarea>
+</div>
+</div>
+</div>
+<!-- part: effects -->
+<div class="tab effects potion-effects active" data-group="primary" data-tab="effects">
+<div class="effects-flat potion-lines" data-target="creature">
+<h3 class="effects-title-line">
+<span>SCARMARK.Potion.group.creature</span>
+<a class="sm-add" data-action="createPotionLine" data-kind="creature">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<div class="effects-header">
+<span class="col-name">{SCARMARK.Effect.effect}</span>
+<span class="col-duration">{SCARMARK.Effect.duration}</span>
+<span class="col-changes">{SCARMARK.Effect.changes}</span>
+<span>
+</span>
+</div>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+<div class="effects-flat potion-lines" data-target="weapon">
+<h3 class="effects-title-line">
+<span>SCARMARK.Potion.group.weapon</span>
+<a class="sm-add" data-action="createPotionLine" data-kind="weapon">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+<div class="effects-flat potion-lines" data-target="armor">
+<h3 class="effects-title-line">
+<span>SCARMARK.Potion.group.armor</span>
+<a class="sm-add" data-action="createPotionLine" data-kind="armor">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+<div class="effects-flat potion-lines" data-target="wound">
+<h3 class="effects-title-line">
+<span>SCARMARK.Potion.group.wound</span>
+<a class="sm-add" data-action="createPotionLine" data-kind="wound">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add}</a>
+</h3>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+</div>

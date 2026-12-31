@@ -1,0 +1,138 @@
+<!-- part: header -->
+<header class="sheet-header item-header">
+<input class="name-input" type="text" name="name" value="Item &lt;name&gt;" placeholder="{SCARMARK.NamePlaceholder}" />
+</header>
+<!-- part: details -->
+<div class="tab details active" data-group="primary" data-tab="details">
+<div class="injury-body sm-item-form">
+<fieldset class="sm-box sm-wound">
+<legend class="sm-box-title">{SCARMARK.Section.wound}</legend>
+<div class="sm-row-4">
+<div class="field injury-wound-level">
+<label>{SCARMARK.Injury.levelShort}</label>
+<input type="number" step="1" min="0" name="system.woundLevel" value="2" />
+</div>
+<div class="field injury-aspect">
+<label>{SCARMARK.Injury.aspect}</label>
+<select name="system.aspect">
+<option value="">
+</option>
+<option value="blunt" >{SCARMARK.InjuryCause.blunt}</option>
+<option value="edged" >{SCARMARK.InjuryCause.edged}</option>
+<option value="piercing" selected>{SCARMARK.InjuryCause.piercing}</option>
+<option value="fire" >{SCARMARK.InjuryCause.fire}</option>
+<option value="poison" >{SCARMARK.InjuryCause.poison}</option>
+<option value="disease" >{SCARMARK.InjuryCause.disease}</option>
+</select>
+</div>
+<div class="field injury-made">
+<label>{SCARMARK.Injury.created}</label>
+<input type="text" value="" disabled />
+</div>
+</div>
+<div class="sm-row-2 injury-heal-row">
+<div class="field injury-heal-mode">
+<label title="{SCARMARK.Injury.healModeHint}">{SCARMARK.Injury.healMode.label}</label>
+<select name="system.healMode">
+<option value="" >{SCARMARK.Injury.healMode.days}</option>
+<option value="effect" >{SCARMARK.Injury.healMode.effect}</option>
+<option value="special" >{SCARMARK.Injury.healMode.special}</option>
+</select>
+</div>
+<div class="field injury-heal-days">
+<label title="{SCARMARK.Injury.healDaysHint}">{SCARMARK.Injury.healUntil}</label>
+<input type="number" step="1" min="0" name="system.healDays" value="" />
+</div>
+</div>
+<div class="sm-row-4 injury-place">
+<div class="field injury-severity-display">
+<label>{SCARMARK.Injury.severity}</label>
+<input type="text" value="SCARMARK.Injury.severityLight" disabled />
+</div>
+<div class="field injury-location">
+<label>{SCARMARK.Injury.location}</label>
+<select name="system.place">
+<option value="">
+</option>
+<option value="head:">SCARMARK.ArmorLocation.type.head</option>
+<option value="neck:">SCARMARK.ArmorLocation.type.neck</option>
+<option value="shoulder:left">SCARMARK.ArmorLocation.type.shoulder</option>
+<option value="shoulder:right">SCARMARK.ArmorLocation.type.shoulder</option>
+<option value="arm:left">SCARMARK.ArmorLocation.type.arm</option>
+<option value="arm:right">SCARMARK.ArmorLocation.type.arm</option>
+<option value="hand:left">SCARMARK.ArmorLocation.type.hand</option>
+<option value="hand:right">SCARMARK.ArmorLocation.type.hand</option>
+<option value="chest:">SCARMARK.ArmorLocation.type.chest</option>
+<option value="belly:">SCARMARK.ArmorLocation.type.belly</option>
+<option value="hip:left">SCARMARK.ArmorLocation.type.hip</option>
+<option value="hip:right">SCARMARK.ArmorLocation.type.hip</option>
+<option value="thigh:left">SCARMARK.ArmorLocation.type.thigh</option>
+<option value="thigh:right">SCARMARK.ArmorLocation.type.thigh</option>
+<option value="shin:left">SCARMARK.ArmorLocation.type.shin</option>
+<option value="shin:right">SCARMARK.ArmorLocation.type.shin</option>
+<option value="wing:left">SCARMARK.ArmorLocation.type.wing</option>
+<option value="wing:right">SCARMARK.ArmorLocation.type.wing</option>
+<option value="tentacle:">SCARMARK.ArmorLocation.type.tentacle</option>
+<option value="tail:">SCARMARK.ArmorLocation.type.tail</option>
+<option value="creatureHead:">SCARMARK.ArmorLocation.type.creatureHead</option>
+<option value="creatureNeck:">SCARMARK.ArmorLocation.type.creatureNeck</option>
+<option value="creatureForeLeg:left">SCARMARK.ArmorLocation.type.creatureForeLeg</option>
+<option value="creatureForeLeg:right">SCARMARK.ArmorLocation.type.creatureForeLeg</option>
+<option value="creatureHindLeg:left">SCARMARK.ArmorLocation.type.creatureHindLeg</option>
+<option value="creatureHindLeg:right">SCARMARK.ArmorLocation.type.creatureHindLeg</option>
+<option value="creatureChest:">SCARMARK.ArmorLocation.type.creatureChest</option>
+<option value="creatureBelly:">SCARMARK.ArmorLocation.type.creatureBelly</option>
+<option value="&lt;b&gt;text&lt;/b&gt;:" selected>SCARMARK.ArmorLocation.type.&lt;b&gt;text&lt;/b&gt;</option>
+</select>
+</div>
+<div class="field injury-vital">
+<label>{SCARMARK.Injury.fatal}</label>
+<select name="system.vital">
+<option value="">{SCARMARK.Injury.vitalNone}</option>
+<option value="out">{SCARMARK.Injury.vitalChoiceOut}</option>
+<option value="dying">{SCARMARK.Injury.vitalChoiceDying}</option>
+<option value="dead">{SCARMARK.Injury.vitalChoiceDead}</option>
+</select>
+</div>
+<label class="checkbox-label">
+<input type="checkbox" name="system.treated" checked /> {SCARMARK.Injury.treated} </label>
+</div>
+<div class="sm-row-2 injury-checks">
+<label class="checkbox-label injury-heavy-bleeding">
+<input type="checkbox" name="system.heavyBleeding" checked /> {SCARMARK.Injury.heavyBleeding} <i class="fa-solid fa-circle-info" data-tooltip="{SCARMARK.Injury.heavyBleedingHint}" aria-label="{SCARMARK.Injury.heavyBleedingHint}">
+</i>
+</label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.arrowhead" checked /> {SCARMARK.Injury.arrowhead} </label>
+</div>
+</fieldset>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Injury.symptoms}</label>
+<textarea rows="1" name="system.symptoms">&lt;b&gt;text&lt;/b&gt;</textarea>
+</div>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Injury.contagion}</label>
+<textarea rows="1" name="system.contagion">&lt;b&gt;text&lt;/b&gt;</textarea>
+</div>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">&lt;b&gt;text&lt;/b&gt;</textarea>
+</div>
+</div>
+</div>
+<!-- part: effects -->
+<div class="tab effects active" data-group="primary" data-tab="effects">
+<div class="effects-flat">
+<div class="effects-header">
+<span class="col-name">{SCARMARK.Effect.effect}</span>
+<span class="col-duration">{SCARMARK.Effect.duration}</span>
+<span class="col-changes">{SCARMARK.Effect.changes}</span>
+<a class="sm-add" data-action="createEffect">
+<i class="fa-solid fa-plus">
+</i> {SCARMARK.Add} </a>
+</div>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+</div>

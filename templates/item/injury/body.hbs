@@ -1,0 +1,115 @@
+{{#> "systems/scarmark/templates/item/partials/details-tab.hbs"}}
+<div class="injury-body sm-item-form">
+
+  <fieldset class="sm-box sm-wound">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Section.wound'}}</legend>
+    <div class="sm-row-4">
+      <div class="field injury-wound-level">
+        <label>{{localize 'SCARMARK.Injury.levelShort'}}</label>
+        <input type="number" step="1" min="0" name="system.woundLevel" value="{{system.woundLevel}}" />
+      </div>
+      <div class="field injury-aspect">
+        <label>{{localize 'SCARMARK.Injury.aspect'}}</label>
+        <select name="system.aspect">
+          <option value=""></option>
+          {{#each aspectOptions as |label key|}}
+          <option value="{{key}}" {{#if (eq key ../system.aspect)}}selected{{/if}}>{{localize label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="field injury-made">
+        <label>{{localize 'SCARMARK.Injury.created'}}</label>
+        {{#if canEditMade}}<input type="text" name="system.madeText" value="{{woundedText}}" placeholder="{{localize 'SCARMARK.Injury.madeHint'}}" />{{else}}<input type="text" value="{{woundedText}}" disabled />{{/if}}
+      </div>
+    </div>
+
+    <div class="sm-row-2 injury-heal-row">
+      <div class="field injury-heal-mode">
+        <label title="{{localize 'SCARMARK.Injury.healModeHint'}}">{{localize 'SCARMARK.Injury.healMode.label'}}</label>
+        <select name="system.healMode">
+          {{#each healModeOptions as |label key|}}
+          <option value="{{key}}" {{#if (eq key ../system.healMode)}}selected{{/if}}>{{localize label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="field injury-heal-days">
+        {{#if (eq system.healMode "special")}}
+        <label>{{localize 'SCARMARK.Injury.healCondition'}}</label>
+        <input type="text" name="system.healCondition" value="{{system.healCondition}}" placeholder="{{localize 'SCARMARK.Injury.healConditionHint'}}" />
+        {{else if (eq system.healMode "effect")}}
+        <label>{{localize 'SCARMARK.Injury.healUntil'}}</label>
+        <input type="text" value="{{localize 'SCARMARK.Injury.healByEffect'}}" disabled />
+        {{else}}
+        <label title="{{localize 'SCARMARK.Injury.healDaysHint'}}">{{localize 'SCARMARK.Injury.healUntil'}}</label>
+        <input type="number" step="1" min="0" name="system.healDays" value="{{system.daysLeft}}" />
+        {{/if}}
+      </div>
+    </div>
+
+    {{#if fields.physical}}
+    <div class="sm-row-4 injury-place">
+      <div class="field injury-severity-display">
+        <label>{{localize 'SCARMARK.Injury.severity'}}</label>
+        <input type="text" value="{{severityLabel}}" disabled />
+      </div>
+      <div class="field injury-location">
+        <label>{{localize 'SCARMARK.Injury.location'}}</label>
+        <select name="system.place">
+          <option value=""></option>
+          {{#each placeOptions}}
+          <option value="{{value}}"{{#if selected}} selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <div class="field injury-vital">
+        <label>{{localize 'SCARMARK.Injury.fatal'}}</label>
+        <select name="system.vital">
+          {{#each vitalChoices}}
+          <option value="{{key}}"{{#if selected}} selected{{/if}}>{{localize label}}</option>
+          {{/each}}
+        </select>
+      </div>
+      <label class="checkbox-label">
+        <input type="checkbox" name="system.treated" {{#if system.treated}}checked{{/if}} />
+        {{localize 'SCARMARK.Injury.treated'}}
+      </label>
+    </div>
+    {{/if}}
+
+    {{#if fields.bleeding}}
+    <div class="sm-row-2 injury-checks">
+      <label class="checkbox-label injury-heavy-bleeding">
+        <input type="checkbox" name="system.heavyBleeding" {{#if system.heavyBleeding}}checked{{/if}} />
+        {{localize 'SCARMARK.Injury.heavyBleeding'}} <i class="fa-solid fa-circle-info" data-tooltip="{{localize 'SCARMARK.Injury.heavyBleedingHint'}}" aria-label="{{localize 'SCARMARK.Injury.heavyBleedingHint'}}"></i>
+      </label>
+      {{#if fields.arrowhead}}
+      <label class="checkbox-label">
+        <input type="checkbox" name="system.arrowhead" {{#if system.arrowhead}}checked{{/if}} />
+        {{localize 'SCARMARK.Injury.arrowhead'}}
+      </label>
+      {{/if}}
+    </div>
+    {{/if}}
+  </fieldset>
+
+  {{!-- A disease has its own Symptoms field and the Contagion (both stay when filled in on another kind); every injury has Notes. A hidden Symptoms field keeps the form sending it, so the move of old notes (data/item-injury.mjs migrateData) never runs on a form's update. --}}
+  {{#if fields.symptoms}}
+  <div class="field note">
+    <label class="plain-label">{{localize "SCARMARK.Injury.symptoms"}}</label>
+    <textarea rows="1" name="system.symptoms">{{system.symptoms}}</textarea>
+  </div>
+  {{else}}
+  <input type="hidden" name="system.symptoms" value="{{system.symptoms}}" />
+  {{/if}}
+
+  {{#if fields.contagion}}
+  <div class="field note">
+    <label class="plain-label">{{localize "SCARMARK.Injury.contagion"}}</label>
+    <textarea rows="1" name="system.contagion">{{system.contagion}}</textarea>
+  </div>
+  {{/if}}
+
+  {{> "systems/scarmark/templates/item/partials/notes-field.hbs" cls="note" grow=true}}
+
+</div>
+{{/"systems/scarmark/templates/item/partials/details-tab.hbs"}}

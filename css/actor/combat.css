@@ -1,0 +1,25 @@
+/* Actor sheet Combat tab. */
+
+/* ---------- Combat tab ---------- */
+/* The .combat-section frame is shared with the Armor sections: see "Fieldset boxes" in base/sheet.css. */
+
+/* The combat tests, spread over the box with the same room between and around them. */
+.scarmark .combat-rolls-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 8px 18px;
+  padding: 2px 0;
+}
+
+.scarmark .combat-roll {
+  cursor: pointer;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+}
+
+.scarmark .combat-roll i {
+  color: var(--sm-gold);
+}

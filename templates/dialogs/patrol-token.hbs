@@ -1,0 +1,7 @@
+{{!-- The patrol style of one token (sheets/patrol-token-editor.mjs): a note on whose style it is, two buttons, and the fields of the actor sheet's patrol tab (actor/parts/patrol.hbs, which needs `tab` and `patrolTab`). Context: own (the token has a style of its own), tab, patrolTab. --}}
+<div class="pt-bar">
+  <span class="pt-note">{{#if own}}{{localize 'SCARMARK.Patrol.styleOwnShort'}}{{else}}{{localize 'SCARMARK.Patrol.styleActorShort'}}{{/if}} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{#if own}}{{localize 'SCARMARK.Patrol.styleOwn'}}{{else}}{{localize 'SCARMARK.Patrol.styleActor'}}{{/if}}"></i></span>
+  <button type="button" data-action="openActor"><i class="fa-solid fa-user"></i> {{localize 'SCARMARK.Patrol.openActor'}}</button>
+  {{#if own}}<button type="button" data-action="resetStyle"><i class="fa-solid fa-rotate-left"></i> {{localize 'SCARMARK.Patrol.resetStyle'}}</button>{{/if}}
+</div>
+{{> "systems/scarmark/templates/actor/parts/patrol.hbs"}}

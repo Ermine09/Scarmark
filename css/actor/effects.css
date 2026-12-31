@@ -1,0 +1,181 @@
+/* Actor sheet Effects tab and the Add drop-down (Special Abilities moved to attributes.css, where it is rendered). */
+
+/* ---------- Effects ---------- */
+.scarmark .effects-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 8px;
+}
+
+.scarmark .update-effects {
+  cursor: pointer;
+}
+
+/* The GM also gets the Update from library link next to Add (helpers/library-sync.mjs). */
+.scarmark .effects-header .header-links {
+  display: flex;
+  gap: var(--sm-gap-md);
+}
+
+/* Fixed to the window and placed by onCreateEffect (sheets/actions/profile.mjs), so the scrolling tab does not clip it. */
+.scarmark .effect-add-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 220px;
+  max-height: 320px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--sm-surface);
+  border: 1px solid var(--sm-border-subtle);
+  box-shadow: var(--sm-shadow-popup);
+  overscroll-behavior: contain;
+}
+
+/* The sheets hide every scrollbar (base/sheet.css); this long list needs a visible one. Same selector plus the menu class, so it wins. */
+.scarmark.sheet:is(.actor, .item) .effect-add-menu {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sm-gold) transparent;
+}
+
+.scarmark .effect-add-group {
+  font-family: var(--sm-font-heading);
+  font-size: var(--sm-fs-sm);
+  border-bottom: var(--sm-rule-accent);
+  margin: 6px 0 2px 0;
+}
+
+.scarmark .effect-add-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  padding: 2px 4px;
+  cursor: pointer;
+}
+
+.scarmark .effect-add-item:is(:hover, :focus-visible) {
+  background: var(--sm-surface-hover);
+}
+
+/* The search field stays at the top while the list scrolls. */
+.scarmark .effect-add-search {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 100%;
+  flex: none;
+  margin-bottom: 4px;
+  box-sizing: border-box;
+  background: var(--sm-surface);
+}
+
+.scarmark .effect-add-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.scarmark .effect-add-none {
+  padding: 4px;
+  font-style: italic;
+}
+
+/* The title of the Effects tab of an actor: the Add link sits on the right of it, as in the other sections. */
+.scarmark .tab.effects .effects-header {
+  justify-content: space-between;
+  align-items: center;
+}
+
+.scarmark .effects-title {
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+}
+
+.scarmark .effect-add-item img {
+  width: 18px;
+  height: 18px;
+  border: none;
+}
+
+.scarmark .effects-category {
+  margin-bottom: 12px;
+}
+
+/* Looks like the shared section headings in base/sheet.css but with a 4px margin and no padding-bottom, so it is not added to that list. */
+.scarmark .effects-category h3 {
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+  border-bottom: var(--sm-rule-accent);
+  margin: 0 0 4px 0;
+}
+
+.scarmark .effects-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scarmark .effect-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  padding: 3px 0;
+  border-bottom: 1px solid var(--sm-border-subtle);
+}
+
+.scarmark .effect-entry.is-disabled {
+  opacity: 0.5;
+}
+
+.scarmark .effect-icon {
+  width: 24px;
+  height: 24px;
+  border: none;
+}
+
+/* The core effect icons (icons/svg/) are darkened in the light theme by the rule "Core icons in the light theme" in base/controls.css. */
+
+.scarmark .effect-name {
+  font-weight: 700;
+  cursor: pointer;
+  flex: 1;
+}
+
+.scarmark .effect-source {
+  font-size: var(--sm-fs-xs);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .effect-toggle,
+.scarmark .effect-load,
+.scarmark .effect-save {
+  cursor: pointer;
+}
+
+.scarmark .effect-empty {
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+  font-style: italic;
+}
+
+/* The chosen entry of a menu (the stat of a change), and the wider menu of the stats. */
+.scarmark .effect-add-item.is-current {
+  font-weight: bold;
+}
+
+.scarmark .stat-add-menu,
+.scarmark .effect-pick-menu {
+  min-width: 280px;
+}
+
+/* The window of the effects and actions attached to the results of a roll table. */
+.scarmark.table-attachments .attach-body { padding: 0.5em; }
+.scarmark.table-attachments .attach-hint { margin: 0 0 0.5em; opacity: 0.8; }
+.scarmark.table-attachments .attach-results { list-style: none; margin: 0; padding: 0; }
+.scarmark.table-attachments .attach-result { padding: 0.4em 0; border-bottom: 1px solid var(--color-border-light-tertiary, #8884); }
+.scarmark.table-attachments .attach-range { font-weight: bold; margin-right: 0.5em; }
+.scarmark.table-attachments .attach-list { list-style: none; margin: 0.25em 0; padding: 0 0 0 1em; }
+.scarmark.table-attachments .attach-entry { display: flex; gap: 0.5em; align-items: center; }
+.scarmark.table-attachments .attach-name { flex: 1; }
+.scarmark.table-attachments .attach-none { opacity: 0.6; font-style: italic; }
+.scarmark.table-attachments select { width: 100%; }

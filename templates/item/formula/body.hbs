@@ -1,0 +1,115 @@
+{{!-- The sheet of a formula (sheets/formula-form.mjs). Context: tierOptions, ingredientRows, toolRows, elementRows, needsSkill, difficultyLimits, hasResultData, editableFormula. --}}
+<div class="formula-body">
+
+  <header class="item-header formula-header">
+    {{> "systems/scarmark/templates/item/partials/portrait.hbs"}}
+    <div class="formula-header-main">
+      {{> "systems/scarmark/templates/item/partials/name-input.hbs"}}
+      <div class="field formula-tier">
+        <label>{{localize 'SCARMARK.Formula.tier'}}</label>
+        <select name="system.tier" {{#unless editableFormula}}disabled{{/unless}}>
+          {{#each tierOptions as |option|}}<option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{localize option.label}}</option>{{/each}}
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <div class="sm-item-form">
+
+    {{#if needsSkill}}
+    <fieldset class="sm-box formula-test">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Formula.test'}}</legend>
+      <div class="formula-test-fields">
+        <div class="field min-skill">
+          <label>{{localize 'SCARMARK.Formula.minSkill'}}</label>
+          <input type="number" name="system.minSkill" value="{{system.minSkill}}" min="0" step="1" {{#unless editableFormula}}disabled{{/unless}} />
+        </div>
+        <div class="field difficulty">
+          <label>{{localize 'SCARMARK.Formula.difficulty'}}</label>
+          <input type="number" name="system.difficulty" value="{{system.difficulty}}" min="{{difficultyLimits.min}}" max="{{difficultyLimits.max}}" step="1" {{#unless editableFormula}}disabled{{/unless}} />
+        </div>
+      </div>
+    </fieldset>
+    {{/if}}
+
+    <fieldset class="sm-box formula-ingredients">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Formula.ingredients'}}</legend>
+      <p class="effect-hint">{{localize 'SCARMARK.Formula.ingredientsHint'}}</p>
+      <ol class="formula-list">
+        {{#each ingredientRows as |row|}}
+        <li class="formula-row" data-ingredient-index="{{row.index}}">
+          <input type="hidden" name="system.ingredients.{{row.index}}.id" value="{{row.id}}" />
+          <input type="text" name="system.ingredients.{{row.index}}.item" value="{{row.item}}" placeholder="{{localize 'SCARMARK.Formula.itemPlaceholder'}}" {{#unless ../editableFormula}}disabled{{/unless}} />
+          <input type="text" name="system.ingredients.{{row.index}}.tag" value="{{row.tag}}" placeholder="{{localize 'SCARMARK.Formula.tagPlaceholder'}}" {{#unless ../editableFormula}}disabled{{/unless}} />
+          <input type="number" name="system.ingredients.{{row.index}}.quantity" value="{{row.quantity}}" min="0.001" step="any" {{#unless ../editableFormula}}disabled{{/unless}} />
+          {{#if ../editableFormula}}<a class="sm-icon sm-delete" data-action="deleteIngredient" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{/each}}
+        {{#unless ingredientRows.length}}<li class="action-empty">{{localize 'SCARMARK.Formula.noIngredients'}}</li>{{/unless}}
+      </ol>
+      {{#if editableFormula}}<a class="sm-add" data-action="addIngredientTag"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Formula.addTag'}}</a> <a class="sm-add" data-action="addIngredientItem"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Formula.addItem'}}</a>{{/if}}
+    </fieldset>
+
+    <fieldset class="sm-box formula-tools">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Formula.tools'}}</legend>
+      <p class="effect-hint">{{localize 'SCARMARK.Formula.toolsHint'}}</p>
+      <ol class="formula-list">
+        {{#each toolRows as |row|}}
+        <li class="formula-row formula-tool-row" data-tool-index="{{row.index}}">
+          <input type="hidden" name="system.tools.{{row.index}}.id" value="{{row.id}}" />
+          <input type="text" name="system.tools.{{row.index}}.item" value="{{row.item}}" placeholder="{{localize 'SCARMARK.Formula.itemPlaceholder'}}" {{#unless ../editableFormula}}disabled{{/unless}} />
+          <input type="text" name="system.tools.{{row.index}}.tag" value="{{row.tag}}" placeholder="{{localize 'SCARMARK.Formula.toolPlaceholder'}}" {{#unless ../editableFormula}}disabled{{/unless}} />
+          {{#if ../needsSkill}}<input type="number" name="system.tools.{{row.index}}.bonus" value="{{row.bonus}}" min="{{../difficultyLimits.min}}" max="{{../difficultyLimits.max}}" step="1" title="{{localize 'SCARMARK.Formula.toolBonus'}}" {{#unless ../editableFormula}}disabled{{/unless}} />{{/if}}
+          <label class="sm-inline-field"><input type="checkbox" name="system.tools.{{row.index}}.required"{{#if row.required}} checked{{/if}} {{#unless ../editableFormula}}disabled{{/unless}} /> {{localize 'SCARMARK.Formula.toolRequired'}}</label>
+          {{#if ../editableFormula}}<a class="sm-icon sm-delete" data-action="deleteTool" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{/each}}
+        {{#unless toolRows.length}}<li class="action-empty">{{localize 'SCARMARK.Formula.noTools'}}</li>{{/unless}}
+      </ol>
+      {{#if editableFormula}}<a class="sm-add" data-action="addToolTag"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Formula.addTag'}}</a> <a class="sm-add" data-action="addToolItem"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Formula.addItem'}}</a>{{/if}}
+    </fieldset>
+
+    <fieldset class="sm-box formula-elements">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Formula.elements'}}</legend>
+      <p class="effect-hint">{{localize 'SCARMARK.Formula.elementsHint'}}</p>
+      <ol class="formula-list">
+        {{#each elementRows as |row|}}
+        <li class="formula-row" data-element-index="{{row.index}}">
+          <input type="hidden" name="system.atHand.{{row.index}}.id" value="{{row.id}}" />
+          <select name="system.atHand.{{row.index}}.tag" {{#unless ../editableFormula}}disabled{{/unless}}>
+            {{#each row.options as |option|}}<option value="{{option.value}}"{{#if option.selected}} selected{{/if}}>{{localize option.label}}</option>{{/each}}
+          </select>
+          {{#if ../editableFormula}}<a class="sm-icon sm-delete" data-action="deleteElement" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{/each}}
+        {{#unless elementRows.length}}<li class="action-empty">{{localize 'SCARMARK.Formula.noElements'}}</li>{{/unless}}
+      </ol>
+      {{#if editableFormula}}<a class="sm-add" data-action="addElement"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a>{{/if}}
+    </fieldset>
+
+    <fieldset class="sm-box formula-result">
+      <legend class="sm-box-title">{{localize 'SCARMARK.Formula.result'}}</legend>
+      <div class="formula-result-fields">
+        <div class="field result-name">
+          <label>{{localize 'SCARMARK.Formula.resultNameLabel'}}</label>
+          <input type="text" name="system.result.name" value="{{system.result.name}}" placeholder="{{localize 'SCARMARK.Formula.resultName'}}" {{#unless editableFormula}}disabled{{/unless}} />
+        </div>
+        <div class="field result-quantity">
+          <label>{{localize 'SCARMARK.Quantity'}}</label>
+          <input type="number" name="system.result.quantity" value="{{system.result.quantity}}" min="1" step="1" {{#unless editableFormula}}disabled{{/unless}} />
+        </div>
+        {{#if editableFormula}}<a class="result-pick" data-action="pickResult" title="{{localize 'SCARMARK.Formula.pickResult'}}"><i class="fa-solid fa-book"></i></a>{{/if}}
+      </div>
+      {{#if hasResultData}}
+      <p class="effect-hint">{{localize 'SCARMARK.Formula.resultKept'}} {{#if editableFormula}}<a class="sm-chip-remove" data-action="clearResult" title="{{localize 'SCARMARK.Formula.clearResult'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</p>
+      {{else}}
+      <p class="effect-hint">{{localize 'SCARMARK.Formula.resultBlankHint'}}</p>
+      {{/if}}
+    </fieldset>
+
+    {{> "systems/scarmark/templates/item/partials/description-field.hbs" cls="formula-description"}}
+
+    {{> "systems/scarmark/templates/item/partials/notes-field.hbs" cls="note" grow=true}}
+
+  </div>
+</div>

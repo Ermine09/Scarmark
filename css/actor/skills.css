@@ -1,0 +1,157 @@
+/* Actor sheet Skills tab. */
+
+/* ---------- Skills tab ---------- */
+/* Room between the skills and the sides of the window, so the names and the (i) do not touch the edges (the Skills, Combat and Esoterics tabs). */
+.scarmark .skills-category {
+  --sm-skill-indent: 24px;
+  margin-bottom: 10px;
+  padding: 0 14px;
+}
+
+/* Fixed, identical column grid across every category, so headers and rows line up
+   regardless of content. */
+.scarmark .skills-category-header,
+.scarmark .skill-entry {
+  display: grid;
+  grid-template-columns: 1fr 44px 44px 44px 1.3fr calc(56px + var(--sm-skill-indent));
+  align-items: center;
+  gap: var(--sm-gap-md);
+}
+
+/* Row extras on top of the shared grid above (the header does not get them). The row separator is
+   --sm-surface here (as in gear.css and equipment.css); other lists use --sm-border-subtle. Intentional. */
+.scarmark .skill-entry {
+  padding: 1px 0;
+  border-bottom: 1px solid var(--sm-surface);
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .skill-entry input[type="number"] {
+  padding: 1px 4px;
+  font-size: var(--sm-fs-row);
+}
+
+.scarmark .skills-category-header {
+  border-bottom: var(--sm-rule-accent);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.scarmark .skills-category-header .col-title {
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sm-text);
+}
+
+.scarmark .skills-category-header .col-sb,
+.scarmark .skills-category-header .col-ml,
+.scarmark .skills-category-header .col-eml {
+  font-weight: 700;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  text-align: center;
+}
+
+.scarmark .skills-category-header .col-notes {
+  font-weight: 700;
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  text-align: left;
+}
+
+.scarmark .skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* The rows are indented like a tab under their header: the name starts, and the (i) ends, one indent in from the header line (inside the cells, so the columns stay those of the header). */
+.scarmark .skill-entry .col-title.skill-name {
+  padding-left: var(--sm-skill-indent);
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+}
+
+/* The name text is the flex item that shortens with an ellipsis (text-overflow does nothing on the flex container). */
+.scarmark .skill-entry .col-title.skill-name > .name-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .skill-entry .skill-icon {
+  width: 16px;
+  height: 16px;
+  border: none;
+  flex: 0 0 auto;
+}
+
+.scarmark .skill-entry .col-sb,
+.scarmark .skill-entry .col-eml {
+  color: var(--sm-text-muted);
+  text-align: center;
+}
+
+.scarmark .skill-entry .col-ml {
+  width: 100%;
+  text-align: center;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: 2px 4px;
+  box-sizing: border-box;
+}
+
+/* A stored level above the cap of its attribute (rules/derived.mjs skillCapOf): marked, not blocked; the GM decides. */
+.scarmark .skill-entry .col-ml.over-cap {
+  color: var(--sm-warn);
+  border-color: var(--sm-warn);
+  font-weight: 700;
+}
+
+.scarmark .skill-entry .col-notes {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scarmark .skill-entry .col-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sm-gap-lg);
+  padding-right: var(--sm-skill-indent);
+}
+
+/* The Notes of a skill are typed right in the row (the actor's own notes); it looks like the plain text it was. */
+.scarmark .skill-entry input.col-notes {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 1px 4px;
+  box-sizing: border-box;
+}
+
+.scarmark .skill-entry input.col-notes:hover,
+.scarmark .skill-entry input.col-notes:focus {
+  border: var(--sm-line);
+  background: var(--sm-surface);
+  color: var(--sm-text);
+}
+
+/* An old skill item the skill list does not know (left by the migration, foundry/skill-migration.mjs). */
+.scarmark .skill-entry .skill-legacy-tag {
+  flex: 0 0 auto;
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+  color: var(--sm-accent);
+}

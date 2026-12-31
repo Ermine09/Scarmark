@@ -1,0 +1,158 @@
+<!-- part: header -->
+<header class="sheet-header item-header">
+<img class="portrait" src="icons/item.svg" data-action="editImage" alt="" />
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+</header>
+<!-- part: details -->
+<div class="tab details" data-group="primary" data-tab="details">
+<div class="sm-item-form">
+<fieldset class="sm-box item-general">
+<legend class="sm-box-title">{SCARMARK.Section.general}</legend>
+<div class="item-basics has-container">
+<div class="field in-container">
+<label>{SCARMARK.Container.inContainer}</label>
+<select name="system.container">
+<option value="" selected>{SCARMARK.Container.onPerson}</option>
+</select>
+</div>
+<div class="field quantity">
+<label>{SCARMARK.Quantity}</label>
+<input type="number" step="1" name="system.quantity" value="1" />
+</div>
+<div class="field weight">
+<label>{SCARMARK.WeightKg}</label>
+<input type="number" step="any" name="system.weight" value="0" />
+</div>
+<div class="field value">
+<label>{SCARMARK.Value}</label>
+<input type="number" step="any" name="system.value" value="0" />
+</div>
+</div>
+</fieldset>
+<fieldset class="sm-box sm-usage">
+<legend class="sm-box-title">{SCARMARK.Section.usage}</legend>
+<div class="sm-row-spread">
+<label class="checkbox-label sm-icon-toggle" data-tooltip="{SCARMARK.TrapActor.isTrap}" aria-label="{SCARMARK.TrapActor.isTrap}">
+<input type="checkbox" name="system.isTrap" />
+<i class="fa-solid fa-burst" aria-hidden="true">
+</i>
+</label>
+<label class="checkbox-label sm-icon-toggle" data-tooltip="{SCARMARK.Gear.consumable}" aria-label="{SCARMARK.Gear.consumable}">
+<input type="checkbox" name="system.consumable" />
+<i class="fa-solid fa-flask" aria-hidden="true">
+</i>
+</label>
+<label class="sm-inline-field is-disabled"> {SCARMARK.Gear.toxicity} <input type="number" step="1" min="0" name="system.toxicity" value="0" disabled />
+</label>
+<label class="checkbox-label sm-icon-toggle" data-tooltip="{SCARMARK.Gear.usable}" aria-label="{SCARMARK.Gear.usable}">
+<input type="checkbox" name="system.usable" />
+<i class="fa-solid fa-hand" aria-hidden="true">
+</i>
+</label>
+<label class="sm-inline-field is-disabled"> {SCARMARK.Gear.uses} <input type="text" inputmode="numeric" name="system.uses" value="∞" disabled />
+</label>
+</div>
+</fieldset>
+<fieldset class="sm-box sm-magic">
+<legend class="sm-box-title">{SCARMARK.Section.magic}</legend>
+<div class="sm-row-spread">
+<label class="checkbox-label">
+<input type="checkbox" name="system.artifact.active" /> {SCARMARK.Artifact.label} </label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.rune" /> {SCARMARK.Gear.rune} </label>
+<label class="checkbox-label">
+<input type="checkbox" name="system.artifact.attuned" /> {SCARMARK.Artifact.attuned} </label>
+<label class="sm-inline-field"> {SCARMARK.Artifact.class} <input type="number" name="system.artifact.class" value="1" step="1" min="1" max="5" />
+</label>
+</div>
+</fieldset>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">
+</textarea>
+</div>
+</div>
+</div>
+<!-- part: effects -->
+<div class="tab effects" data-group="primary" data-tab="effects">
+<div class="effects-flat">
+<div class="effects-header">
+<span class="col-name">{SCARMARK.Effect.effect}</span>
+<span class="col-duration">{SCARMARK.Effect.duration}</span>
+<span class="col-changes">{SCARMARK.Effect.changes}</span>
+</div>
+<ol class="effects-list flat">
+<li class="effect-empty">{SCARMARK.Effect.none}</li>
+</ol>
+</div>
+</div>
+<!-- part: actions -->
+<div class="tab actions" data-group="primary" data-tab="actions">
+<div class="actions-panel" data-actions-path="system.actions">
+<div class="actions-header">
+<span class="col-action">{SCARMARK.Action.colActions}</span>
+<span class="col-what">{SCARMARK.Action.colWhat}</span>
+</div>
+<ol class="actions-list">
+<li class="action-empty">{SCARMARK.Action.none}</li>
+</ol>
+</div>
+</div>
+<!-- part: parts -->
+<div class="tab parts actions-panel parts-panel" data-group="primary" data-tab="parts">
+<div class="parts-tags">
+<p class="effect-hint">{SCARMARK.Parts.tagsHint}</p>
+<div class="parts-tag-row">
+<span class="parts-tags-title">{SCARMARK.Parts.tags}</span>
+</div>
+</div>
+<p class="effect-hint">{SCARMARK.Parts.hint}</p>
+<div class="actions-header">
+<span class="col-action">{SCARMARK.Parts.colName}</span>
+<span class="col-what">{SCARMARK.Parts.colWay}</span>
+</div>
+<ol class="actions-list parts-list">
+<li class="action-empty">{SCARMARK.Parts.none}</li>
+</ol>
+<div class="parts-destroy">
+<button type="button" data-action="destroyWith" data-type="" disabled title="{SCARMARK.Parts.onlyOnCharacter}">
+<i class="fa-solid fa-trash">
+</i> SCARMARK.Parts.destroy</button>
+</div>
+</div>
+<!-- part: trap -->
+<div class="tab trap" data-group="primary" data-tab="trap">
+<section class="trap-form">
+<fieldset class="effect-box">
+<legend class="sm-box-title">{SCARMARK.Trap.settingsLegend} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.TrapActor.tabHint}" aria-label="{SCARMARK.TrapActor.tabHint}">
+</i>
+</legend>
+<div class="trap-kind">
+</div>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Region.whenLabel}</span>
+<select name=".when">
+</select>
+</label>
+</div>
+<p class="effect-hint">
+</p>
+<div class="effect-pair">
+<label>
+<span>{SCARMARK.Trap.afterLabel}</span>
+<select name=".after">
+</select>
+</label>
+</div>
+<label class="checkbox-label">
+<input type="checkbox" name=".unarmed" /> {SCARMARK.Trap.unarmed} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{SCARMARK.Trap.unarmedHint}" aria-label="{SCARMARK.Trap.unarmedHint}">
+</i>
+</label>
+</fieldset>
+<details class="trap-flow" data-fold="flow">
+<summary>{SCARMARK.TrapActor.flowTitle}</summary>
+<p class="effect-hint">{SCARMARK.TrapActor.onFailure}</p>
+</details>
+</section>
+</div>

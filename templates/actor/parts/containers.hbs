@@ -1,0 +1,100 @@
+{{#*inline "editDelete"}}
+<a class="sm-icon" data-action="editGear" title="{{localize 'SCARMARK.Skill.edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+{{#if @root.isOwner}}
+<a class="sm-icon sm-delete" data-action="deleteGear" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+{{/if}}
+{{/inline}}
+
+{{#*inline "storedItem"}}
+      <li class="gear-entry{{#if nested}} nested-item{{/if}}{{#if dim}} not-carried{{/if}}"{{#if nested}} style="--sm-depth: {{depth}}"{{/if}} data-item-id="{{item.id}}" data-item-name="{{item.name}}">
+        <span class="col-name">
+          <img class="gear-icon" src="{{item.img}}" alt="" />
+          <span class="name-text">{{item.name}}</span>
+        </span>
+        <span class="col-qty">{{item.system.quantity}}</span>
+        <span class="col-weight">{{num item.system.totalWeight}}</span>
+        <span class="col-notes" title="{{item.system.notes}}">{{item.system.notes}}</span>
+        <span class="col-actions">
+          {{#if item.system.usable}}
+          <a class="gear-use" title="{{localize 'SCARMARK.Gear.use'}}"><i class="fa-solid fa-hand-sparkles"></i></a>
+          {{/if}}
+          {{#if item.system.consumable}}
+          <a class="gear-consume" title="{{localize 'SCARMARK.Gear.consume'}}"><i class="fa-solid fa-flask"></i></a>
+          {{/if}}
+          <a data-action="ejectItem" title="{{localize 'SCARMARK.Container.unpack'}}"><i class="fa-solid fa-arrow-up-from-bracket"></i></a>
+          {{> editDelete}}
+        </span>
+      </li>
+{{/inline}}
+
+<div class="tab containers{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="containers">
+
+  <div class="gear-section-header container-tab-header">
+    <span class="col-name">{{localize 'SCARMARK.Gear.categoryContainers'}}</span>
+    {{#if @root.isOwner}}
+    <a class="col-actions sm-add" data-action="addContainer">
+      <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+    </a>
+    {{else}}
+    <span class="col-actions"></span>
+    {{/if}}
+  </div>
+
+  {{#each containers as |c|}}
+  <div class="container-block{{#unless c.carried}} not-carried{{/unless}}" data-item-id="{{c.id}}">
+    <div class="container-head">
+      <img class="gear-icon" src="{{c.img}}" alt="" />
+      <span class="container-name">{{c.name}}</span>
+      <span class="container-capacity{{#if c.overCapacity}} over{{/if}}">{{localize 'SCARMARK.Container.fillLine' value=(round1 c.contentWeight) max=(round1 c.maxCapacity)}}</span>
+      <span class="container-actions">
+        {{#if c.canBeStored}}<a data-action="storeItem" title="{{localize 'SCARMARK.Gear.store'}}"><i class="fa-solid fa-box-archive"></i></a>{{/if}}
+        <a class="sm-icon" data-action="unpackItem" title="{{localize 'SCARMARK.Container.unpackAll'}}"><i class="fa-solid fa-box-open"></i></a>
+        <a class="sm-icon" data-action="toggleCarried" title="{{localize 'SCARMARK.Gear.carry'}}">
+          <i class="fa-solid {{#if c.carried}}fa-briefcase{{else}}fa-box{{/if}}"></i>
+        </a>
+        {{> editDelete}}
+      </span>
+    </div>
+    <ol class="gear-list container-contents">
+      {{#each c.groups as |group|}}
+      <li class="gear-category">{{localize group.label}}</li>
+      {{#each group.items as |item|}}
+      {{> storedItem item=item}}
+      {{/each}}
+      {{/each}}
+      {{#if c.nested.length}}
+      <li class="gear-category">{{localize 'SCARMARK.Container.pouchesCategory'}}</li>
+      {{/if}}
+      {{#each c.nested as |box|}}
+      <li class="gear-entry nested-box{{#unless box.carried}} not-carried{{/unless}}" style="--sm-depth: {{box.depth}}" data-item-id="{{box.id}}" data-item-name="{{box.name}}">
+        <span class="col-name">
+          <img class="gear-icon" src="{{box.img}}" alt="" />
+          <span class="name-text">{{box.name}}</span>
+        </span>
+        <span class="col-qty">{{box.quantity}}</span>
+        <span class="col-weight">{{localize 'SCARMARK.Container.fillLine' value=(round1 box.contentWeight) max=(round1 box.maxCapacity)}}</span>
+        <span class="col-notes"></span>
+        <span class="col-actions">
+          <a data-action="unpackItem" title="{{localize 'SCARMARK.Container.unpack'}}"><i class="fa-solid fa-arrow-up-from-bracket"></i></a>
+          {{> editDelete}}
+        </span>
+      </li>
+      {{#each box.groups as |group|}}
+      <li class="gear-category nested-category{{#unless box.carried}} not-carried{{/unless}}" style="--sm-depth: {{box.depth}}" data-box-id="{{box.id}}">{{localize group.label}}</li>
+      {{#each group.items as |item|}}
+      {{#if box.carried}}{{> storedItem item=item depth=box.depth nested=true}}{{else}}{{> storedItem item=item depth=box.depth nested=true dim=true}}{{/if}}
+      {{/each}}
+      {{/each}}
+      {{/each}}
+      {{#if c.isEmpty}}
+      <li class="gear-empty">{{localize 'SCARMARK.Container.noStored'}}</li>
+      {{/if}}
+    </ol>
+  </div>
+  {{/each}}
+
+  {{#unless containers.length}}
+  <div class="gear-empty">{{localize 'SCARMARK.Gear.notBuiltYet'}}</div>
+  {{/unless}}
+
+</div>

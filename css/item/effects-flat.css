@@ -1,0 +1,109 @@
+/* Flat Effects list on item sheets. */
+
+/* Must come after the shared heading rules in base/sheet.css (same specificity) to override their margin-bottom. */
+.scarmark .effects-flat h3 {
+  margin-bottom: 8px;
+}
+
+.scarmark .effects-flat {
+  margin-top: 14px;
+}
+
+.scarmark .effects-flat .effects-header,
+.scarmark .effects-flat .effect-entry {
+  display: grid;
+  /* minmax(0, ..): a long stat name must not widen its column, or the header and the rows drift apart. */
+  grid-template-columns: minmax(0, 1.4fr) 90px minmax(0, 1fr) 88px;
+  gap: var(--sm-gap-md);
+  align-items: center;
+}
+
+/* The header row of the Effects list and of the Actions panel (css/item/actions.css) looks the same. */
+.scarmark .effects-flat .effects-header,
+.scarmark .actions-panel .actions-header {
+  font-weight: 700;
+  border-bottom: var(--sm-line);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.scarmark .effects-flat .effects-header .sm-add {
+  grid-column: span 1;
+  justify-self: end;
+}
+
+/* The GM also gets the Update from library link next to Add (helpers/library-sync.mjs); the two share the last column, here and in the header of the Actions panel (item/actions.css). */
+.scarmark .effects-flat .effects-header .header-links,
+.scarmark .actions-panel .header-links {
+  grid-column: span 1;
+  white-space: nowrap;
+  justify-self: end;
+  display: flex;
+  gap: var(--sm-gap-md);
+}
+
+.scarmark .effects-flat .effects-header .header-links {
+  font-weight: 400;
+}
+
+.scarmark .effects-flat .effects-header .update-effects {
+  cursor: pointer;
+}
+
+.scarmark .effects-flat .col-name {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+}
+
+.scarmark .effects-flat .effect-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.scarmark .effects-flat .col-duration,
+.scarmark .effects-flat .col-changes {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .effects-flat .col-changes {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The row's icons (toggle, load, save, delete) share the last column, so the trash can never wrap onto a line of its own. */
+.scarmark .effects-flat .col-tools,
+.scarmark .actions-panel .col-tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--sm-gap-sm);
+}
+
+/* The potion Effects tab (templates/item/parts/potion-effects.hbs): one titled list per target, the first at the top of the tab; a target that is no longer ticked but still has lines is dimmed. */
+.scarmark .potion-effects .effects-flat:first-child {
+  margin-top: 0;
+}
+
+.scarmark .potion-effects .effects-flat.is-disabled {
+  opacity: 0.6;
+}
+
+/* The title line of a titled list with its own Add link (the potion Effects tab): the title on the left, the link at the right end in the body font, as the links in the legend of an Armor tab box. */
+.scarmark .effects-flat .effects-title-line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sm-gap-md);
+}
+
+.scarmark .effects-flat .effects-title-line .sm-add {
+  margin-left: auto;
+}
+
+/* A list without its own row of column names sits closer to the one above it. */
+.scarmark .potion-effects .effects-flat + .effects-flat {
+  margin-top: 10px;
+}

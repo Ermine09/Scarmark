@@ -1,0 +1,25 @@
+/* The combat panel (sheets/combat-panel.mjs, templates/dialogs/combat-panel.hbs). Its box and buttons are the ones of the time panel (time-panel.css); here only what it has of its own. */
+
+.sm-combat { width: 15rem; }
+.sm-combat-body { display: flex; flex-direction: column; gap: var(--sm-gap-sm); text-align: center; font-family: var(--sm-font-body); }
+.sm-combat-top { position: relative; }
+.sm-combat-round { font-family: var(--sm-font-heading); font-weight: 600; color: var(--sm-gold); }
+.sm-combat-body .sm-combat-size { position: absolute; top: 0; right: 0; width: 1.4rem; border: 0; background: transparent; color: var(--sm-text-muted); }
+/* The label on the left, the name on the right, on one line. */
+.sm-combat-turn { display: flex; justify-content: space-between; align-items: baseline; gap: var(--sm-gap-sm); font-weight: 700; color: var(--sm-text-strong); white-space: nowrap; }
+.sm-combat-own { display: flex; justify-content: center; align-items: center; gap: var(--sm-gap-md); }
+.sm-combat-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 0; padding: 0; list-style: none; }
+.sm-combat-list li { margin: 0; }
+.sm-combat-list img { display: block; width: 2rem; height: 2rem; object-fit: cover; border: var(--sm-line); border-radius: 4px; }
+.sm-combat-list li.current img { border: 2px solid var(--sm-gold); }
+.sm-combat-list li.unseen { opacity: 0.55; }
+.sm-combat-list li.out img { filter: grayscale(1); opacity: 0.4; }
+.sm-combat-row { display: flex; gap: 3px; }
+.sm-combat-row > * { flex: 1 1 auto; min-width: 0; }
+.sm-combat-row select { height: 1.5rem; font-size: var(--sm-fs-xs); }
+.sm-combat-bleed { font-weight: 700; color: var(--sm-warn); }
+.sm-combat-body > * + .sm-combat-bleed { padding-top: var(--sm-gap-sm); border-top: 1px solid var(--sm-border-subtle); }
+/* Widths in the proportion of the two texts, whatever the longest name in the drop-down. */
+.sm-combat-manage > select { flex: 3 1 0; }
+.sm-combat-manage > button { flex: 2 1 0; }
+.sm-combat-round { cursor: grab; user-select: none; }

@@ -1,0 +1,7 @@
+{{!-- The Specialization box of the Profile tab. Parameters: rows - the height of the field, cls - an extra class (optional). --}}
+<div class="specialization-box{{#if cls}} {{cls}}{{/if}}">
+  <div class="traits-header">
+    <h3>{{localize 'SCARMARK.Specialization'}}</h3>
+  </div>
+  <textarea name="system.specialization" rows="{{rows}}" aria-label="{{localize 'SCARMARK.Specialization'}}">{{@root.system.specialization}}</textarea>
+</div>

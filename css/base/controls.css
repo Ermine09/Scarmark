@@ -1,0 +1,283 @@
+/* Shared controls: checkboxes, checkbox rows, inline number fields (Class, Toxicity), disabled look. */
+
+.scarmark .checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* A radio that is not chosen: the core draws it in a grey that is lost on the background of our sheets. */
+.scarmark input[type="radio"]:not(:disabled) {
+  --checkbox-background-color: var(--sm-text-muted);
+}
+
+.scarmark input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  border-radius: 2px;
+  cursor: pointer;
+  position: relative;
+  vertical-align: middle;
+  margin: 0;
+}
+
+/* The box is drawn by the input itself (the border and fill above) and the tick by ::after. Foundry draws its own checkbox with the pseudo-elements of the input, so without this two boxes sit on top of each other, a pixel or two apart. */
+.scarmark input[type="checkbox"]::before {
+  content: none;
+  display: none;
+}
+
+.scarmark input[type="checkbox"]:not(:checked)::after {
+  content: none;
+  display: none;
+}
+
+.scarmark input[type="checkbox"]:checked {
+  background: var(--sm-gold);
+  border-color: var(--sm-gold);
+}
+
+.scarmark input[type="checkbox"]:checked::after {
+  content: "\2713";
+  position: absolute;
+  top: -3px;
+  left: 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sm-on-gold);
+}
+
+/* A label with a small number box next to it (Class, Toxicity); same font as the checkbox labels. */
+.scarmark .sm-inline-field {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-md);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+/* A control that does not apply yet (Toxicity until Consumable is ticked): greyed out and locked. */
+.scarmark .is-disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.scarmark .is-disabled :is(input, label) {
+  cursor: not-allowed;
+}
+
+/* Foundry draws a faint shadow around every field in the light theme. The fields that read as plain text (the attribute, the armor durability, the skill Notes, the specialization) show their frame only when pointed at or typed in, so the shadow is off at rest and the hover/focus frame is the border below. */
+.scarmark :is(input.attribute-base, input.armor-piece-dur, input.col-notes, .specialization-box textarea) {
+  box-shadow: none;
+}
+
+.scarmark :is(input.attribute-base, input.armor-piece-dur, input.col-notes, .specialization-box textarea):is(:hover, :focus, :focus-visible) {
+  box-shadow: none;
+  outline: none;
+}
+
+.scarmark input.attribute-base {
+  border: 1px solid transparent;
+  border-radius: var(--sm-radius);
+}
+
+.scarmark input.attribute-base:is(:hover, :focus) {
+  border-color: var(--sm-border);
+  background: var(--sm-bg);
+}
+
+.scarmark .specialization-box textarea:is(:hover, :focus) {
+  box-shadow: 0 0 0 1px var(--sm-border);
+}
+
+/* An icon that has no crossed-out form of its own is struck through when it stands for an action that switches a state off (rules/state-icon.mjs, docs/VISUAL-STANDARDS.md). */
+.scarmark .sm-crossed,
+.sm-crossed.control {
+  position: relative;
+}
+
+.scarmark .sm-crossed::after,
+.sm-crossed.control::after {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 50%;
+  border-top: 2px solid currentcolor;
+  transform: rotate(-45deg);
+  pointer-events: none;
+}
+
+/* ---------- Core icons in the light theme ---------- */
+/* Foundry's own icons (icons/svg/: the default item bag, the dice of a macro, the status and effect icons) are drawn with white strokes and vanish on a light background. In the light theme every one of them on a Scarmark surface (sheets, windows, tooltips, chat cards) and in the sidebar lists is turned dark. A picture of its own (a path outside icons/svg/) keeps its colors: the filter would turn it into a black square. */
+:where(.theme-light) .scarmark img[src*="icons/svg/"],
+.scarmark.theme-light img[src*="icons/svg/"],
+:where(.theme-light) .scarmark-card img[src*="icons/svg/"],
+:where(.theme-light) .directory-item img[src*="icons/svg/"] {
+  filter: brightness(0) opacity(0.85);
+}
+
+/* The icons of the system (the folder icons/ of the system) are white glyphs on a black square: light on dark as they are, inverted to dark on light in the light theme. The square is blended away in both. A window kept dark is not inverted. */
+.scarmark img[src*="scarmark/icons/"],
+.scarmark-card img[src*="scarmark/icons/"],
+.directory-item img[src*="scarmark/icons/"] {
+  /* Screened onto a dark surface, the black square lets the background through. */
+  mix-blend-mode: screen;
+}
+
+:where(.theme-light) .scarmark img[src*="scarmark/icons/"],
+.scarmark.theme-light img[src*="scarmark/icons/"],
+:where(.theme-light) .scarmark-card img[src*="scarmark/icons/"],
+:where(.theme-light) .directory-item img[src*="scarmark/icons/"] {
+  filter: invert(1);
+  /* Multiplied onto the light surface, the white square lets the background through. */
+  mix-blend-mode: multiply;
+}
+
+.scarmark.theme-dark img[src*="scarmark/icons/"] {
+  filter: none;
+  mix-blend-mode: screen;
+}
+
+/* A slider (docs/VISUAL-STANDARDS.md "Sliders"): a thin track and a round thumb in the accent color, dim while it is disabled. Put `class="sm-slider"` on an `input[type="range"]`. */
+.scarmark input[type="range"].sm-slider {
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  background: transparent;
+  appearance: none;
+}
+
+.scarmark .sm-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sm-text-muted);
+}
+
+.scarmark .sm-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--sm-text-muted);
+}
+
+.scarmark .sm-slider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -5px;
+  border: none;
+  border-radius: 50%;
+  background: var(--sm-accent);
+  appearance: none;
+}
+
+.scarmark .sm-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: var(--sm-accent);
+}
+
+.scarmark .sm-slider:disabled {
+  opacity: 0.35;
+}
+
+/* Combat tracker: tokens of the scene that are not fighting, and the round a fighter joined in (helpers/combat/tracker.mjs). */
+.combat-tracker .combatant.sm-bench { opacity: 0.45; }
+.combat-tracker .sm-joined { margin-left: 0.4em; opacity: 0.7; }
+
+/* Combat tracker: initiative is rolled automatically each round (helpers/combat/initiative.mjs), so "Roll all" and "Roll NPCs" are hidden. */
+:is(#combat, #combat-popout) :is([data-action="rollAll"], [data-action="rollNPC"]) { display: none; }
+
+/* One look for every Add link (and its Remove twin) and for every icon at the end of a row. The doubled class outranks the rules of the headers and cells they stand in. */
+.scarmark :is(a, button).sm-add.sm-add {
+  display: inline-flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-family: var(--sm-font-body);
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  color: var(--sm-text);
+}
+.scarmark :is(a, button).sm-add.sm-add:hover,
+.scarmark :is(a, button).sm-add.sm-add[aria-pressed="true"] {
+  color: var(--sm-accent);
+}
+.scarmark :is(a, button).sm-icon.sm-icon {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 20px;
+  cursor: pointer;
+  color: var(--sm-text-muted);
+}
+.scarmark :is(a, button).sm-icon.sm-delete {
+  color: var(--sm-accent);
+}
+/* A real button (it keeps its keyboard behaviour) looks like the link. */
+.scarmark button.sm-add.sm-add,
+.scarmark button.sm-icon.sm-icon {
+  flex: 0 0 auto;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  box-shadow: none;
+  line-height: normal;
+}
+
+/* Removable tag, its remove cross, the title of a box, the title of a group in a dialog, and the minus / plus of a stepper. */
+.scarmark .sm-chip.sm-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sm-gap-xs);
+  padding: 0 var(--sm-gap-sm);
+  border: var(--sm-line);
+  border-radius: var(--sm-radius);
+  background: var(--sm-surface);
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+  color: var(--sm-text);
+}
+.scarmark :is(a.sm-chip-remove, a.sm-step) {
+  cursor: pointer;
+  color: var(--sm-text-muted);
+}
+.scarmark :is(a.sm-chip-remove, a.sm-step):hover {
+  color: var(--sm-accent);
+}
+.scarmark legend.sm-box-title {
+  padding: 0 6px;
+  font-family: inherit;
+  font-size: var(--sm-fs-xs);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+  color: var(--sm-text-muted);
+}
+:is(.scarmark, .smch, .sm-pick, .sm-board-dialog, .sm-stakes-dialog) .sm-group-title.sm-group-title {
+  font-family: var(--sm-font-heading, "Cinzel", serif);
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: normal;
+  border: none;
+  border-bottom: var(--sm-rule-accent, 1px solid currentColor);
+  padding: 0 0 2px;
+}

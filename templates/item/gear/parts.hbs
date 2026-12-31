@@ -1,0 +1,48 @@
+{{!-- The Parts tab of a gear item (sheets/gear-parts.mjs): what it falls into when destroyed, and a button per way of destroying it. Context: partRows, destroyTypes, destroyButtons, editableParts. --}}
+<div class="tab parts actions-panel parts-panel{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="parts">
+  <div class="parts-tags">
+    <p class="effect-hint">{{localize 'SCARMARK.Parts.tagsHint'}}</p>
+    <div class="parts-tag-row">
+      <span class="parts-tags-title">{{localize 'SCARMARK.Parts.tags'}}</span>
+      {{#each tagList}}
+      <span class="parts-tag sm-chip">{{this}}{{#if ../editableParts}} <a class="sm-chip-remove" data-action="removeTag" data-tag="{{this}}" title="{{localize 'SCARMARK.Parts.removeTag'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}</span>
+      {{/each}}
+      {{#each derivedTagList}}<span class="parts-tag derived sm-chip" title="{{localize 'SCARMARK.Parts.derivedTag'}}">{{this}}</span>{{/each}}
+      {{#if editableParts}}<button type="button" class="parts-tag-add" data-action="addTag" title="{{localize 'SCARMARK.Parts.addTag'}}"><i class="fa-solid fa-plus"></i></button>{{/if}}
+    </div>
+  </div>
+  <p class="effect-hint">{{localize 'SCARMARK.Parts.hint'}}</p>
+  <div class="actions-header">
+    <span class="col-action">{{localize 'SCARMARK.Parts.colName'}}</span>
+    <span class="col-what">{{localize 'SCARMARK.Parts.colWay'}}</span>
+    {{#if editableParts}}
+    <a class="sm-add" data-action="addPart"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a>
+    {{/if}}
+  </div>
+  <ol class="actions-list parts-list">
+    {{#each partRows as |row|}}
+    <li class="action-entry part-row" data-part-index="{{row.index}}">
+      <input type="hidden" name="system.parts.{{row.index}}.id" value="{{row.id}}" />
+      <input type="hidden" name="system.parts.{{row.index}}.source" value="{{row.source}}" />
+      <input type="text" name="system.parts.{{row.index}}.name" value="{{row.name}}" {{#unless ../editableParts}}disabled{{/unless}} />
+      <select name="system.parts.{{row.index}}.type" {{#unless ../editableParts}}disabled{{/unless}}>
+        {{#each row.ways as |way|}}<option value="{{way.value}}"{{#if way.selected}} selected{{/if}}>{{way.label}}</option>{{/each}}
+      </select>
+      <input type="number" name="system.parts.{{row.index}}.quantity" value="{{row.quantity}}" min="0.001" step="any" {{#unless ../editableParts}}disabled{{/unless}} />
+      {{#if ../editableParts}}
+      <span class="col-tools"><a class="sm-icon sm-delete" data-action="deletePart" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a></span>
+      {{/if}}
+    </li>
+    {{/each}}
+    {{#unless partRows.length}}
+    <li class="action-empty">{{localize 'SCARMARK.Parts.none'}}</li>
+    {{/unless}}
+  </ol>
+  {{#if destroyButtons.length}}
+  <div class="parts-destroy">
+    {{#each destroyButtons as |button|}}
+    <button type="button" data-action="destroyWith" data-type="{{button.type}}" {{#if button.off}}disabled title="{{localize 'SCARMARK.Parts.onlyOnCharacter'}}"{{/if}}><i class="fa-solid fa-trash"></i> {{button.label}}</button>
+    {{/each}}
+  </div>
+  {{/if}}
+</div>

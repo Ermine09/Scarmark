@@ -1,0 +1,39 @@
+{{!-- The time panel (sheets/time-panel.mjs). Context: compact - only the time, the date and the buttons that move the time; clock, date, eventsTooltip - the events of today as an HTML list, empty without events; season, sunrise, sunset, moonGlyph, moon - the world now; isGM, undoCount, undoLabel - the moves of the time that can be undone and the tooltip of the undo button (GM only); stepGroups - the buttons that move the time in two groups, back and forward ({seconds, label}), each over one of the buttons of the row under them; smallTime - SmallTime is active and sets the darkness; hasScene, follows - the viewed scene follows the time of day; bleeding - GM only, the names of those bleeding heavily, whom moving the time would hurt. --}}
+<div class="sm-time-body">
+  <div class="sm-time-top">
+    {{#if isGM}}<button type="button" class="sm-time-undo" data-action="undo"{{#unless undoCount}} disabled{{/unless}} aria-label="{{undoLabel}}" data-tooltip="{{undoLabel}}"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>{{/if}}
+    <div class="sm-time-clock">{{clock}}</div>
+    <button type="button" class="sm-time-size" data-action="size" aria-label="{{#if compact}}{{localize "SCARMARK.Time.expand"}}{{else}}{{localize "SCARMARK.Time.collapse"}}{{/if}}" data-tooltip="{{#if compact}}{{localize "SCARMARK.Time.expand"}}{{else}}{{localize "SCARMARK.Time.collapse"}}{{/if}}"><i class="fa-solid {{#if compact}}fa-chevron-down{{else}}fa-chevron-up{{/if}}" aria-hidden="true"></i></button>
+  </div>
+  <div class="sm-time-date">{{date}}{{#if eventsTooltip}} <i class="fa-solid fa-scroll sm-time-event" data-tooltip="{{eventsTooltip}}" data-tooltip-class="sm-cal-tooltip" aria-label="{{localize "SCARMARK.Calendar.title"}}"></i>{{/if}}</div>
+  {{!-- The compact panel holds these rows invisibly (no height, inert), so it keeps the width of the full one. --}}
+  <div class="sm-time-extra{{#if compact}} sm-time-reserve{{/if}}"{{#if compact}} inert aria-hidden="true"{{/if}}>
+  <div class="sm-time-sky">
+    <span class="sm-time-season">{{season}}</span>
+    <span>{{localize "SCARMARK.Time.sun" sunrise=sunrise sunset=sunset}}</span>
+  </div>
+  <div class="sm-time-moon"><span aria-hidden="true">{{moonGlyph}}</span> {{moon}}</div>
+  </div>
+  {{#if bleeding}}<p class="sm-time-hint sm-time-bleeding">{{localize "SCARMARK.Time.bleeding" names=bleeding}}</p>{{/if}}
+  <div class="sm-time-controls{{#unless isGM}} sm-time-solo{{/unless}}">
+  {{#if isGM}}
+  {{#each stepGroups}}
+  <div class="sm-time-steps">
+    {{#each this}}<button type="button" data-action="step" data-seconds="{{seconds}}">{{label}}</button>{{/each}}
+  </div>
+  {{/each}}
+  {{/if}}
+  {{!-- In the compact panel the two buttons are only there to give the panel the width of the full one (invisible, no height): the panel keeps its size when it is expanded. --}}
+  <button type="button" data-action="calendar"{{#if compact}} class="sm-time-ghost" tabindex="-1" aria-hidden="true"{{/if}}><i class="fa-solid fa-calendar" aria-hidden="true"></i> {{localize "SCARMARK.Calendar.title"}}</button>
+  {{#if isGM}}<button type="button" data-action="setDate"{{#if compact}} class="sm-time-ghost" tabindex="-1" aria-hidden="true"{{/if}}><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> {{localize "SCARMARK.Time.setTitle"}}</button>{{/if}}
+  </div>
+  <div class="sm-time-extra{{#if compact}} sm-time-reserve{{/if}}"{{#if compact}} inert aria-hidden="true"{{/if}}>
+  {{#if isGM}}
+  {{#if smallTime}}
+  <p class="sm-time-hint">{{localize "SCARMARK.Time.smallTime"}}</p>
+  {{else}}{{#if hasScene}}
+  <label class="sm-time-follow"><input type="checkbox" name="follows" {{#if follows}}checked{{/if}}> {{localize "SCARMARK.Time.follows"}}</label>
+  {{/if}}{{/if}}
+  {{/if}}
+  </div>
+</div>

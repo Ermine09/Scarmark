@@ -1,0 +1,228 @@
+/* Actor sheet attribute cards, profile row and traits. */
+
+/* ---------- Attribute grid ---------- */
+/* The grid measures its own width (not the window's): a wide one puts all the cards in one row, a normal one keeps the two rows (5 and 4), a narrow one makes three rows of three. */
+.scarmark .attribute-grid {
+  --sm-attr-tile: 104px;
+  container: sm-attributes / inline-size;
+}
+
+@container sm-attributes (min-width: 1090px) {
+  .scarmark .attribute-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sm-gap-lg);
+    margin-bottom: 10px;
+  }
+
+  .scarmark .attribute-grid .attribute-row {
+    display: contents;
+  }
+}
+
+@container sm-attributes (max-width: 620px) {
+  .scarmark .attribute-cards {
+    display: grid;
+    grid-template-columns: repeat(3, var(--sm-attr-tile));
+    justify-content: center;
+    gap: var(--sm-gap-md);
+    margin-bottom: 10px;
+  }
+
+  .scarmark .attribute-grid .attribute-row {
+    display: contents;
+  }
+
+  .scarmark .attribute-grid .attribute-card {
+    min-width: 0;
+  }
+}
+
+/* An even thinner window: two tiles next to each other, then one. The tiles keep their width. */
+@container sm-attributes (max-width: 360px) {
+  .scarmark .attribute-cards {
+    grid-template-columns: repeat(2, var(--sm-attr-tile));
+  }
+}
+
+@container sm-attributes (max-width: 240px) {
+  .scarmark .attribute-cards {
+    grid-template-columns: var(--sm-attr-tile);
+  }
+}
+
+.scarmark .attribute-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--sm-gap-lg);
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.scarmark .attribute-card {
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  padding: 6px 10px;
+  min-width: 90px;
+  text-align: center;
+}
+
+.scarmark .attribute-label {
+  font-size: var(--sm-fs-sm);
+  color: var(--sm-text-muted);
+}
+
+.scarmark .attribute-effective {
+  font-size: 1.8rem;
+  font-weight: 700;
+  border-bottom: var(--sm-rule-accent);
+  line-height: 1.2;
+}
+
+.scarmark .attribute-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sm-gap-md);
+  margin-top: 4px;
+}
+
+.scarmark .attribute-base {
+  width: 34px;
+  text-align: center;
+  background: transparent;
+  border: none;
+}
+
+.scarmark .attribute-roll {
+  cursor: pointer;
+  color: var(--sm-text-muted);
+}
+
+.scarmark .attribute-roll:hover {
+  color: var(--sm-accent);
+}
+
+/* ---------- Profile row (sunsign / race) ---------- */
+.scarmark .profile-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+
+/* Every field is as wide as its content (the chosen option, the typed text or the placeholder), with a little padding. */
+.scarmark .profile-row :is(select, input[type="text"], .sunsign-value) {
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: 2px 4px;
+  height: 28px;
+  box-sizing: border-box;
+  line-height: 1.2;
+  width: auto;
+  field-sizing: content;
+  min-width: 2ch;
+  max-width: 100%;
+}
+
+/* The sunsign is read-only: bold, as before. */
+.scarmark .profile-row .sunsign-value {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+.scarmark .profile-row :is(.born-as, .sep) {
+  color: var(--sm-text-muted);
+}
+
+/* The comma and the full stop stand close to the word before them. */
+.scarmark .profile-row .sep {
+  margin-left: -4px;
+}
+
+/* ---------- Traits ---------- */
+.scarmark .traits-row {
+  display: flex;
+  gap: 14px;
+}
+
+/* Free-text Specialization box under the traits (Character and NPC profile). */
+.scarmark .specialization-box {
+  margin-top: 10px;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  padding: 6px 10px;
+}
+
+.scarmark .specialization-box textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  background: transparent;
+  border: none;
+  color: var(--sm-text);
+}
+
+.scarmark .specialization-box--fit textarea {
+  field-sizing: content;
+  min-height: 1.6em;
+  resize: none;
+}
+
+.scarmark .traits-column {
+  flex: 1;
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  padding: 6px 10px;
+}
+
+.scarmark .traits-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: var(--sm-rule-accent);
+  margin-bottom: 4px;
+}
+
+/* Heading font as in base/sheet.css, but no underline (the header row draws it) and no margin, so it is not added to that list. */
+.scarmark .traits-header h3 {
+  font-family: var(--sm-font-heading);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.scarmark .traits-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scarmark .trait-entry {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sm-gap-md);
+  padding: 2px 0;
+  border-bottom: 1px solid var(--sm-border-subtle);
+}
+
+.scarmark .trait-entry .trait-name {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scarmark .trait-entry .trait-notes {
+  flex: 1;
+  color: var(--sm-text-muted);
+  font-size: var(--sm-fs-sm);
+}
+
+/* ---------- Special Abilities (Creature, rendered on the profile tab) ---------- */
+/* The h3 inside is styled by the shared heading list in base/sheet.css. */
+.scarmark .special-abilities {
+  margin-top: 4px;
+}

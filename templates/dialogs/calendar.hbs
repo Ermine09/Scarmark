@@ -1,0 +1,54 @@
+{{!-- The calendar window (sheets/calendar-window.mjs). Context: year, monthName; weekdays - the column heads; weeks - rows of cells (view/calendar-view.mjs monthCells with moonLabel, season and the tooltip as HTML, null outside the month); date, moonGlyph, moon, seasonBegins - the selected day; events - its events ({id, name, year, hidden}); isGM. --}}
+<div class="sm-cal-body">
+  <div class="sm-cal-head">
+    <button type="button" data-action="shift" data-months="-12" aria-label="{{localize "SCARMARK.Calendar.previousYear"}}"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
+    <button type="button" data-action="shift" data-months="-1" aria-label="{{localize "SCARMARK.Calendar.previousMonth"}}"><i class="fa-solid fa-angle-left" aria-hidden="true"></i></button>
+    <span class="sm-cal-month">{{monthName}}</span>
+    <input type="number" name="year" min="1" step="1" value="{{year}}" aria-label="{{localize "SCARMARK.Time.field.year"}}">
+    <button type="button" data-action="shift" data-months="1" aria-label="{{localize "SCARMARK.Calendar.nextMonth"}}"><i class="fa-solid fa-angle-right" aria-hidden="true"></i></button>
+    <button type="button" data-action="shift" data-months="12" aria-label="{{localize "SCARMARK.Calendar.nextYear"}}"><i class="fa-solid fa-angles-right" aria-hidden="true"></i></button>
+    <button type="button" class="sm-cal-today" data-action="today">{{localize "SCARMARK.Calendar.today"}}</button>
+  </div>
+  <div class="sm-cal-grid">
+    {{#each weekdays}}<div class="sm-cal-weekday">{{this}}</div>{{/each}}
+    {{#each weeks}}{{#each this}}
+    {{#if this}}
+    <button type="button" class="sm-cal-day{{#if today}} is-today{{/if}}{{#if selected}} is-selected{{/if}}" data-action="select" data-day="{{day}}" {{#if tooltip}}data-tooltip="{{tooltip}}" data-tooltip-class="sm-cal-tooltip"{{/if}}>
+      <span class="sm-cal-number">{{day}}{{#if moonGlyph}}<span class="sm-cal-moon" role="img" aria-label="{{moonLabel}}">{{moonGlyph}}</span>{{/if}}</span>
+      {{#if season}}<span class="sm-cal-season">{{season}}</span>{{/if}}
+      {{#each names}}<span class="sm-cal-row"><span class="sm-cal-name">{{this}}</span>{{#if @last}}{{#if ../more}}<span class="sm-cal-more">+{{../more}}</span>{{/if}}{{/if}}</span>{{/each}}
+    </button>
+    {{else}}
+    <div></div>
+    {{/if}}
+    {{/each}}{{/each}}
+  </div>
+  <div class="sm-cal-selected">
+    <div class="sm-cal-date">{{date}}</div>
+    <div class="sm-cal-sky"><span aria-hidden="true">{{moonGlyph}}</span> {{moon}}{{#if seasonBegins}} · {{seasonBegins}}{{/if}}</div>
+    <ul class="sm-cal-events">
+      {{#each events}}
+      <li>
+        <a data-action="open" data-id="{{id}}">{{name}}</a>
+        {{#if year}}<span class="sm-cal-year">{{year}}</span>{{/if}}
+        {{#if hidden}}<i class="fa-solid fa-eye-slash" data-tooltip="{{localize "SCARMARK.Calendar.gmOnly"}}" aria-label="{{localize "SCARMARK.Calendar.gmOnly"}}"></i>{{/if}}
+        {{#if ../isGM}}
+        <span class="sm-cal-tools">
+          <button type="button" data-action="edit" data-id="{{id}}" aria-label="{{localize "SCARMARK.Calendar.edit"}}"><i class="fa-solid fa-pen" aria-hidden="true"></i></button>
+          <button type="button" data-action="remove" data-id="{{id}}" aria-label="{{localize "SCARMARK.Calendar.remove"}}"><i class="fa-solid fa-trash" aria-hidden="true"></i></button>
+        </span>
+        {{/if}}
+      </li>
+      {{else}}
+      <li class="sm-cal-none">{{localize "SCARMARK.Calendar.none"}}</li>
+      {{/each}}
+    </ul>
+    {{#if isGM}}
+    <div class="sm-cal-buttons">
+      <button type="button" data-action="add"><i class="fa-solid fa-plus" aria-hidden="true"></i> {{localize "SCARMARK.Calendar.add"}}</button>
+      <button type="button" data-action="goTo"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> {{localize "SCARMARK.Calendar.goTo"}}</button>
+      <button type="button" data-action="news"><i class="fa-solid fa-earth-europe" aria-hidden="true"></i> {{localize "SCARMARK.Calendar.news"}}</button>
+    </div>
+    {{/if}}
+  </div>
+</div>

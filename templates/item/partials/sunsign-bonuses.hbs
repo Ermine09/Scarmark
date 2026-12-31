@@ -1,0 +1,23 @@
+{{!-- The "Zodiac Sign Bonuses" box of a skill or psionic talent: a row per bonus, then the Add link (context: sunsignOptions, system). --}}
+<fieldset class="sm-box skill-sunsigns">
+  <legend class="sm-box-title">{{localize 'SCARMARK.Skill.sunsignBonuses'}}</legend>
+  {{#each system.sunsignBonuses as |entry index|}}
+  <div class="skill-sunsign-row" data-index="{{index}}">
+    <select name="system.sunsignBonuses.{{index}}.sunsign">
+      <option value=""></option>
+      {{#each ../sunsignOptions as |label key|}}
+      <option value="{{key}}" {{#if (eq key entry.sunsign)}}selected{{/if}}>{{localize label}}</option>
+      {{/each}}
+    </select>
+    <input type="number" step="1" name="system.sunsignBonuses.{{index}}.bonus" value="{{entry.bonus}}" />
+    {{#if @root.isOwner}}
+    <a class="delete-sunsign-bonus sm-icon sm-delete" data-action="deleteSunsignBonus" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+    {{/if}}
+  </div>
+  {{/each}}
+  {{#if @root.isOwner}}
+  <a class="add-sunsign-bonus sm-add" data-action="addSunsignBonus">
+    <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+  </a>
+  {{/if}}
+</fieldset>

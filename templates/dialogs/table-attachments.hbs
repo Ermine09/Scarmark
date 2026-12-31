@@ -1,0 +1,30 @@
+{{!-- The attachments of a roll table (sheets/table-attachments.mjs). Context: rows - the results ({id, range, text, attached: [{index, name, isEffect}]}); groups - what can be attached ([{label, options: [{value, label}]}]); editable - whether the user may change it. --}}
+<div class="attach-body">
+  <p class="attach-hint">{{localize "SCARMARK.TableAttach.hint"}}</p>
+  <ol class="attach-results">
+    {{#each rows}}
+    <li class="attach-result">
+      <div class="attach-head"><span class="attach-range">{{range}}</span> <span class="attach-text">{{text}}</span></div>
+      <ul class="attach-list">
+        {{#each attached}}
+        <li class="attach-entry">
+          <i class="fa-solid {{#if isEffect}}fa-wand-sparkles{{else}}fa-bolt{{/if}}" title="{{#if isEffect}}{{localize 'SCARMARK.TableAttach.effect'}}{{else}}{{localize 'SCARMARK.TableAttach.action'}}{{/if}}"></i>
+          <span class="attach-name">{{name}}</span>
+          {{#if ../../editable}}<a class="sm-chip-remove" data-action="detach" data-result-id="{{../id}}" data-index="{{index}}" title="{{localize 'SCARMARK.TableAttach.remove'}}"><i class="fa-solid fa-xmark"></i></a>{{/if}}
+        </li>
+        {{else}}
+        <li class="attach-none">{{localize "SCARMARK.TableAttach.none"}}</li>
+        {{/each}}
+      </ul>
+      {{#if ../editable}}
+      <select data-attach="{{id}}">
+        <option value="">{{localize "SCARMARK.TableAttach.add"}}</option>
+        {{#each ../groups}}
+        <optgroup label="{{label}}">{{#each options}}<option value="{{value}}">{{label}}</option>{{/each}}</optgroup>
+        {{/each}}
+      </select>
+      {{/if}}
+    </li>
+    {{/each}}
+  </ol>
+</div>

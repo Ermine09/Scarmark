@@ -1,0 +1,76 @@
+<div class="tab gear{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="gear">
+
+  {{#unless hideGearSummary}}
+  <table class="gear-summary-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th>{{localize 'SCARMARK.Gear.weapon'}}</th>
+        <th>{{localize 'SCARMARK.Gear.missile'}}</th>
+        <th>{{localize 'SCARMARK.Gear.armor'}}</th>
+        <th>{{localize 'SCARMARK.Gear.miscGear'}}</th>
+        {{#if livingLoad}}<th>{{localize 'SCARMARK.Gear.livingLoad'}}</th>{{/if}}
+        <th>{{localize 'SCARMARK.Gear.total'}}</th>
+        <th class="body-weight-cell">{{localize 'SCARMARK.Gear.bodyWeight'}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="row-label">{{localize 'SCARMARK.Gear.weight'}}</td>
+        <td>{{round1 gearSummary.weapon}}</td>
+        <td>{{round1 gearSummary.missile}}</td>
+        <td>{{round1 gearSummary.armor}}</td>
+        <td>{{round1 gearSummary.miscGear}}</td>
+        {{#if livingLoad}}<td title="{{livingLoad.names}}">{{round1 livingLoad.kg}}</td>{{/if}}
+        <td class="total-cell">{{round1 gearTotal}}</td>
+        <td class="body-weight-cell"><input type="number" step="0.5" min="0" name="system.weightOverride" value="{{system.weightOverride}}" placeholder="{{bodyWeightDefault}}" title="{{localize 'SCARMARK.Gear.bodyWeightHint' default=bodyWeightDefault}}" /></td>
+      </tr>
+    </tbody>
+  </table>
+  {{/unless}}
+
+  <div class="gear-on-person-header">
+    <span class="on-person-label">{{localize 'SCARMARK.Gear.onPerson'}}</span>
+    <div class="gear-filter">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="text" data-gear-filter placeholder="{{localize 'SCARMARK.Gear.filterPlaceholder'}}" />
+      <div class="gear-search-results" data-gear-results hidden></div>
+    </div>
+  </div>
+
+  {{!-- The six sections of the Gear tab, written once: called with empty=false above the containers (the sections that list something) and empty=true below them (the empty ones). --}}
+  {{#*inline "gear-sections"}}
+  {{#if (eq (eq gearItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/gear-section.hbs" id="gear" title="SCARMARK.Gear.categoryGear" cls="gear-section--charges" add="addGear" items=gearItems weight=sectionWeight.gearItems charges=true consume=true}}
+  {{/if}}
+  {{#if (eq (eq consumableItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/gear-section.hbs" id="consumables" title="SCARMARK.Gear.categoryConsumables" cls="gear-section--charges" add="addConsumable" items=consumableItems weight=sectionWeight.consumableItems charges=true consume=true}}
+  {{/if}}
+  {{#if (eq (eq weaponItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/gear-section.hbs" id="weapons" title="SCARMARK.Gear.categoryWeapons" cls="gear-section--weapon" add="addWeapon" items=weaponItems weight=sectionWeight.weaponItems wq=true charges=true equip=canWearArmor equipIcon="fa-sword"}}
+  {{/if}}
+  {{#if (eq (eq missileItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/gear-section.hbs" id="missiles" title="SCARMARK.Gear.categoryMissiles" add="addMissile" items=missileItems weight=sectionWeight.missileItems equip=canWearArmor equipIcon="fa-bow-arrow"}}
+  {{/if}}
+  {{#if (eq (eq armorItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/gear-section.hbs" id="armor" title="SCARMARK.Gear.categoryArmor" cls="gear-section--armor" add="addArmor" items=armorItems weight=sectionWeight.armorItems aq=true wear=canWearArmor wearIcon="fa-user-shield"}}
+  {{/if}}
+  {{#if (eq (eq runeItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/gear-section.hbs" id="runes" title="SCARMARK.Gear.categoryRunes" cls="gear-section--charges" add="addRune" items=runeItems weight=sectionWeight.runeItems charges=true}}
+  {{/if}}
+  {{#if (eq (eq formulaItems.length 0) empty)}}
+  {{> "systems/scarmark/templates/actor/partials/formula-section.hbs" title="SCARMARK.Gear.categoryFormulas" items=formulaItems}}
+  {{/if}}
+  {{/inline}}
+
+  {{> gear-sections empty=false}}
+
+  {{#if isChest}}
+  {{> "systems/scarmark/templates/actor/partials/chest-section.hbs"}}
+  {{else}}
+  {{> "systems/scarmark/templates/actor/partials/container-section.hbs"}}
+  {{/if}}
+
+  {{> gear-sections empty=true}}
+
+</div>

@@ -1,0 +1,130 @@
+<div class="tab combat{{#if tab.active}} active{{/if}}" data-group="primary" data-tab="combat">
+
+  {{!-- Fatigue, Burden and Condition and endurance are in the header; this box holds only the combat tests, spread evenly. --}}
+  <fieldset class="combat-section">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Combat.tests'}}</legend>
+
+    <div class="combat-rolls-row">
+      <a class="combat-roll" data-action="rollInjury"><i class="fa-solid fa-dice-d20"></i> {{localize 'SCARMARK.Combat.injury'}}</a>
+      <a class="combat-roll" data-action="rollShock"><i class="fa-solid fa-dice-d20"></i> {{localize 'SCARMARK.Combat.shock'}}</a>
+      <a class="combat-roll" data-action="rollStumble"><i class="fa-solid fa-dice-d20"></i> {{localize 'SCARMARK.Combat.stumble'}}</a>
+      <a class="combat-roll" data-action="rollFumble"><i class="fa-solid fa-dice-d20"></i> {{localize 'SCARMARK.Combat.fumble'}}</a>
+      <a class="combat-roll" data-action="rollDamage"><i class="fa-solid fa-dice-d20"></i> {{localize 'SCARMARK.Combat.damage'}}</a>
+    </div>
+  </fieldset>
+
+  {{#> "systems/scarmark/templates/actor/partials/combat-section.hbs" legend="SCARMARK.Combat.meleeWeapons"}}
+    {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--melee" rows=meleeWeapons}}
+      {{#*inline "head"}}
+        <span class="col-name">{{localize 'SCARMARK.Combat.name'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.wq'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.ad'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.spec'}}</span>
+        {{#each @root.aspectLetters}}<span class="col-num fold-2">{{this}}</span>{{/each}}
+        <span class="col-num">{{localize 'SCARMARK.Combat.asl'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.dsl'}}</span>
+        <span class="col-notes">{{localize 'SCARMARK.Trait.notes'}}</span>
+        <span class="col-actions"></span>
+      {{/inline}}
+      {{#each meleeWeapons as |w|}}
+      <li class="gear-entry" data-item-id="{{w.id}}">
+        <span class="col-name"><span class="name-text"><a data-action="declareAttack" title="{{localize 'SCARMARK.CombatAuto.attack'}}">{{w.name}}</a></span></span>
+        <span class="col-num">{{w.wq}}</span>
+        <span class="col-num">{{w.a}}/{{w.d}}</span>
+        <span class="col-num">{{w.spec}}</span>
+        <span class="col-num fold-2">{{w.b}}</span><span class="col-num fold-2">{{w.e}}</span><span class="col-num fold-2">{{w.p}}</span><span class="col-num fold-2">{{w.f}}</span>
+        <span class="col-num strong">{{w.asl}}</span>
+        <span class="col-num strong">{{w.dsl}}</span>
+        <span class="col-notes" title="{{w.notes}}">{{w.notes}}</span>
+        <span class="col-actions">
+          {{#if w.canConceal}}
+          <a class="weapon-concealed{{#if w.concealed}} active{{/if}}" data-action="toggleConcealed" title="{{localize 'SCARMARK.Combat.concealed'}}"><i class="fa-solid fa-user-secret"></i></a>
+          {{/if}}
+          {{#unless w.natural}}
+          <a class="weapon-unequip" data-action="unequipWeapon" title="{{localize 'SCARMARK.Combat.unequip'}}"><i class="fa-solid fa-sword"></i></a>
+          {{/unless}}
+          <a class="sm-icon" data-action="editGear" title="{{localize 'SCARMARK.Skill.edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+          {{#if w.natural}}{{#if @root.isGM}}
+          <a class="sm-icon sm-delete" data-action="deleteGear" title="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>
+          {{/if}}{{/if}}
+        </span>
+      </li>
+      {{/each}}
+    {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+  {{/"systems/scarmark/templates/actor/partials/combat-section.hbs"}}
+
+  {{#> "systems/scarmark/templates/actor/partials/combat-section.hbs" legend="SCARMARK.Combat.missileWeapons"}}
+    {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--missile" rows=missileWeapons}}
+      {{#*inline "head"}}
+        <span class="col-name">{{localize 'SCARMARK.Combat.name'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.skill'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.spec'}}</span>
+        <span class="col-num fold-2">{{localize 'SCARMARK.Missile.short'}}</span>
+        <span class="col-num fold-2">{{localize 'SCARMARK.Missile.medium'}}</span>
+        <span class="col-num fold-2">{{localize 'SCARMARK.Missile.long'}}</span>
+        <span class="col-num fold-2">{{localize 'SCARMARK.Missile.extreme'}}</span>
+        <span class="col-num">{{localize 'SCARMARK.Combat.asl'}}</span>
+        <span class="col-notes">{{localize 'SCARMARK.Trait.notes'}}</span>
+        <span class="col-actions"></span>
+      {{/inline}}
+      {{#each missileWeapons as |m|}}
+      <li class="gear-entry" data-item-id="{{m.id}}">
+        <span class="col-name"><span class="name-text"><a data-action="declareRangeAttack" title="{{localize 'SCARMARK.CombatAuto.rangeAttack'}}">{{m.name}}</a></span></span>
+        <span class="col-num">{{m.skillName}}</span>
+        <span class="col-num">{{m.spec}}</span>
+        <span class="col-num fold-2">{{m.short}}</span><span class="col-num fold-2">{{m.medium}}</span><span class="col-num fold-2">{{m.long}}</span><span class="col-num fold-2">{{m.extreme}}</span>
+        <span class="col-num strong">{{m.asl}}</span>
+        <span class="col-notes" title="{{m.notes}}">{{m.notes}}</span>
+        <span class="col-actions">
+          <a class="weapon-unequip" data-action="unequipWeapon" title="{{localize 'SCARMARK.Combat.unequip'}}"><i class="fa-solid fa-sword"></i></a>
+          <a class="sm-icon" data-action="editGear" title="{{localize 'SCARMARK.Skill.edit'}}"><i class="fa-solid fa-pen-to-square"></i></a>
+        </span>
+      </li>
+      {{/each}}
+    {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+  {{/"systems/scarmark/templates/actor/partials/combat-section.hbs"}}
+
+  {{!-- The wounds are a list of the same kind as the sections of the Gear tab; its own columns (--sm-cols of gear-section--injury) carry Wound Level, days and heavy bleeding, all col-num. --}}
+  {{#> "systems/scarmark/templates/actor/partials/list.hbs" cls="gear-section--injury" rows=injuries}}
+    {{#*inline "head"}}
+      <span class="col-name">{{localize 'SCARMARK.Combat.injuries'}}</span>
+      <span class="col-num">{{localize 'SCARMARK.Injury.kind'}}</span>
+      <span class="col-num">{{localize 'SCARMARK.Combat.wl'}}</span>
+      <span class="col-num" title="{{localize 'SCARMARK.Injury.healDaysHint'}}">{{localize 'SCARMARK.Injury.healDaysShort'}}</span>
+      <span class="col-num" data-tooltip="{{localize 'SCARMARK.Injury.heavyBleeding'}}" aria-label="{{localize 'SCARMARK.Injury.heavyBleeding'}}"><i class="fa-solid fa-droplet"></i></span>
+      <span class="col-notes">{{localize 'SCARMARK.Trait.notes'}}</span>
+      {{#if @root.isOwner}}
+      <a class="col-actions sm-add" data-action="addInjury"><i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}</a>
+      {{else}}
+      <span class="col-actions"></span>
+      {{/if}}
+    {{/inline}}
+    {{#each injuries as |inj|}}
+    <li class="gear-entry" data-item-id="{{inj.id}}">
+      <span class="col-name">
+        <span class="name-text">{{inj.name}}</span>
+        {{#if inj.fatal}}<i class="fa-solid fa-skull wound-mark" data-tooltip="{{inj.fatal}}" aria-label="{{inj.fatal}}"></i>{{/if}}
+        {{#if inj.arrowhead}}<i class="fa-solid fa-location-arrow wound-mark" data-tooltip="{{localize 'SCARMARK.Injury.arrowhead'}}" aria-label="{{localize 'SCARMARK.Injury.arrowhead'}}"></i>{{/if}}
+      </span>
+      <span class="col-num">{{inj.cause}}</span>
+      <span class="col-num strong">{{inj.woundLevel}}{{#if inj.bleedWl}} (+{{inj.bleedWl}}){{/if}}</span>
+      <span class="col-num"{{#if inj.healMode}} title="{{inj.healText}}"{{/if}}>{{#if inj.healMode}}{{inj.healText}}{{else if @root.isOwner}}<input type="number" class="esoteric-field" data-heal-days min="1" step="1" value="{{inj.daysLeft}}" title="{{localize 'SCARMARK.Injury.healDaysHint'}}" aria-label="{{localize 'SCARMARK.Injury.healDays'}}" />{{else}}{{inj.daysLeft}}{{/if}}</span>
+      <span class="col-num{{#if inj.heavy}} bleed-heavy{{/if}}">{{#if @root.isOwner}}<a data-action="toggleBleeding" title="{{localize 'SCARMARK.Treatment.toggleBleeding'}}">{{#if inj.heavy}}<i class="fa-solid fa-droplet"></i>{{else}}—{{/if}}</a>{{else}}{{#if inj.heavy}}<i class="fa-solid fa-droplet"></i>{{else}}—{{/if}}{{/if}}</span>
+      <span class="col-notes" title="{{inj.notes}}">{{inj.notes}}</span>
+      <span class="col-actions">
+        {{#if @root.isOwner}}
+        {{#if inj.dying}}<a data-action="stabiliseWound" title="{{localize 'SCARMARK.Treatment.stabiliseTitle'}}"><i class="fa-solid fa-heart-pulse"></i></a>{{/if}}
+        {{#if inj.treatable}}<a data-action="treatWound" title="{{localize 'SCARMARK.Treatment.treatTitle'}}"><i class="fa-solid fa-kit-medical"></i></a>{{/if}}
+        {{#if inj.leechable}}<a data-action="leechWound" title="{{localize 'SCARMARK.Treatment.leechTitle'}}"><i class="fa-solid fa-worm"></i></a>{{/if}}
+        {{/if}}
+        {{> "systems/scarmark/templates/actor/partials/row-edit-delete.hbs"}}
+      </span>
+    </li>
+    {{/each}}
+  {{/"systems/scarmark/templates/actor/partials/list.hbs"}}
+
+  {{#if combatSkills}}
+  {{> "systems/scarmark/templates/actor/partials/skill-category.hbs" cat=combatSkills}}
+  {{/if}}
+
+</div>

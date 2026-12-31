@@ -1,0 +1,25 @@
+{{!-- One hit location of the Armor tab that has armor on it (a location with none has no box): its protection (data-blunt and the others for the figure's aspect buttons), then a row per piece on the layers that have one (the layer named on its first piece), with its durability there. The durability column of the rows stands under its title in the head. A location is added and deleted by the GM with the two links in the frame of the box (templates/actor/parts/armor.hbs, sheets/armor-locations.mjs; while deleting, a click on a box picks its location), not here. Parameter: box - a box of view/armor-view.mjs armorDoll, or null (an empty slot beside the figure). --}}
+{{#if box.hasArmor}}
+<div class="armor-box" data-item-id="{{box.id}}" data-location-id="{{box.id}}" data-slot="{{box.slot}}" data-shade="{{box.shade}}" data-blunt="{{box.b}}" data-edged="{{box.e}}" data-piercing="{{box.p}}" data-fire="{{box.f}}">
+  <div class="armor-box-head">
+    <a class="armor-box-name" data-action="editGear" title="{{box.notes}}">{{box.name}}</a>
+    {{#if box.natural.length}}<span class="armor-box-natural" title="{{#each box.natural}}{{name}} {{/each}}"><i class="fa-solid fa-paw"></i></span>{{/if}}
+    <span class="armor-box-values">
+      <span data-aspect="blunt">{{@root.aspectLetters.[0]}} <strong>{{box.b}}</strong></span>
+      <span data-aspect="edged">{{@root.aspectLetters.[1]}} <strong>{{box.e}}</strong></span>
+      <span data-aspect="piercing">{{@root.aspectLetters.[2]}} <strong>{{box.p}}</strong></span>
+      <span data-aspect="fire">{{@root.aspectLetters.[3]}} <strong>{{box.f}}</strong></span>
+    </span>
+    <span class="armor-box-dur" title="{{localize 'SCARMARK.ArmorTab.durabilityHint'}}">{{localize 'SCARMARK.Combat.wq'}}</span>
+  </div>
+  {{#each box.layers as |row|}}
+  {{#each row.pieces as |piece|}}
+  <div class="armor-box-layer armor-piece{{#if piece.destroyed}} destroyed{{/if}}" data-item-id="{{piece.id}}">
+    <span class="armor-layer-no">{{#if @first}}{{localize (concat 'SCARMARK.ArmorLayerShort.' row.layer)}}{{/if}}</span>
+    <a class="armor-piece-name" data-action="editGear" title="{{piece.name}}">{{piece.name}}</a>
+    {{#if piece.natural}}<span class="armor-piece-dur">&infin;</span>{{else}}<input class="armor-piece-dur" type="number" step="1" min="0" value="{{piece.durability}}" data-armor-durability data-piece-id="{{piece.id}}" data-location-type="{{piece.type}}" data-side="{{piece.side}}" {{#unless @root.isOwner}}disabled{{/unless}} aria-label="{{localize 'SCARMARK.FieldOf' field=(localize 'SCARMARK.Combat.wq') name=piece.name}}" />{{/if}}
+  </div>
+  {{/each}}
+  {{/each}}
+</div>
+{{/if}}

@@ -1,0 +1,110 @@
+{{!-- The settings of a trap: the Trap tab of a gear item and of a rigged container, and the body of a trap actor's sheet. Parameters: trap - view/trap-view.mjs buildTrapForm; tabHint - show how an item is set. Every field is named after the data it saves. Boxes: the trap, how it works (folded), then one for each roll with its four results, each folded to its name and what it does (the sheet remembers which are open); the message line and the add menu of a result are wired by sheets/trap-form.mjs. What a container, a rigged item or a disarm with no roll does not use is left out. --}}
+<section class="trap-form">
+
+  <fieldset class="effect-box">
+    <legend class="sm-box-title">{{localize 'SCARMARK.Trap.settingsLegend'}} {{#if trap.container}}<i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{localize 'SCARMARK.Trap.containerHint'}}" aria-label="{{localize 'SCARMARK.Trap.containerHint'}}"></i>{{else if tabHint}}<i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{localize 'SCARMARK.TrapActor.tabHint'}}" aria-label="{{localize 'SCARMARK.TrapActor.tabHint'}}"></i>{{/if}}</legend>
+    {{#unless trap.container}}
+    <div class="trap-kind">
+      {{#each trap.kindOptions}}
+      <label class="checkbox-label"><input type="radio" name="{{../trap.base}}.kind" value="{{value}}" {{#if selected}}checked{{/if}} /> {{label}} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{hint}}" aria-label="{{hint}}"></i></label>
+      {{/each}}
+    </div>
+    {{> "systems/scarmark/templates/common/behavior-selects.hbs" behavior=trap.behavior}}
+    {{/unless}}
+    <div class="effect-pair">
+      <label>
+        <span>{{localize 'SCARMARK.Trap.afterLabel'}}</span>
+        <select name="{{trap.base}}.after">{{#each trap.afterOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+    </div>
+    <label class="checkbox-label"><input type="checkbox" name="{{trap.base}}.unarmed" {{#if trap.unarmed}}checked{{/if}} /> {{localize 'SCARMARK.Trap.unarmed'}} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{localize 'SCARMARK.Trap.unarmedHint'}}" aria-label="{{localize 'SCARMARK.Trap.unarmedHint'}}"></i></label>
+    {{#if trap.region}}
+    <div class="effect-pair">
+      <label>
+        <span>{{localize 'SCARMARK.Trap.shapeLabel'}}</span>
+        <select name="{{trap.base}}.shape">{{#each trap.shapeOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      <label>
+        <span>{{localize 'SCARMARK.Trap.sizeLabel'}}</span>
+        <input type="number" name="{{trap.base}}.size" value="{{trap.size}}" min="{{trap.sizeRange.min}}" max="{{trap.sizeRange.max}}" step="1" />
+      </label>
+    </div>
+    <label class="checkbox-label"><input type="checkbox" name="{{trap.base}}.passable" {{#if trap.passable}}checked{{/if}} /> {{localize 'SCARMARK.Trap.passable'}} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{localize 'SCARMARK.Trap.passableHint'}}" aria-label="{{localize 'SCARMARK.Trap.passableHint'}}"></i></label>
+    {{/if}}
+    {{#if trap.behavior.showPause}}
+    <label class="checkbox-label"><input type="checkbox" name="{{trap.behavior.prefix}}.pause" {{#if trap.behavior.pause}}checked{{/if}} /> {{localize 'SCARMARK.Region.pause'}}</label>
+    {{/if}}
+  </fieldset>
+
+  <details class="trap-flow" data-fold="flow"{{#if trap.flowOpen}} open{{/if}}>
+    <summary>{{localize 'SCARMARK.TrapActor.flowTitle'}}</summary>
+    <p class="effect-hint">{{localize 'SCARMARK.TrapActor.onFailure'}}</p>
+  </details>
+
+  {{#each trap.steps as |step|}}
+  <fieldset class="effect-box trap-step" data-step="{{step.step}}">
+    <legend class="sm-box-title">{{step.label}}</legend>
+    <div class="effect-pair trap-test">
+      <label>
+        <span>{{localize 'SCARMARK.Trap.difficulty'}} <i class="fa-solid fa-circle-info patrol-info" data-tooltip="{{localize 'SCARMARK.Trap.difficultyHint'}}" aria-label="{{localize 'SCARMARK.Trap.difficultyHint'}}"></i></span>
+        <select name="{{step.tierName}}">{{#each step.tierOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+      </label>
+      {{#if step.rolls}}
+      <label>
+        <span>{{localize 'SCARMARK.Trap.test'}}</span>
+        {{> "systems/scarmark/templates/trap/test-select.hbs" name=step.testName test=step.test}}
+      </label>
+      <label>
+        <span>{{localize 'SCARMARK.Trap.modifier'}}</span>
+        <input type="number" name="{{step.modifierName}}" value="{{step.modifier}}" min="{{@root.trap.difficultyRange.min}}" max="{{@root.trap.difficultyRange.max}}" step="1" />
+      </label>
+      {{/if}}
+    </div>
+    {{#if step.rolls}}
+    {{#each step.results as |result|}}
+    <details class="trap-result" data-fold="{{result.slot}}" data-actions-path="{{@root.trap.actionsPath}}" data-result="{{result.slot}}"{{#if result.open}} open{{/if}}>
+      <summary data-tooltip="{{result.summary}}"><span class="trap-result-label">{{result.label}}</span> <span class="trap-result-summary">{{result.summary}}</span></summary>
+      <div class="trap-result-line">
+        <select name="{{result.thenName}}" aria-label="{{localize 'SCARMARK.Trap.thenLabel'}}">{{#each result.thenOptions}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+        {{#if result.learnName}}
+        <label class="checkbox-label" data-tooltip="{{localize 'SCARMARK.Trap.learnsHint'}}"><input type="checkbox" name="{{result.learnName}}" {{#if result.learn}}checked{{/if}} /> {{localize 'SCARMARK.Trap.learns'}}</label>
+        {{/if}}
+      </div>
+      <div class="trap-result-line">
+        <input type="text" data-result-message="{{result.slot}}" value="{{result.message}}" placeholder="{{localize 'SCARMARK.Trap.messagePlaceholder'}}" {{#unless @root.trap.editable}}disabled{{/unless}} />
+        {{#if @root.trap.editable}}
+        <select class="trap-result-add" data-add-result="{{result.slot}}" aria-label="{{localize 'SCARMARK.Trap.add'}}">
+          <option value="">{{localize 'SCARMARK.Trap.add'}}</option>
+          <option value="injury">{{localize 'SCARMARK.Trap.addInjury'}}</option>
+          <option value="effect">{{localize 'SCARMARK.Trap.addEffect'}}</option>
+          <option value="table">{{localize 'SCARMARK.Trap.addTable'}}</option>
+          <option value="macro">{{localize 'SCARMARK.Trap.addMacro'}}</option>
+        </select>
+        {{/if}}
+      </div>
+      <ul class="trap-result-actions">
+        {{~#each result.panel.rows as |row|}}
+        <li class="trap-action{{#if row.disabled}} trap-action-off{{/if}}" data-index="{{row.index}}">
+          {{#if row.isInjury}}
+          <a class="trap-action-label" data-action="editAction">{{row.injury.name.value}}</a>
+          <span class="trap-action-what">{{row.injurySummary}}</span>
+          {{else if row.effectName}}
+          <a class="trap-action-label" data-action="editAction">{{row.effectName}}</a>
+          <span class="trap-action-what">{{localize 'SCARMARK.Trap.addEffect'}}</span>
+          {{else}}
+          <a class="trap-action-label" data-action="editAction">{{row.label}}</a>
+          <span class="trap-action-what">{{row.whatLabel}}</span>
+          {{/if}}
+          {{#if @root.trap.editable}}<a class="trap-action-delete sm-icon sm-delete" data-action="deleteAction" title="{{localize 'SCARMARK.Delete'}}" aria-label="{{localize 'SCARMARK.Delete'}}"><i class="fa-solid fa-trash"></i></a>{{/if}}
+        </li>
+        {{/each~}}
+      </ul>
+    </details>
+    {{/each}}
+    {{else}}
+    <p class="effect-hint">{{localize 'SCARMARK.Trap.noRollHint'}}</p>
+    {{/if}}
+  </fieldset>
+  {{/each}}
+
+</section>

@@ -1,0 +1,65 @@
+{{!-- The fields of an injury that an apply-injury action makes, the ones of the injury sheet. Parameters: injury - action-panel.mjs injuryFields. --}}
+<div class="action-line">
+  <input type="text" class="action-injury-name" name="{{injury.name.name}}" value="{{injury.name.value}}" placeholder="{{localize 'SCARMARK.Action.injuryNamePlaceholder'}}" />
+</div>
+<div class="action-line">
+  <span class="action-word">{{localize 'SCARMARK.Injury.woundLevel'}}:</span>
+  {{> "systems/scarmark/templates/common/roll-down.hbs" field=injury.woundLevel cls="action-wound-level"}}
+</div>
+<div class="action-line">
+  <span class="action-word">{{localize 'SCARMARK.Injury.aspect'}}:</span>
+  {{> "systems/scarmark/templates/common/roll-down.hbs" field=injury.cause cls="action-vital"}}
+</div>
+{{#if injury.place}}
+<div class="action-line">
+  <span class="action-word">{{localize 'SCARMARK.Injury.location'}}:</span>
+  {{> "systems/scarmark/templates/common/roll-down.hbs" field=injury.place cls="action-vital"}}
+</div>
+{{/if}}
+<div class="action-line">
+  <span class="action-word">{{localize 'SCARMARK.Injury.healMode.label'}}:</span>
+  {{> "systems/scarmark/templates/common/roll-down.hbs" field=injury.healMode cls="action-vital"}}
+</div>
+{{#if injury.healDays}}
+<div class="action-line">
+  <input type="text" inputmode="numeric" class="action-injury-notes" name="{{injury.healDays.name}}" value="{{injury.healDays.value}}" placeholder="{{localize 'SCARMARK.Action.healDaysPlaceholder'}}" />
+</div>
+{{/if}}
+{{#if injury.healCondition}}
+<div class="action-line">
+  <input type="text" class="action-injury-notes" name="{{injury.healCondition.name}}" value="{{injury.healCondition.value}}" placeholder="{{localize 'SCARMARK.Injury.healConditionHint'}}" />
+</div>
+{{/if}}
+{{#if injury.vital}}
+<div class="action-line">
+  <span class="action-word">{{localize 'SCARMARK.Injury.vital'}}:</span>
+  {{> "systems/scarmark/templates/common/roll-down.hbs" field=injury.vital cls="action-vital"}}
+</div>
+{{/if}}
+{{#if injury.heavyBleeding}}
+<div class="action-line">
+  <label class="checkbox-label">
+    <input type="checkbox" name="{{injury.heavyBleeding.name}}" {{#if injury.heavyBleeding.checked}}checked{{/if}} />
+    {{localize 'SCARMARK.Injury.heavyBleeding'}}
+  </label>
+</div>
+{{/if}}
+{{#if injury.arrowhead}}
+<div class="action-line">
+  <label class="checkbox-label">
+    <input type="checkbox" name="{{injury.arrowhead.name}}" {{#if injury.arrowhead.checked}}checked{{/if}} />
+    {{localize 'SCARMARK.Injury.arrowhead'}}
+  </label>
+</div>
+{{/if}}
+{{#if injury.disease}}
+<div class="action-line">
+  <input type="text" class="action-injury-notes" name="{{injury.disease.symptoms.name}}" value="{{injury.disease.symptoms.value}}" placeholder="{{localize 'SCARMARK.Injury.symptoms'}}" />
+</div>
+<div class="action-line">
+  <input type="text" class="action-injury-notes" name="{{injury.disease.contagion.name}}" value="{{injury.disease.contagion.value}}" placeholder="{{localize 'SCARMARK.Injury.contagion'}}" />
+</div>
+{{/if}}
+<div class="action-line">
+  <input type="text" class="action-injury-notes" name="{{injury.notes.name}}" value="{{injury.notes.value}}" placeholder="{{localize 'SCARMARK.Action.injuryNotesPlaceholder'}}" />
+</div>

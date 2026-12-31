@@ -1,0 +1,17 @@
+{{!-- The links at the end of the header of an Effects list: Update from library (the GM) and Add (who may change the document). Used by the Effects tab of the actor sheets and the effects table of the item sheets. Context: isGM, @root.isOwner. --}}
+{{#if isGM}}
+<span class="header-links">
+  <a class="update-effects sm-icon" data-action="updateFromLibrary" title="{{localize 'SCARMARK.Sync.button'}}"><i class="fa-solid fa-rotate"></i></a>
+  {{#if @root.isOwner}}
+  <a class="sm-add" data-action="createEffect">
+    <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+  </a>
+  {{/if}}
+</span>
+{{else}}
+{{#if @root.isOwner}}
+<a class="sm-add" data-action="createEffect">
+  <i class="fa-solid fa-plus"></i> {{localize 'SCARMARK.Add'}}
+</a>
+{{/if}}
+{{/if}}
