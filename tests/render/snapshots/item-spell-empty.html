@@ -1,0 +1,36 @@
+<!-- part: body -->
+<div class="invocation-body spell-body skill-body">
+<header class="item-header skill-header">
+<img class="portrait" src="icons/item.svg" data-action="editImage" alt="" />
+<div class="skill-header-main">
+<input class="name-input" type="text" name="name" value="" placeholder="{SCARMARK.NamePlaceholder}" />
+</div>
+</header>
+<div class="sm-item-form">
+<fieldset class="sm-box sm-esoteric">
+<legend>{SCARMARK.Section.spell}</legend>
+<div class="sm-row-2">
+<div class="field">
+<label>{SCARMARK.Spell.magicType}</label>
+<select name="system.magicType">
+<option value="" selected>&mdash;</option>
+</select>
+</div>
+<div class="field">
+<label>{SCARMARK.Spell.level}</label>
+<input type="number" step="1" min="1" max="6" name="system.level" value="1" />
+</div>
+</div>
+</fieldset>
+<div class="field note">
+<label class="plain-label">{SCARMARK.Trait.note}</label>
+<textarea rows="1" name="system.notes">
+</textarea>
+</div>
+<div class="field skill-description">
+<label class="plain-label">{SCARMARK.Description}</label>
+<prose-mirror name="system.description" value="">
+</prose-mirror>
+</div>
+</div>
+</div>

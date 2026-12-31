@@ -1,0 +1,43 @@
+<div class="skill-body psionic-body">
+
+  {{> "systems/scarmark/templates/item/partials/esoteric-header.hbs"}}
+
+  <div class="sm-item-form">
+
+    <fieldset class="sm-box sm-psionic">
+      <legend>{{localize 'SCARMARK.Section.psionic'}}</legend>
+      <div class="sm-row-3">
+        <div class="field">
+          <label>{{localize 'SCARMARK.Skill.sbFull'}}</label>
+          <span class="derived-value">{{system.sb}}</span>
+        </div>
+        <div class="field">
+          <label>{{localize 'SCARMARK.Skill.slFull'}}</label>
+          <input type="number" step="1" name="system.level" value="{{system.level}}" />
+        </div>
+        <div class="field">
+          <label>{{localize 'SCARMARK.Combat.fatigue'}}</label>
+          <input type="number" step="1" min="0" name="system.fatigue" value="{{system.fatigue}}" />
+        </div>
+      </div>
+    </fieldset>
+
+    {{> "systems/scarmark/templates/item/partials/skill-attributes.hbs"}}
+
+    {{> "systems/scarmark/templates/item/partials/sunsign-bonuses.hbs"}}
+
+    {{> "systems/scarmark/templates/item/partials/notes-field.hbs" cls="note" grow=true}}
+
+    <div class="field skill-description">
+      <label class="plain-label">{{localize 'SCARMARK.Description'}}</label>
+      <prose-mirror name="system.description" value="{{system.description}}"></prose-mirror>
+    </div>
+
+    <div class="field skill-description">
+      <label class="plain-label">{{localize 'SCARMARK.Psionic.misfire'}}</label>
+      <prose-mirror name="system.misfire" value="{{system.misfire}}"></prose-mirror>
+    </div>
+
+  </div>
+
+</div>

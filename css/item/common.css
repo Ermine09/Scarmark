@@ -1,0 +1,144 @@
+/* Item sheets, shared parts: header, Details fields, full-height Description editors. */
+
+/* ---------- Item header (simpler than actor header) ---------- */
+.scarmark .item-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+/* Equal specificity: ".trait-header .portrait" and ".skill-header .portrait" (item/skill-trait.css) must stay after this rule to resize it. */
+.scarmark .item-header .portrait {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border: var(--sm-line);
+  cursor: pointer;
+}
+
+.scarmark .item-header .name-input {
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  color: var(--sm-text);
+  flex: 1;
+}
+
+/* ---------- Generic field styling (Details tabs) ---------- */
+.scarmark .details .field {
+  margin-bottom: 10px;
+}
+
+/* Checkbox rows (.checkbox-label) and inline fields (.sm-inline-field) keep their own flex layout from base/controls.css; this rule would override it at higher specificity. */
+.scarmark .details .field label:not(.checkbox-label, .sm-inline-field) {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* Injury Mend heading: the label and the roll link sit on one line, like the label that used to wrap the link. */
+.scarmark .details .field .mend-heading {
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.scarmark .details .field .mend-heading label:not(.checkbox-label, .sm-inline-field) {
+  display: inline;
+  margin-bottom: 0;
+}
+
+/* Field recipe of the Details tabs; also the Trait body and the In Container select (padding is 4px 6px, not --sm-pad-field). */
+.scarmark .details .field select,
+.scarmark .details .field textarea,
+.scarmark .details .field input[type="text"],
+.scarmark .trait-body select,
+.scarmark .trait-body input[type="text"],
+.scarmark .field.in-container select {
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: 4px 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Label without the .field label look (used on Injury, Gear, Trait note and Container selects). */
+.scarmark .trait-body .plain-label,
+.scarmark .details .plain-label,
+.scarmark .skill-body .plain-label {
+  font-weight: 700;
+  display: block;
+  margin-bottom: 3px;
+  border-bottom: none;
+}
+
+/* One label font on every item sheet: field labels, checkbox labels, inline fields (Class, Toxicity, Uses), plain labels and the grid captions share family, size and weight. A section title (legend) is the quiet one: see "Armor" in item/equipment.css. */
+.scarmark :is(.sm-item-form, .details, .trait-body, .skill-body) :is(label, .plain-label, .grid-head, .grid-label) {
+  font-family: inherit;
+  font-size: var(--sm-fs-sm);
+  font-weight: 700;
+}
+
+/* The values in those fields share one size too, a little larger than the labels. */
+.scarmark .sm-item-form :is(input, select, textarea) {
+  font-family: inherit;
+  font-size: var(--sm-fs-row);
+}
+
+/* ---------- Description editors fill the item sheet ---------- */
+/* Every item Description editor (and the Psionic Misfire) takes all the height
+   left over in its sheet and grows/shrinks with the resized window. Flex chain:
+   .window-content > page (single-page body, or the active tab holding the
+   editor) > editor field > <prose-mirror>. Two editors on one page (Psionic)
+   split the space evenly. The editor keeps core's 150px min-height, so a
+   window too short for it scrolls instead of crushing the editor. Only flex
+   sizing touches <prose-mirror>; its internals stay core Foundry styling. */
+/* Item counterpart of ".scarmark.sheet.actor .window-content" in base/sheet.css. */
+.scarmark.sheet.item .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.scarmark.sheet.item .window-content > :is(.skill-body, .trait-body),
+.scarmark.sheet.item .window-content > .tab.active:has(> .field > prose-mirror) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scarmark.sheet.item .field:has(> prose-mirror) {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.scarmark.sheet.item .field > prose-mirror {
+  flex: 1;
+}
+
+/* The boxes of a Skill, Psionic, Spell, Invocation or Trait sheet sit in one .sm-item-form below the header; it takes the height left over, so the Description editor can grow in it. */
+.scarmark.sheet.item :is(.skill-body, .trait-body) > .sm-item-form {
+  flex: 1;
+  min-height: 0;
+}
+
+/* The rules on <prose-mirror> are the flex-grow in "Description editors fill the item sheet" above (flex:1, so it fills a resized item sheet), the left-aligned text, and the hidden menu. The editor's own display and height stay core Foundry styling - setting those directly on the editor internals broke visibility/editing before, so don't. */
+
+/* The boxes centre their fields; the title above an editor stays centred, its text does not. */
+.scarmark .sm-item-form prose-mirror {
+  text-align: left;
+}
+
+/* The formatting menu (Format, image, link, save, source) shows only while the editor is in use, i.e. has the focus; the menu buttons are inside the editor, so using one keeps it open. Core reserves the height of the menu through --menu-height (and its padding through --menu-padding), so hiding the menu alone leaves a blank band: the variables are zeroed too, on the editor and on everything inside it, wherever core reads them. */
+.scarmark.sheet.item prose-mirror:not(:focus-within),
+.scarmark.sheet.item prose-mirror:not(:focus-within) * {
+  --menu-height: 0px;
+  --menu-padding: 0px;
+}
+
+.scarmark.sheet.item prose-mirror:not(:focus-within) .editor-menu {
+  display: none;
+}

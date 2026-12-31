@@ -1,0 +1,116 @@
+/* Skill and Trait item sheets. */
+
+/* Must come after ".item-header .portrait" in item/common.css (same specificity). */
+.scarmark .trait-header .portrait {
+  width: 80px;
+  height: 80px;
+}
+
+.scarmark .trait-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-sm);
+  flex: 1;
+}
+
+/* The Trait name keeps the 1.4rem of ".item-header .name-input" (item/common.css): the header is an .item-header. The Skill name below is smaller. */
+
+.scarmark .trait-header-main .field.trait-type,
+.scarmark .skill-header-row .field.skill-category {
+  display: flex;
+  align-items: center;
+  gap: var(--sm-gap-sm);
+  margin: 0;
+}
+
+.scarmark .trait-header-main .field.trait-type label,
+.scarmark .skill-header-row .field.skill-category label {
+  margin: 0;
+}
+
+.scarmark .trait-header-main .field.trait-type select {
+  width: auto;
+  min-width: 0;
+}
+
+/* ---------- Skill single-page body ---------- */
+.scarmark .skill-body select,
+.scarmark .skill-body input[type="text"],
+.scarmark .skill-body input[type="number"] {
+  background: var(--sm-surface);
+  border: var(--sm-line);
+  color: var(--sm-text);
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+
+/* Must come after ".item-header .portrait" in item/common.css (same specificity). */
+.scarmark .skill-header .portrait {
+  width: 64px;
+  height: 64px;
+}
+
+.scarmark .skill-header-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-md);
+  flex: 1;
+}
+
+.scarmark .skill-header-main .name-input {
+  font-size: 1.3rem;
+}
+
+.scarmark .skill-header-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.scarmark .skill-header-row .field.skill-category select {
+  width: auto;
+}
+
+/* The Add link sits on the top line of its box, at the right of the title (the box background hides the border behind it). */
+.scarmark .skill-sunsigns {
+  position: relative;
+}
+
+.scarmark .skill-sunsigns .add-sunsign-bonus {
+  position: absolute;
+  top: -0.8em;
+  right: 12px;
+  margin: 0;
+  padding: 0 6px;
+  background: var(--sm-bg);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--sm-fs-sm);
+  font-weight: 400;
+}
+
+/* Sign, bonus, delete: the sign takes the room, the bonus is a narrow number. (The width of 100% of the item form fields is meant for a field in a row of equal columns, not for this.) */
+.scarmark .skill-sunsign-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 72px 24px;
+  gap: var(--sm-gap-md);
+  align-items: center;
+  margin-top: 6px;
+}
+
+.scarmark .delete-sunsign-bonus {
+  cursor: pointer;
+  color: var(--sm-accent);
+}
+
+/* ---------- Trait single-page body ---------- */
+.scarmark .trait-body .field {
+  margin-bottom: 10px;
+}
+
+.scarmark .trait-body .field label {
+  display: block;
+  margin-bottom: 3px;
+}
+
+/* .plain-label is in item/common.css; the Trait body select/text fields are in the Details field recipe there too. */
