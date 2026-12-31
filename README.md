@@ -2,7 +2,9 @@
 
 A custom TTRPG system for [Foundry Virtual Tabletop](https://foundryvtt.com/): low magic, mechanically lean, roleplay before calculation. Rolls, combat, wounds, armor wear, effects, shops, crafting, looting, traps and tavern games are automated inside Foundry. The interface is Czech with an English source.
 
-Status: 1.5.x beta. Requires Foundry VTT v14 (verified on 14.369). Release history: `CHANGELOG.md`.
+Scarmark is a non-commercial fan project, made for the joy of the game.
+
+Status: 1.6.4. Requires Foundry VTT v14 (verified on 14.371). Release history: `CHANGELOG.md`.
 
 ## Install
 
@@ -23,7 +25,7 @@ If the world used Simple Calendar Reborn or SmallTime, turn both off; the notes 
 - `docs/README.md` - reading order by task (change code, add a game, ship a release, test in Foundry).
 - `docs/AGENTS.md` - the code guide (humans and AI): working rules, reusable helpers, repository map, tests. `docs/CONTRACT.md` - what is stored and must never be renamed.
 - `docs/RULES_INDEX.md` - where each game mechanic lives. `docs/RELEASE.md` - releases and packs.
-- `docs/SMOKE_TEST.md` - the manual check in Foundry. `docs/OPEN-FINDINGS.md` - open risks and decisions.
+- `docs/SMOKE_TEST.md` - the manual check in Foundry.
 - `tests/README.md`, `css/README.md`, `module/config/README.md` - tests, stylesheets, rule values.
 
 ## Credits
@@ -42,5 +44,16 @@ Icons are from [Game-Icons.net](https://game-icons.net/), used under the [Creati
 - Carl Olsen
 - Caro Asercion
 - Irongamer
+- Sparker
+- Rihlsul
+- Quoting
+- Cathelineau
+- Kier Heyl
 
 Icon files that have been recoloured, cropped or otherwise modified remain under CC BY 3.0 with attribution to their original authors above.
+
+### Maps and artwork
+
+The maps were made partly in [Inkarnate](https://inkarnate.com/) and partly with the help of AI. The artwork (tarot cards, posters, the landing screen) was made with the help of AI. All of it is the work of the project's author.
+
+The posters that show hatred towards elves and gnomes are in-world propaganda of a fictional church. They are part of the story and do not express the views of the author.

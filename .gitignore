@@ -12,3 +12,8 @@ packs/**/LOG.old
 
 # macOS
 .DS_Store
+
+# Local working files, kept out of the public repository
+/.claude/
+/docs/PUBLISHING.md
+/docs/OPEN-FINDINGS.md
