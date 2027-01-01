@@ -297,15 +297,16 @@
 }
 
 .sm-stakes-dialog .sm-wheel-fields {
-  display: flex;
-  justify-content: space-around;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sm-gap-lg, 12px);
 }
 
 .sm-stakes-dialog .sm-wheel-fields label {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: 3px;
+  gap: 6px;
   cursor: pointer;
 }
 
@@ -314,9 +315,8 @@
 }
 
 .sm-stakes-dialog .sm-wheel-pickers {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: var(--sm-gap-lg, 12px);
-  align-items: end;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sm-gap-md, 8px);
   margin: 8px 0;
 }

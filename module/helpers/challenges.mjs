@@ -518,27 +518,25 @@ export async function settle(sessionId, tokenUuid, spec = {}) {
  * Post the card of a bet, the same in every game: "<game>: <title>", then for each row "<character> <verb>:" with a list of the money (the coins as counted out: "2x Pfennig, 5x Gulden") and of the things (only listed, not counted as money), and, for a row with a debt, "<character> nemá <sum> na doplacení. Dlužní úpis vytvořen."
  *
  * @param {string} sessionId
- * @param {{ title: string, rows: {tokenUuid: string, verb: string, parts: {heading?: string, counts?: number[], amount?: number, items?: string[]}[], debt?: number, owed?: number}[], rolls?: Roll[] }} card `result` ({icon, text}) is a line above the rows and a part may have an `icon` before its heading (Font Awesome classes); `counts` are the coins of each kind (Pfennig, Griwna, Gulden), `amount` is a sum of pfennigs written in the fewest coins, `rolls` the dice that were rolled for the card (shown with it)
+ * @param {{ title: string, rows: {tokenUuid: string, verb: string, parts: {heading?: string, counts?: number[], amount?: number, items?: string[]}[], debt?: number, owed?: number}[], rolls?: Roll[] }} card `counts` are the coins of each kind (Pfennig, Griwna, Gulden), `amount` is a sum of pfennigs written in the fewest coins, `rolls` the dice that were rolled for the card (shown with it)
  * @returns {Promise<boolean>} whether it was posted
  */
-export async function betCard(sessionId, { title, rows, rolls, result } = {}) {
+export async function betCard(sessionId, { title, rows, rolls } = {}) {
   const session = sessions.get(sessionId);
   if (!session || typeof title !== "string" || !Array.isArray(rows) || !rows.length) return false;
   const nameOf = (tokenUuid) => session.participants.find(player => player.tokenUuid === tokenUuid)?.actorName ?? "";
-  const iconOf = ({ icon } = {}) => (typeof icon === "string" && /^[a-z0-9 -]{1,60}$/.test(icon) ? `<i class="${icon}"></i> ` : "");
-  const head = result ? cardLine(`<strong>${esc(result.text)}</strong> ${iconOf(result)}`) + cardSep : "";
   const body = rows.map(row => {
     const parts = (row.parts ?? []).map(part => {
       const money = Array.isArray(part.counts) ? countsWords(part.counts) : part.amount > 0 ? moneyWords(part.amount) : "";
       const things = (part.items ?? []).join(", ");
       const lines = [money && `${T("betMoney")}: ${money}`, things && `${T("betThings")}: ${things}`].filter(Boolean);
-      return (part.heading || iconOf(part) ? cardLine(`${iconOf(part)}<em>${esc(part.heading ?? "")}</em>`) : "") + cardList((lines.length ? lines : [T("betNothing")]).map(esc));
+      return (part.heading ? cardLine(`<em>${esc(part.heading)}</em>`) : "") + cardList((lines.length ? lines : [T("betNothing")]).map(esc));
     }).join("");
     const debt = row.debt > 0 ? cardLine(esc(T("betDebt", { name: nameOf(row.tokenUuid), sum: moneyWords(row.debt) }))) : "";
     const owed = row.owed > 0 ? cardLine(esc(T("betOwed", { name: nameOf(row.tokenUuid), sum: moneyWords(row.owed) }))) : "";
     return cardLine(`<strong>${esc(nameOf(row.tokenUuid))}</strong> ${esc(row.verb)}:`) + parts + debt + owed;
   }).join(cardSep);
-  await tellBets(session, title, head + body, Array.isArray(rolls) ? rolls.filter(roll => Number.isFinite(roll?.total)) : []);
+  await tellBets(session, title, body, Array.isArray(rolls) ? rolls.filter(roll => Number.isFinite(roll?.total)) : []);
   return true;
 }
 

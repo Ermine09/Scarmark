@@ -6,7 +6,7 @@ import { SYSTEM_ID } from "../constants.mjs";
 const FIELD = 30; // degrees of one of the 12 fields
 const SPINS = 5;
 const SPIN_MS = 6000;
-const STAY_MS = 3000;
+const STAY_MS = 400; // gone before the game asks for the next bet
 
 /**
  * How far the picture turns (clockwise, degrees) to stop with a field under the pointer. The pointer shows to the right; in the picture at rest it is between the last and the first field, the fields follow clockwise.

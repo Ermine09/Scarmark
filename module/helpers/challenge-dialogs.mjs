@@ -172,7 +172,6 @@ async function showWheelBet({ gameName, request, end }) {
   let picked = -1;
   const content = await foundry.applications.handlebars.renderTemplate(`${TEMPLATE_DIR}dialogs/wheel-bet.hbs`, {
     prompt: request.prompt,
-    title: gameName,
     purse: actor ? moneyWords(purseTotal(coinsOf(actor))) : "",
     wheel: wheelImages(),
     coinKinds: COIN_KINDS.map(kind => ({ label: T(kind.key) })),

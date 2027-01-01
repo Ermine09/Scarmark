@@ -2,12 +2,11 @@
 <div class="sm-stakes-layout">
 <div class="sm-stakes-wheel"><img src="{{wheel.disc}}" alt="" /><img src="{{wheel.center}}" alt="" /></div>
 <div class="sm-wheel-bet">
-  <h3>{{title}}</h3>
-  <p>{{prompt}}</p>
-  {{#if purse}}<p class="sm-stake-purse">{{localize "SCARMARK.Challenge.stakePurse"}}: {{purse}}</p>{{/if}}
+  <h3>{{prompt}}</h3>
+  {{#if purse}}<p class="sm-stake-purse">{{localize "SCARMARK.Challenge.wheelPurse"}}: {{purse}}</p>{{/if}}
   <div class="sm-wheel-fields">
     {{#each fields}}
-    <label title="{{note}}"><input type="radio" name="sm-field" value="{{index}}" /><i class="{{icon}}"></i></label>
+    <label title="{{note}}"><i class="{{icon}}"></i>: <input type="radio" name="sm-field" value="{{index}}" /></label>
     {{/each}}
   </div>
   <div class="sm-wheel-pickers">
