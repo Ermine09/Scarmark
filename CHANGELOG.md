@@ -8,6 +8,7 @@ All notable changes to the Scarmark system, 1.4.0-beta and later. Older entries:
 
 - 1.6.4: the co-author's Molten version (combat panel and initiative, new compendiums food, bags and traps) merged with 1.6.3.
 - Czech interface: SL is shown as ÚD (Úroveň dovednosti) and ESL as ÚÚD (Účinná úroveň dovednosti). The English labels, the stored fields and the lang keys are unchanged.
+- Race base sheets: the Vitality note of the Gnome and Dwarf sheets states the fixed SB 5 together with their roll modifier.
 
 ### Added
 
