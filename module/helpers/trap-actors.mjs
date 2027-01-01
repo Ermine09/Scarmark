@@ -4,6 +4,7 @@
 import { FLAGS, QUERIES } from "../constants.mjs";
 import { TRAP_ACTOR_TYPE, TRAP_ITEM_TYPE, TRAP_FOLDER_NAME, TRAP_DEFAULT_IMG, TRAP_REGION_COLOR } from "../config/index.mjs";
 import { userEntry, userSeesTrap } from "./trap-knowledge.mjs";
+import { registerTrapTooltip } from "./trap-tooltip.mjs";
 import { hideTokensWhen } from "./token-visibility.mjs";
 import { withKnown, trapEffects, placedTrapSystem, pickedUpItemData, blueprintData, sourceOf, trapRegionShape, trapBehaviorsData, markerCorner, changesRegions, movesToken, trapPartsData, partItemData, trapBase } from "../rules/index.mjs";
 import { documentFor, deleteTokensOf, isActiveGM, tokensOf, askerOf, refusal, ownedCharacter, asPlayer } from "./gm-relay.mjs";
@@ -191,6 +192,29 @@ export async function takeTrap(payload = {}, options) {
 /** Pick a trap up: the GM does it at once, a player asks the GM. */
 export const requestTakeTrap = asPlayer(takeTrap, QUERIES.takeTrap);
 
+/** The sort of a trap's token: below every other token on the map. */
+const TRAP_SORT = Number.MIN_SAFE_INTEGER;
+
+/** The place and size of a trap's token that cover its region, around the same centre. It lies under all other tokens. */
+function coverOf(token, actor) {
+  const grid = token.parent.grid.size;
+  const size = actor.system.size ?? 1;
+  const center = { x: token.x + ((token.width ?? 1) * grid) / 2, y: token.y + ((token.height ?? 1) * grid) / 2 };
+  return { ...markerCorner(center, grid * size), width: size, height: size, sort: TRAP_SORT };
+}
+
+/** A trap token is made as big as its region, whichever way it gets on the map. Wired to the `preCreateToken` hook. */
+function onTokenPreCreate(token) {
+  if (isTrapActor(token.actor)) token.updateSource(coverOf(token, token.actor));
+}
+
+/** Traps that were on the map already are put under the other tokens when their scene is shown. Wired to the `canvasReady` hook. */
+async function onCanvasReady() {
+  if (!isActiveGM()) return;
+  const updates = canvas.scene.tokens.filter(token => isTrapActor(token.actor) && token.sort !== TRAP_SORT).map(token => ({ _id: token.id, sort: TRAP_SORT }));
+  if (updates.length) await canvas.scene.updateEmbeddedDocuments("Token", updates);
+}
+
 /** A token was made: a trap's gets its region. */
 async function onTokenCreated(token) {
   if (isActiveGM() && isTrapActor(token.actor)) await makeRegion(token);
@@ -220,7 +244,11 @@ const regionIsCurrent = (token) => {
 async function onActorUpdated(actor, changes) {
   if (!isActiveGM() || !isTrapActor(actor) || !changesRegions(changes)) return;
   const reshaped = "shape" in changes.system || "size" in changes.system;
-  for (const token of tokenDocsOf(actor)) if (reshaped || !regionIsCurrent(token)) await remakeRegion(token);
+  for (const token of tokenDocsOf(actor)) {
+    // A resized token moves, and moving it makes the region again (onTokenUpdated).
+    if ("size" in changes.system && token.width !== actor.system.size) await token.update(coverOf(token, actor));
+    else if (reshaped || !regionIsCurrent(token)) await remakeRegion(token);
+  }
 }
 
 /** A trap actor was deleted: its tokens go (Foundry leaves them on the map without an actor), and their regions with them (onTokenDeleted). */
@@ -246,6 +274,9 @@ export function registerTrapHooks() {
   // A trap token is for the GM, the one who placed it and whoever noticed it (docs/TRAPS.md "Who sees it").
   hideTokensWhen(token => isTrapActor(token.actor) && !userSeesTrap(token.actor, game.user));
   Hooks.on("updateActor", onKnownChanged);
+  Hooks.on("preCreateToken", onTokenPreCreate);
+  registerTrapTooltip();
+  Hooks.on("canvasReady", logged("putting the traps under the other tokens", onCanvasReady));
   Hooks.on("createToken", logged("making the region of a trap", onTokenCreated));
   Hooks.on("updateToken", logged("moving the region of a trap", onTokenUpdated));
   Hooks.on("deleteToken", logged("removing the region of a trap", onTokenDeleted));

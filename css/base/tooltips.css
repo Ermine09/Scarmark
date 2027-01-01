@@ -298,3 +298,15 @@
 /* The "wear concealed" toggle of a weapon on the Combat tab: dim until it is on. */
 .scarmark .weapon-concealed { opacity: 0.4; }
 .scarmark .weapon-concealed.active { opacity: 1; color: var(--sm-accent); }
+
+/* The tooltip of a trap on the map (helpers/trap-tooltip.mjs). */
+.sm-trap-tooltip {
+  position: fixed;
+  z-index: 100;
+  max-width: 320px;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: rgb(20 18 16 / 92%);
+  color: #f0ead8;
+  pointer-events: none;
+}

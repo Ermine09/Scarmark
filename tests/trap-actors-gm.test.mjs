@@ -131,7 +131,9 @@ test("the region of a trap is made again when its shape or its behavior changes,
   const made = [];
   const actor = { documentName: "Actor", type: "trap", id: "trap1", name: "Pit", system: { shape: "circle", size: 1, behaviors: { a: { when: "crossed" } } } };
   const scene = { grid: { size: 100 }, tokens: [], regions: [], createEmbeddedDocuments: async (type, data) => { made.push(...data); }, deleteEmbeddedDocuments: async () => {} };
-  const token = { uuid: "Scene.s1.Token.t", actorId: "trap1", actor, parent: scene, x: 0, y: 0 };
+  const token = { uuid: "Scene.s1.Token.t", actorId: "trap1", actor, parent: scene, x: 0, y: 0, width: 1, height: 1 };
+  // As Foundry does: an update of the token changes it and calls the hook.
+  token.update = async changes => { Object.assign(token, changes); for (const fn of hooks.updateToken) fn(token, changes); };
   scene.tokens.push(token);
   scene.regions.push({ id: "r", getFlag: () => token.uuid, behaviors: [{ system: { row: "a" } }] });
   globalThis.game.scenes = [scene];
@@ -142,6 +144,11 @@ test("the region of a trap is made again when its shape or its behavior changes,
   assert.strictEqual(made.length, 0, "a message was edited");
   await update({ system: { size: 2 } });
   assert.strictEqual(made.length, 1);
+  actor.system.size = 2;
+  await update({ system: { size: 2 } });
+  assert.deepStrictEqual([token.x, token.y, token.width, token.height], [-50, -50, 2, 2], "the token grows around its centre");
+  assert.strictEqual(made.length, 2);
+  made.pop();
   actor.system.behaviors = { b: { when: "crossed" } };
   await update({ system: { behaviors: { b: {} } } });
   assert.strictEqual(made.length, 2, "the region named a behavior that is gone");

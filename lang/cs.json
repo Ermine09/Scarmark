@@ -1177,6 +1177,13 @@
       "femaleNamePlaceholder": "Název používaný pro ženské postavy (prázdné: stejný)"
     },
     "Trap": {
+      "tip": {
+        "armed": "Nastražená",
+        "unarmed": "Nenastražená",
+        "knownBy": "Ví o ní",
+        "nobody": "nikdo",
+        "unowned": "bytosti bez hráče"
+      },
       "after": {
         "stays": "Zůstane nastražena",
         "unarmed": "Zůstane nenastražena",

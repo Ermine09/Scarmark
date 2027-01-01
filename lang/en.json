@@ -1231,6 +1231,13 @@
       "femaleNamePlaceholder": "The name on a woman (blank: the same)"
     },
     "Trap": {
+      "tip": {
+        "armed": "Armed",
+        "unarmed": "Not armed",
+        "knownBy": "Known by",
+        "nobody": "nobody",
+        "unowned": "creatures without a player"
+      },
       "after": {
         "stays": "Stays armed",
         "unarmed": "Stays unarmed",
