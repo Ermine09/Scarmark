@@ -597,12 +597,6 @@
   user-select: none;
 }
 
-/* Indentation: a category (the section header, or a category heading inside a container) stands at the left edge and its items are stepped in under it. */
-.scarmark .gear-section .gear-list > .gear-entry:not(.gear-nested) .col-name,
-.scarmark .container-contents > .gear-entry:not(.nested-item):not(.nested-box) .col-name {
-  padding-left: var(--sm-indent-item, 14px);
-}
-
 /* A little air before the Notes column (after Class, Layer or Capacity); the header cell moves with the rows so the two stay aligned. */
 .scarmark .gear-section .col-notes {
   padding-left: var(--sm-gap-lg, 12px);
