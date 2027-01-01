@@ -43,7 +43,8 @@ export const CHALLENGE_GAME_FILES = [
   { file: "kostkovy-poker", name: "Kostkový poker" },
   { file: "pet-prstu", name: "Pět prstů" },
   { file: "panna-a-orel", name: "Panna a orel" },
-  { file: "sejmi-elfa", name: "Sejmi elfa" }
+  { file: "sejmi-elfa", name: "Sejmi elfa" },
+  { file: "kolo-stesteny", name: "Kolo Štěstěny", bet: "free" }
 ];
 
 /** What is added to the name of the games folder for the folder that keeps the macros the system replaced, and to the name of such a macro. */

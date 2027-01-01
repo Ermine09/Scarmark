@@ -194,13 +194,13 @@ async function showStakes({ gameName, request, end, challengeId }) {
           const tile = state[index];
           const value = valueOfTile(tile, values);
           total += value;
-          profit += value * cell.odds;
+          profit += Math.round(value * cell.odds);
           tile.counts.forEach((count, kind) => {
             root.querySelector(`[data-count="${index}-${kind}"]`).textContent = String(count);
             root.querySelector(`[data-coin="-1"][data-tile="${index}"][data-kind="${kind}"]`).disabled = count === 0;
           });
           const win = root.querySelector(`[data-win="${index}"]`);
-          if (win) win.textContent = moneyWords(value * cell.odds);
+          if (win) win.textContent = moneyWords(Math.round(value * cell.odds));
           root.querySelector(`[data-items="${index}"]`).replaceChildren(...tile.items.map(item => stakeChip(index, item)));
         });
         root.querySelector("[data-total]").textContent = moneyWords(total);

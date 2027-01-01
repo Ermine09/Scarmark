@@ -4,6 +4,7 @@ import { inviteGroups } from "../rules/index.mjs";
 import { challengeToGame, resumeSessions } from "../helpers/challenges.mjs";
 import { fail, warn } from "../helpers/notify.mjs";
 import { addTokenTool } from "../helpers/token-tools.mjs";
+import { registerWheel } from "../helpers/wheel.mjs";
 
 const playable = (token) => CHALLENGE_ACTOR_TYPES.includes(token?.actor?.type);
 const ownerOf = (user) => ({ id: user.id, name: user.name, active: user.active });
@@ -45,6 +46,7 @@ async function resumeAtReady() {
 
 /** Register the button (when the module loads). */
 export function registerChallenges() {
+  registerWheel();
   Hooks.once("ready", resumeAtReady);
   Hooks.on("getSceneControlButtons", controls => addTokenTool(controls, { name: "smChallenge", title: "SCARMARK.Challenge.menu", icon: "fa-dice", order: 91, onChange: begin }));
 }
