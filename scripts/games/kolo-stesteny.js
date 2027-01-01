@@ -9,15 +9,15 @@ if (!session) return ui.notifications.error("Tuto hru spusť výzvou ke hře.");
 
 const TITLE = "Kolo Štěstěny";
 const HEADING = "Kolo štěstěny";
-const IDLE_LIMIT = 2;
-const SECONDS = 300;
-const SPIN_MS = 6500; // o chvíli déle, než se kolo točí (module/helpers/wheel.mjs)
+const IDLE_LIMIT = 5;
+const SECONDS = 400;
+const SPIN_MS = 7000; // o chvíli déle, než se kolo točí (module/helpers/wheel.mjs)
 const say = (who, html) => ChatMessage.create({ speaker: { alias: who }, content: html });
 
 // Dílky kola po směru hodinových ručiček, první hned za ukazatelem. 0 = nikdo nevyhrává.
 const WHEEL = [2.5, 2.5, 5.4, 0, 3.6, 2.5, 3.6, 5.4, 0, 10, 2.5, 3.6];
 const label = mult => `${String(mult).replace(".", ",")}x`;
-const ICONS = { 0: "fa-solid fa-skull", 2.5: "fa-solid fa-coins", 3.6: "fa-solid fa-gem", 5.4: "fa-solid fa-crown", 10: "fa-solid fa-dragon" };
+const ICONS = { 0: "fa-solid fa-skull", 2.5: "fa-solid fa-coin", 3.6: "fa-solid fa-sack", 5.4: "fa-solid fa-treasure-chest", 10: "fa-solid fa-crown" };
 const FIELDS = [...new Set(WHEEL.filter(mult => mult > 0))].sort((a, b) => a - b).map(mult => ({
   mult,
   title: label(mult),
