@@ -19,8 +19,15 @@ export function registerChatHooks() {
   Hooks.on("preCreateChatMessage", muteInitiativeCard);
 
   // The initiative of the round, then its card with the fatigue and bleeding, then the turn a status or an effect costs is said. One handler: several would post in whatever order they finish.
+  // Combats whose round is being rolled: the turn is not settled yet, so the updates made meanwhile say nothing. The round update itself speaks once the order stands.
+  const rolling = new Set();
   Hooks.on("updateCombat", async (combat, changed, options) => {
-    const order = await rollRoundInitiative(combat, changed).catch(error => { console.error("Scarmark | the initiative of the round failed", error); return []; });
+    const newRound = "round" in changed;
+    if (!newRound && rolling.has(combat.id)) return;
+    if (newRound) rolling.add(combat.id);
+    const order = await rollRoundInitiative(combat, changed)
+      .catch(error => { console.error("Scarmark | the initiative of the round failed", error); return []; })
+      .finally(() => { if (newRound) rolling.delete(combat.id); });
     await applyCombatRoundFatigue(combat, changed, order).catch(error => console.error("Scarmark | the fatigue of the round failed", error));
     if (await skipOutTurn(combat, changed, options)) return;
     await announceLostTurn(combat, changed);
