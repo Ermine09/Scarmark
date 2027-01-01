@@ -1,0 +1,28 @@
+{{!-- The betting dialog of a wheel (helpers/challenge-dialogs.mjs showWheelBet). Styled by css/dialogs/challenge-board.css. --}}
+<div class="sm-stakes-layout">
+<div class="sm-stakes-wheel"><img src="{{wheel.disc}}" alt="" /><img src="{{wheel.center}}" alt="" /></div>
+<div class="sm-wheel-bet">
+  <h3>{{title}}</h3>
+  <p>{{prompt}}</p>
+  {{#if purse}}<p class="sm-stake-purse">{{localize "SCARMARK.Challenge.stakePurse"}}: {{purse}}</p>{{/if}}
+  <div class="sm-wheel-fields">
+    {{#each fields}}
+    <label title="{{note}}"><input type="radio" name="sm-field" value="{{index}}" /><i class="{{icon}}"></i></label>
+    {{/each}}
+  </div>
+  <div class="sm-wheel-pickers">
+    <div class="sm-coin-grid">
+      {{#each coinKinds}}<span class="sm-coin-head">{{label}}</span>{{/each}}
+      {{#each coinKinds}}<span class="sm-coin-ctl"><button type="button" data-coin="-1" data-kind="{{@index}}">-</button><output data-count="0-{{@index}}">0</output><button type="button" data-coin="1" data-kind="{{@index}}">+</button></span>{{/each}}
+    </div>
+    <div>
+      <div class="sm-stake-items" data-items="0"></div>
+      <button type="button" class="sm-stake-add" data-add-item="0">+ {{localize "SCARMARK.Challenge.stakeAddItem"}}</button>
+    </div>
+  </div>
+  <div class="sm-stake-totals">
+    <span>{{localize "SCARMARK.Challenge.wheelBet"}}: <output data-total>0</output></span>
+    <span>{{localize "SCARMARK.Challenge.wheelWin"}}: <output data-possible>-</output></span>
+  </div>
+</div>
+</div>

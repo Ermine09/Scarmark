@@ -102,14 +102,14 @@ export function finalRoster({ initiators, accepted }) {
 function stakesRequest(raw, prompt, text) {
   const { maxChoices, maxChoice, maxNote, maxStake, maxOdds } = CHALLENGE_ASK;
   if (prompt === null || !Array.isArray(raw.stakes) || raw.stakes.length < 1 || raw.stakes.length > maxChoices || raw.choices !== undefined || raw.multi || raw.groups !== undefined) return null;
-  const stakes = raw.stakes.map(cell => ({ title: text(cell?.title, maxChoice), note: typeof cell?.note === "string" ? cell.note.slice(0, maxNote) : "", odds: Number(cell?.odds) }));
+  const stakes = raw.stakes.map(cell => ({ title: text(cell?.title, maxChoice), note: typeof cell?.note === "string" ? cell.note.slice(0, maxNote) : "", odds: Number(cell?.odds), ...(typeof cell?.icon === "string" && /^[a-z0-9 -]{1,60}$/.test(cell.icon) ? { icon: cell.icon } : {}) }));
   if (stakes.some(cell => cell.title === null || !Number.isFinite(cell.odds) || cell.odds < 1 || cell.odds > maxOdds)) return null;
   const most = raw.maxStake === undefined ? maxStake : integerOrNull(raw.maxStake);
   const tokenUuid = text(raw.tokenUuid, 200);
   const mode = raw.mode === "money" || raw.mode === "items" ? raw.mode : "";
   const ante = mode === "money" ? integerOrNull(raw.ante) : 0;
   if (raw.mode !== undefined && !mode || (mode === "money" && (ante === null || ante < 1 || ante > maxStake))) return null;
-  return most !== null && most >= 1 && most <= maxStake ? { prompt, stakes, seconds: askSecondsOf(raw.seconds), maxStake: most, ...(tokenUuid ? { tokenUuid } : {}), ...(raw.pot === true ? { pot: true } : {}), ...(mode ? { mode } : {}), ...(mode === "money" ? { ante } : {}), ...(mode === "money" && raw.repeat === true ? { repeat: true } : {}) } : null;
+  return most !== null && most >= 1 && most <= maxStake ? { prompt, stakes, seconds: askSecondsOf(raw.seconds), maxStake: most, ...(tokenUuid ? { tokenUuid } : {}), ...(raw.pot === true ? { pot: true } : {}), ...(raw.wheel === true ? { wheel: true } : {}), ...(mode ? { mode } : {}), ...(mode === "money" ? { ante } : {}), ...(mode === "money" && raw.repeat === true ? { repeat: true } : {}) } : null;
 }
 
 /**

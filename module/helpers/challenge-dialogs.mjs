@@ -8,6 +8,7 @@ import { COIN_KINDS, moneyWords, stakeItemsOf, setPledge, settleFor, ownedTokenA
 import { coinsOf } from "./shop-gm.mjs";
 import { startCounts, coinsOfTile, valueOfTile } from "./stake-math.mjs";
 import { bettingContext, bettingColumns } from "./betting-view.mjs";
+import { wheelImages } from "./wheel.mjs";
 import { loadStored, saveStored, storePart } from "./challenge-store.mjs";
 import { localizer } from "./i18n.mjs";
 
@@ -161,9 +162,84 @@ function stakeChip(tileIndex, item) {
 }
 
 /**
+ * The betting question of a wheel: the wheel on the left; on the right one bet, on the field picked by its icon, in coins and items. The answer has the shape of showStakes: a stake for each field, empty for all but the picked one.
+ */
+async function showWheelBet({ gameName, request, end }) {
+  const actor = await ownedTokenActor(request.tokenUuid);
+  const available = actor ? stakeItemsOf(actor) : [];
+  const values = COIN_KINDS.map(kind => kind.value);
+  const bet = { counts: values.map(() => 0), items: [] };
+  let picked = -1;
+  const content = await foundry.applications.handlebars.renderTemplate(`${TEMPLATE_DIR}dialogs/wheel-bet.hbs`, {
+    prompt: request.prompt,
+    title: gameName,
+    purse: actor ? moneyWords(purseTotal(coinsOf(actor))) : "",
+    wheel: wheelImages(),
+    coinKinds: COIN_KINDS.map(kind => ({ label: T(kind.key) })),
+    fields: request.stakes.map((cell, index) => ({ index, title: cell.title, note: cell.note, icon: cell.icon }))
+  });
+  return waitWithCountdown({
+    title: gameName,
+    classes: ["sm-stakes-dialog"],
+    quitOnClose: true,
+    width: 820,
+    content,
+    end,
+    onRender: (dialog) => {
+      const root = dialog.element;
+      const confirm = root.querySelector('button[data-action="confirm"]');
+      const refresh = () => {
+        const value = valueOfTile(bet, values);
+        bet.counts.forEach((count, kind) => {
+          root.querySelector(`[data-count="0-${kind}"]`).textContent = String(count);
+          root.querySelector(`[data-coin="-1"][data-kind="${kind}"]`).disabled = count === 0;
+        });
+        root.querySelector('[data-items="0"]').replaceChildren(...bet.items.map(item => stakeChip(0, item)));
+        root.querySelector("[data-total]").textContent = String(value);
+        root.querySelector("[data-possible]").textContent = picked < 0 ? "-" : String(Math.round(value * request.stakes[picked].odds));
+        if (confirm) confirm.disabled = picked < 0 || value < 1;
+      };
+      root.addEventListener("change", (event) => {
+        if (event.target.name !== "sm-field") return;
+        picked = Number(event.target.value);
+        refresh();
+      });
+      root.addEventListener("click", async (event) => {
+        const target = event.target.closest("[data-coin], [data-add-item], [data-remove-item]");
+        if (!target) return;
+        if (target.dataset.coin !== undefined) {
+          const kind = Number(target.dataset.kind);
+          bet.counts[kind] = Math.max(0, bet.counts[kind] + Number(target.dataset.coin));
+        } else if (target.dataset.removeItem !== undefined) {
+          bet.items = bet.items.filter(item => item.id !== target.dataset.id);
+        } else {
+          const taken = new Set(bet.items.map(item => item.id));
+          const free = available.filter(item => !taken.has(item.id));
+          if (!free.length) return void ui.notifications.info(T("stakeNoItems"));
+          const item = await pickStakeItem(free);
+          if (item) bet.items.push(item);
+        }
+        refresh();
+      });
+      refresh();
+    },
+    buttons: [
+      { action: "confirm", label: T("wheelSpin"), default: true, callback: () => {
+        if (picked < 0) return null;
+        if (isText(request.tokenUuid)) setPledge(request.tokenUuid, { coins: coinsOfTile(bet, values), items: bet.items.map(item => item.id), value: valueOfTile(bet, values) });
+        const items = bet.items.map(({ id, name, value }) => ({ id, name, value }));
+        return { stakes: request.stakes.map((cell, index) => (index === picked ? { counts: [...bet.counts], items } : { counts: values.map(() => 0), items: [] })) };
+      } },
+      { action: "quit", label: T("stakeQuit"), callback: () => ({ quit: true }) }
+    ]
+  });
+}
+
+/**
  * A betting question, the same input in every game: a tile for each thing to stake on with its grey note, the coins to stake (a counter for each kind: Pfennig, Griwna, Gulden, changed with - and +), the items to stake (the + button picks one from the character's inventory; it counts for its value), what it would win (worked out from the odds the game gave; not for a pot), the totals under the tiles and the buttons Confirm bet and Stop playing. Nothing limits a stake to what the character holds. Resolves with { stakes: [{ counts, items }] } or { quit: true } or null.
  */
 async function showStakes({ gameName, request, end, challengeId }) {
+  if (request.wheel) return showWheelBet({ gameName, request, end });
   const actor = await ownedTokenActor(request.tokenUuid);
   const available = actor ? stakeItemsOf(actor) : [];
   // A game of money has a fixed bet, put in coins (Gulden first) and not to be changed; a game of items takes one item of the player's choice, whatever its value.

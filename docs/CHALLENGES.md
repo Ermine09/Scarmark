@@ -42,7 +42,7 @@ World setting "Challenge response time": 10 to 300 seconds, default 60, real tim
 - A macro of the same name that somebody else made, or edited by hand, is never overwritten: it is moved to the folder "<games folder> (zálohy)" as "<name> (stará)" and a new one is made.
 - A game that is not in the list is a macro of the world.
 
-Kolo Štěstěny is a free bet against the table on the payout a 12-field wheel will show (1d12). A win pays the stake times the payout in all: staked coins stay and the rest is added; a staked item is handed in for its value times the payout in coins.
+Kolo Štěstěny is a free bet against the table on the payout a 12-field wheel will show (drawn at random, no dice). A win pays the stake times the payout in all: staked coins stay and the rest is added; a staked item is handed in for its value times the payout in coins.
 
 Kostkový poker and Oko bere are played by the players against each other, with no bank. Both offer "Cinknuté kostky" / "Cinknuté karty" only to the character that has the item in the inventory (`hasItem`). Liar's dice (Lhářovy kostky) has no multiplayer version.
 

@@ -1,5 +1,5 @@
 /**
- * The spinning wheel of Kolo Štěstěny (scripts/games/kolo-stesteny.js): a chat message flagged `scarmark.wheel` ({index, offset}) shows it turning on the screen of everybody who gets the message. The game picks the field; this only draws it.
+ * The spinning wheel of Kolo Štěstěny (scripts/games/kolo-stesteny.js): a chat message flagged `scarmark.wheel` ({index, offset, users}) shows it turning on the screens of those users. The game picks the field; this only draws it.
  */
 import { SYSTEM_ID } from "../constants.mjs";
 
@@ -16,13 +16,19 @@ const STAY_MS = 3000;
  */
 export const wheelTurn = (index, offset = 0) => SPINS * 360 + (360 - (index * FIELD + FIELD / 2) + offset) % 360;
 
+/** The addresses of the two pictures: the wheel that turns and the centre with the pointer that lies on it. */
+export const wheelImages = () => {
+  const [disc, center] = ["fortune-wheel", "fortune-wheel-center"].map(name => foundry.utils.getRoute(`systems/${SYSTEM_ID}/scripts/games/kolo-stesteny/${name}.png`));
+  return { disc, center };
+};
+
 function spin({ index, offset }) {
   document.querySelector(".sm-wheel")?.remove();
   const overlay = document.createElement("div");
   overlay.className = "sm-wheel";
-  const [disc, center] = ["fortune-wheel", "fortune-wheel-center"].map(name => {
+  const [disc, center] = Object.values(wheelImages()).map(src => {
     const image = document.createElement("img");
-    image.src = foundry.utils.getRoute(`systems/${SYSTEM_ID}/scripts/games/kolo-stesteny/${name}.png`);
+    image.src = src;
     image.alt = "";
     return overlay.appendChild(image);
   });
@@ -38,6 +44,7 @@ function spin({ index, offset }) {
 export function registerWheel() {
   Hooks.on("createChatMessage", message => {
     const wheel = message.flags?.[SYSTEM_ID]?.wheel;
-    if (wheel) spin(wheel);
+    // Only the players of that game: games of others may run at the same time.
+    if (wheel && (!wheel.users || wheel.users.includes(game.user.id))) spin(wheel);
   });
 }

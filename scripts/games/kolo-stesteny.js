@@ -1,7 +1,7 @@
 /**
  * Kolo Štěstěny - hra pro výzvu ke hře (složka "Hospodské hry"). Jen pravidla hry: výzvu, pozvánky, sázku a hráče zajišťuje Scarmark (docs/CHALLENGES.md).
  *
- * Hraje se kolo za kolem. Všichni naráz vsadí na výplatu, o které si myslí, že na ni kolo ukáže; pak se jednou pro všechny hodí 1d12 (dílek kola po směru hodinových ručiček od ukazatele). Kdo trefil výplatu, dostane sázku krát výplata: mince mu zůstanou a zbytek se přidá, vsazený předmět odevzdá a dostane za něj jeho cenu krát výplata v mincích. Ostatní sázky propadají. Po reloadu vyzyvatele hra pokračuje tam, kde přestala (scope.resumed).
+ * Hraje se kolo za kolem. Všichni naráz vsadí na výplatu, o které si myslí, že na ni kolo ukáže; pak se jednou pro všechny vylosuje dílek (bez kostek; dílek kola po směru hodinových ručiček od ukazatele). Kdo trefil výplatu, dostane sázku krát výplata: mince mu zůstanou a zbytek se přidá, vsazený předmět odevzdá a dostane za něj jeho cenu krát výplata v mincích. Ostatní sázky propadají. Po reloadu vyzyvatele hra pokračuje tam, kde přestala (scope.resumed).
  */
 const api = game.scarmark.challenges;
 const session = api.getSession(scope.sessionId);
@@ -16,9 +16,11 @@ const say = (who, html) => ChatMessage.create({ speaker: { alias: who }, content
 // Dílky kola po směru hodinových ručiček, první hned za ukazatelem. 0 = nikdo nevyhrává.
 const WHEEL = [2.5, 2.5, 5.4, 0, 3.6, 2.5, 3.6, 5.4, 0, 10, 2.5, 3.6];
 const label = mult => `${String(mult).replace(".", ",")}x`;
+const ICONS = { 0: "fa-solid fa-skull", 2.5: "fa-solid fa-coins", 3.6: "fa-solid fa-gem", 5.4: "fa-solid fa-crown", 10: "fa-solid fa-dragon" };
 const FIELDS = [...new Set(WHEEL.filter(mult => mult > 0))].sort((a, b) => a - b).map(mult => ({
   mult,
   title: label(mult),
+  icon: ICONS[mult],
   note: `${WHEEL.filter(field => field === mult).length} z ${WHEEL.length} dílků.`
 }));
 
@@ -40,7 +42,8 @@ async function placeBets() {
   const per = Object.fromEntries(seats.filter(seat => !seat.left).map(seat => [seat.tokenUuid, { prompt: `${seat.who}: kolo ${state.round}. Celkem ${money(seat.total)}.`, tokenUuid: seat.tokenUuid }]));
   const table = await api.round(session.id, {
     prompt: `Kolo ${state.round}: vsaď na výplatu.`,
-    stakes: FIELDS.map(({ title, note, mult }) => ({ title, note, odds: mult })),
+    stakes: FIELDS.map(({ title, note, mult, icon }) => ({ title, note, icon, odds: mult })),
+    wheel: true,
     seconds: SECONDS,
     per,
     skip: seats.filter(seat => seat.left).map(seat => seat.tokenUuid)
@@ -60,7 +63,7 @@ async function placeBets() {
 /** Vyhodnocení sázek jednoho hráče. Řádky karty kola jdou do `cast.rows`. */
 async function settleSeat(seat, cast) {
   const result = WHEEL[cast.die - 1];
-  cast.rows.push({ tokenUuid: seat.tokenUuid, verb: "sází", parts: seat.stakes.map((tile, index) => (tile.value ? { heading: FIELDS[index].title, counts: tile.counts, items: names(tile) } : null)).filter(Boolean) });
+  cast.rows.push({ tokenUuid: seat.tokenUuid, verb: "sází", parts: seat.stakes.map((tile, index) => (tile.value ? { icon: FIELDS[index].icon, counts: tile.counts, items: names(tile) } : null)).filter(Boolean) });
   let give = 0;
   let take = 0;
   let net = 0;
@@ -69,18 +72,18 @@ async function settleSeat(seat, cast) {
   const won = [];
   seat.stakes.forEach((tile, index) => {
     if (!tile.value) return;
-    const { mult, title } = FIELDS[index];
+    const { mult, icon } = FIELDS[index];
     handedIn.push(...tile.items);
     if (mult === result) {
       // Mince zůstaly hráči, takže se k nim jen doplácí; předmět se odevzdává, takže se platí celý násobek.
       const payout = Math.round(tile.value * mult);
       give += payout - tile.coins;
       net += payout - tile.value;
-      won.push({ heading: title, amount: payout, items: [] });
+      won.push({ icon, amount: payout, items: [] });
     } else {
       take += tile.coins;
       net -= tile.value;
-      lost.push({ heading: title, counts: tile.counts, items: names(tile) });
+      lost.push({ icon, counts: tile.counts, items: names(tile) });
     }
   });
   const done = await api.settle(session.id, seat.tokenUuid, { take, items: handedIn.map(item => item.id), give });
@@ -99,19 +102,18 @@ while (seats.some(seat => !seat.left)) {
       await save();
       continue;
     }
-    const roll = await new Roll("1d12").evaluate();
-    state.cast = { die: roll.total, roll: roll.toJSON(), rows: [] };
+    state.cast = { die: 1 + Math.floor(Math.random() * WHEEL.length), rows: [] };
     await save();
   }
   const cast = state.cast;
   // Roztočí kolo všem; výplaty a karta kola přijdou, až se zastaví.
-  await ChatMessage.create({ speaker: { alias: TITLE }, content: "Kolo se točí…", flags: { scarmark: { wheel: { index: cast.die - 1, offset: Math.random() * 20 - 10 } } } });
+  await ChatMessage.create({ speaker: { alias: TITLE }, content: "Kolo se točí…", flags: { scarmark: { wheel: { index: cast.die - 1, offset: Math.random() * 20 - 10, users: session.participants.map(player => player.userId) } } } });
   await new Promise(resolve => setTimeout(resolve, SPIN_MS));
   for (const seat of seats.filter(entry => entry.stakes && !entry.left)) {
     await settleSeat(seat, cast);
     await save();
   }
-  await api.betCard(session.id, { title: `kolo ${state.round}: dílek ${cast.die}, ${label(WHEEL[cast.die - 1])}`, rows: cast.rows, rolls: [Roll.fromData(cast.roll)] });
+  await api.betCard(session.id, { title: `kolo ${state.round}`, result: { icon: ICONS[WHEEL[cast.die - 1]], text: "Padlo:" }, rows: cast.rows });
   state.cast = null;
   await save();
 }

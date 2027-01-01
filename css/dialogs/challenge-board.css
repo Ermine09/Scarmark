@@ -270,3 +270,53 @@
   height: 100%;
   border: none;
 }
+
+/* The betting dialog of a wheel: the wheel on the left, the bet on the right. */
+.sm-stakes-dialog .sm-stakes-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 420px;
+  gap: var(--sm-gap-lg, 12px);
+  align-items: center;
+}
+
+.sm-stakes-dialog .sm-stakes-wheel {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.sm-stakes-dialog .sm-stakes-wheel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.sm-stakes-dialog .sm-wheel-bet {
+  text-align: center;
+}
+
+.sm-stakes-dialog .sm-wheel-fields {
+  display: flex;
+  justify-content: space-around;
+}
+
+.sm-stakes-dialog .sm-wheel-fields label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.sm-stakes-dialog .sm-wheel-fields i {
+  font-size: 1.8em;
+}
+
+.sm-stakes-dialog .sm-wheel-pickers {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--sm-gap-lg, 12px);
+  align-items: end;
+  margin: 8px 0;
+}
